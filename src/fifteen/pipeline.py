@@ -306,7 +306,7 @@ def _export_fixture_geojson(hex_df: pd.DataFrame, config: AppConfig, h3mod: Any)
         "features": features,
     }
 
-    # Write as both cities (so the map shows something for each tab)
+    # Write for all configured cities (so the map shows something for each tab)
     for city_key in sorted(config.cities.keys()):
         path = RESULTS_DIR / f"{city_key}_hex.geojson"
         path.write_text(json.dumps(geojson, separators=(",", ":"), sort_keys=False) + "\n")

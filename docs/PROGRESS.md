@@ -15,7 +15,7 @@
 
 ## Phase 1: Data acquisition and inspection (≈60 min) ✓ (fixture only)
 - [x] `osm.py`: boundary, walking network and features per city with endpoint fallback, retries, cache, user agent; `snapshot.json`
-- [ ] Download both cities under the shared lock — **BLOCKED: Overpass unreachable**
+- [ ] Download all three cities under the shared lock — **BLOCKED: Overpass unreachable**
 - [x] `docs/DATA.md`: labelled as FIXTURE DATA
 - [x] "Deviations From the Plan" table (Overpass outage)
 - [x] ADR-003 CRS and study areas; ADR-004 reporting area; ADR-005 category definitions and geometry rules
@@ -23,7 +23,7 @@
 ## Phase 2: Accessibility core (≈90 min) ✓
 - [x] `network.py` and `destinations.py` snapping
 - [x] `access.py` as pure functions; fixture graph tests with hand-computed distances
-- [ ] Run all categories for both cities under the lock — **BLOCKED: no real data**
+- [ ] Run all categories for all three cities under the lock — **BLOCKED: no real data**
 
 ## Phase 3: Hexagons and scores (≈60 min) ✓
 - [x] `hexes.py`: H3 assignment, medians, minutes, scores, boundary filter, both weights; ADR-007 residential proxy
@@ -66,7 +66,7 @@
 ## Owner Tasks
 - [ ] Owner: Push `.github/workflows/ci.yml` and `.github/workflows/pages.yml` manually (the PAT lacks `workflow` scope). The files are in the repo locally under `.github/workflows/`. Steps: `git add -f .github/workflows/ci.yml .github/workflows/pages.yml && git commit -m "Add CI and Pages workflows" && git push`
 - [ ] Owner: Settings → Pages → Source: GitHub Actions; make the repository public (or use Pro); run the "pages" workflow; open https://boonethomas.github.io/fifteen-minute-city/
-- [ ] Owner: Check the map on a laptop and a phone (both cities, every layer, the 10/15/20 selector, the tooltip); take two screenshots for the README
+- [ ] Owner: Check the map on a laptop and a phone (all three cities, every layer, the 10/15/20 selector, the tooltip); take two screenshots for the README
 - [ ] Owner: Check CI on GitHub after first push
 - [ ] Owner: Run `python -m fifteen download --city all` when Overpass recovers, then `python -m fifteen run --city all && python -m fifteen analyse && python -m fifteen export-site` to generate real results
 - [ ] Owner: Review all 8 ADRs in `docs/OPEN_DECISIONS.md`

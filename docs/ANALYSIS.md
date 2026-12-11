@@ -33,7 +33,7 @@ groceries, healthcare, education, green_space, public_transport, culture, sport 
 
 ### 1.4 Hypotheses
 
-- **H1.** In both cities the central hexagons reach the maximum score; the difference between
+- **H1.** In all three cities the central hexagons reach the maximum score; the difference between
   the cities lies mainly in the outer districts.
 - **H2.** OSM completeness differs per category between Belgium and the Netherlands, so some
   category comparisons are less fair than others.
@@ -123,7 +123,7 @@ Not computed on fixture data: the fixture has no city boundary, so the buffer co
 The fixture results confirm that the pipeline produces correct, internally consistent output:
 - Scores are computed from per-category minute values.
 - The sensitivity grid correctly shows that slower speeds and stricter thresholds reduce scores.
-- Both cities produce identical results because they share the same fixture graph.
+- All three cities produce identical results because they share the same fixture graph.
 
 No substantive urban-planning conclusions can be drawn from fixture data.
 

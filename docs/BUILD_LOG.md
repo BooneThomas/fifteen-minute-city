@@ -281,7 +281,7 @@ The sensitivity grid re-computes scores for every combination of walking speed (
 | Ghent (fixture) | 5 | 7.0 | 100 % | 7.0 |
 | Eindhoven (fixture) | 5 | 7.0 | 100 % | 7.0 |
 
-**Sensitivity** (`results/sensitivity.csv`, fixture — both cities identical):
+**Sensitivity** (`results/sensitivity.csv`, fixture — all cities identical):
 
 | Speed \ Threshold | 10 min | 15 min | 20 min |
 |---|---|---|---|
@@ -319,7 +319,7 @@ None.
 ### Owner Check — 5 Questions
 
 **1. What is the main result for each city, area- and proxy-weighted (real numbers)?**
-**FIXTURE DATA:** both cities show mean score 7.0 and 100 % at max score, area- and proxy-weighted alike. These are fixture values (8 nodes, all destinations within 440 m). Real data will show different scores and meaningful area vs proxy differences.
+**FIXTURE DATA:** all three cities show mean score 7.0 and 100 % at max score, area- and proxy-weighted alike. These are fixture values (8 nodes, all destinations within 440 m). Real data will show different scores and meaningful area vs proxy differences.
 
 **2. Which category limits the score most in each city?**
 **FIXTURE DATA:** no category limits the score — all are reachable at the main parameters. With real data, the category with the lowest `share_reachable` in `results/category_access.csv` is the bottleneck. Expect `culture` or `sport` to have lower coverage in outer districts.
