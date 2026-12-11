@@ -88,6 +88,15 @@ def test_inspect_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def
     mock.assert_called_once_with("gent")
 
 
+def test_validate_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.analysis.cmd_validate", mock)
+    assert main(["validate"]) == 0
+    mock.assert_called_once()
+
+
 def test_whatif_dispatches_fixture(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     from unittest.mock import MagicMock
 

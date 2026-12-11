@@ -399,6 +399,41 @@ def test_cmd_validate_no_data(tmp_path: Path, capsys) -> None:  # type: ignore[n
     assert "0 passed" in out
 
 
+def test_cmd_validate_failures(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    """cmd_validate catches bad scores, negative times, missing attribution."""
+    import fifteen.analysis as mod
+    from fifteen.analysis import cmd_validate
+
+    results = tmp_path / "results"
+    results.mkdir(parents=True, exist_ok=True)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"h3": "abc", "score": 10, "min_groceries": -5.0},
+                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
+            },
+        ],
+    }
+    (results / "gent_hex.geojson").write_text(json.dumps(geojson))
+    summary_csv = "city,city_key,n_hex\nGhent,gent,1\nX,eindhoven,1\n"
+    (results / "summary.csv").write_text(summary_csv)
+
+    orig = mod.RESULTS_DIR
+    mod.RESULTS_DIR = results
+    try:
+        ret = cmd_validate()
+    finally:
+        mod.RESULTS_DIR = orig
+
+    assert ret == 1
+    out = capsys.readouterr().out
+    assert "FAIL" in out
+    assert "score 10 out of range" in out
+
+
 def test_cmd_stats_no_results(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
     """cmd_stats should return 1 when no results exist."""
     import fifteen.analysis as mod
