@@ -1,0 +1,94 @@
+"""Extra plot tests: with actual data files."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from fifteen.plots import (
+    generate_all_plots,
+    plot_category_access,
+    plot_score_histogram,
+    plot_sensitivity_table,
+)
+
+
+def test_category_access_with_data(tmp_path: Path) -> None:
+    csv = tmp_path / "category_access.csv"
+    df = pd.DataFrame(
+        {
+            "city_key": ["gent", "gent", "eindhoven", "eindhoven"],
+            "category": ["groceries", "healthcare", "groceries", "healthcare"],
+            "share_reachable": [0.85, 0.72, 0.9, 0.65],
+        }
+    )
+    df.to_csv(csv, index=False)
+    out = tmp_path / "cat.png"
+    plot_category_access(csv, out)
+    assert out.exists()
+    assert out.stat().st_size > 100
+
+
+def test_sensitivity_table_with_data(tmp_path: Path) -> None:
+    csv = tmp_path / "sensitivity.csv"
+    rows = []
+    for city in ["gent", "eindhoven"]:
+        for speed in [4.0, 4.8, 5.0]:
+            for threshold in [10, 15, 20]:
+                rows.append(
+                    {
+                        "city_key": city,
+                        "speed_kmh": speed,
+                        "threshold_min": threshold,
+                        "mean_score": 4.5,
+                        "share_max_score": 0.3,
+                    }
+                )
+    pd.DataFrame(rows).to_csv(csv, index=False)
+    out = tmp_path / "sens.png"
+    plot_sensitivity_table(csv, out)
+    assert out.exists()
+    assert out.stat().st_size > 100
+
+
+def test_score_histogram_with_geojson(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+
+    for city_key in ["gent", "eindhoven"]:
+        geojson = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "properties": {"score": s},
+                    "geometry": {"type": "Point", "coordinates": [0, 0]},
+                }
+                for s in [0, 1, 2, 3, 4, 5, 6, 7, 5, 5, 3, 2]
+            ],
+        }
+        (results / f"{city_key}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "hist.png"
+    plot_score_histogram(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
+def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    plots = results / "plots"
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+    monkeypatch.setattr(plots_mod, "PLOTS_DIR", plots)
+
+    ret = generate_all_plots()
+    assert ret == 0
+    assert plots.exists()

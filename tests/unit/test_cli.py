@@ -23,3 +23,67 @@ def test_version_exits_zero(capsys) -> None:  # type: ignore[no-untyped-def]
 
 def test_no_command_returns_zero() -> None:
     assert main([]) == 0
+
+
+def test_analyse_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.pipeline.cmd_analyse", mock)
+    assert main(["analyse"]) == 0
+    mock.assert_called_once()
+
+
+def test_export_site_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.export.cmd_export_site", mock)
+    assert main(["export-site"]) == 0
+    mock.assert_called_once()
+
+
+def test_plots_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.plots.generate_all_plots", mock)
+    assert main(["plots"]) == 0
+    mock.assert_called_once()
+
+
+def test_run_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.pipeline.cmd_run", mock)
+    assert main(["run", "--fixture"]) == 0
+    mock.assert_called_once_with(city="all", offline=False, fixture=True)
+
+
+def test_download_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.osm.cmd_download", mock)
+    assert main(["download", "--city", "gent"]) == 0
+    mock.assert_called_once_with("gent")
+
+
+def test_inspect_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.osm.cmd_inspect", mock)
+    assert main(["inspect", "--city", "gent"]) == 0
+    mock.assert_called_once_with("gent")
+
+
+def test_whatif_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value={"delta": 0.1})
+    monkeypatch.setattr("fifteen.whatif.what_if_fixture", mock)
+    ret = main(["what-if", "--category", "education", "--lat", "51.05", "--lng", "3.72"])
+    assert ret == 0
+    mock.assert_called_once_with(category="education", lat=51.05, lng=3.72)
