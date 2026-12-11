@@ -180,6 +180,7 @@
       ['Mean score', gent.mean_score || '—', eindhoven.mean_score || '—', leuven.mean_score || '—'],
       ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score), pct(leuven.share_max_score)],
       ['Pop-weighted', popScore(gent), popScore(eindhoven), popScore(leuven)],
+      ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
     body.innerHTML = rows.map(function (r) {
@@ -196,6 +197,23 @@
     var val = city.pop_weighted_mean_score;
     if (val === undefined || val === null) return '—';
     return val.toFixed(2);
+  }
+
+  function bottleneck(city) {
+    if (!city.categories) return '—';
+    var worst = null;
+    var worstShare = 1;
+    var labels = {
+      groceries: 'Groceries', healthcare: 'Healthcare',
+      education: 'Education', green_space: 'Green sp.',
+      public_transport: 'Transit', culture: 'Culture', sport: 'Sport',
+    };
+    for (var cat in city.categories) {
+      var share = city.categories[cat].share_reachable;
+      if (share < worstShare) { worstShare = share; worst = cat; }
+    }
+    if (!worst) return '—';
+    return labels[worst] + ' ' + (worstShare * 100).toFixed(0) + '%';
   }
 
   // --- Controls ---
