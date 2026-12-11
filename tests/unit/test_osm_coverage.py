@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import geopandas as gpd
@@ -144,6 +145,34 @@ def test_download_destinations_handles_failure(mock_try: MagicMock) -> None:
     assert len(result) == len(config.category_order)
     for gdf in result.values():
         assert len(gdf) == 0
+
+
+def test_cmd_inspect_missing_boundary(tmp_path: Path) -> None:
+    """_inspect_city handles missing boundary file gracefully."""
+
+    from fifteen.config import CityConfig, load_config
+    from fifteen.osm import _inspect_city
+
+    config = load_config()
+    city = CityConfig(
+        key="test",
+        name="Test",
+        osm_query="Test",
+        country="BE",
+        crs="EPSG:32631",
+        buffer_m=1500,
+    )
+    with patch("fifteen.osm.DATA_DIR", tmp_path):
+        _inspect_city(city, config)
+
+
+def test_cmd_inspect_dispatches() -> None:
+    """cmd_inspect calls _inspect_city for each city."""
+    from fifteen.osm import cmd_inspect
+
+    with patch("fifteen.osm._inspect_city") as mock_inspect:
+        cmd_inspect("gent")
+    mock_inspect.assert_called_once()
 
 
 def test_dedupe_single_item() -> None:
