@@ -196,7 +196,7 @@ def process_destinations(
 
     for _, row in raw.iterrows():
         geom = row.geometry
-        if geom is None or geom.is_empty:
+        if geom is None or not hasattr(geom, "is_empty") or geom.is_empty:
             continue
 
         if isinstance(geom, Point):

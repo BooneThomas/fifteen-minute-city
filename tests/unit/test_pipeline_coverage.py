@@ -1,0 +1,113 @@
+"""Tests for pipeline.py: _save_distances, _export_city_geojson, cmd_analyse."""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from unittest.mock import patch
+
+import networkx as nx
+import pandas as pd
+
+from fifteen.config import CityConfig, load_config
+from fifteen.pipeline import _build_fixture_graph, _export_city_geojson, _save_distances
+
+
+def _make_fixture_graph() -> nx.Graph:
+    return _build_fixture_graph()
+
+
+class TestSaveDistances:
+    def test_builds_dataframe(self) -> None:
+        g = nx.Graph()
+        g.add_node(1, x=0, y=0)
+        g.add_node(2, x=100, y=0)
+        g.add_edge(1, 2, length=100)
+
+        city = CityConfig(
+            key="test",
+            name="Test",
+            osm_query="Test",
+            country="BE",
+            crs="EPSG:32631",
+            buffer_m=1500,
+        )
+        distances = {
+            "groceries": {1: 0.0, 2: 100.0},
+            "healthcare": {1: 200.0},
+        }
+
+        saved_df = None
+
+        def capture_to_parquet(self: pd.DataFrame, path: Path, **kwargs: object) -> None:
+            nonlocal saved_df
+            saved_df = self
+
+        with (
+            patch("fifteen.pipeline.DATA_DIR", Path("/tmp/test_pipeline_cov")),
+            patch.object(pd.DataFrame, "to_parquet", capture_to_parquet),
+        ):
+            _save_distances(city, distances, g)
+
+        assert saved_df is not None
+        assert len(saved_df) == 2
+        assert "distance_m_groceries" in saved_df.columns
+        assert "distance_m_healthcare" in saved_df.columns
+        row2 = saved_df.loc[saved_df["node_id"] == 2.0]
+        assert row2["distance_m_healthcare"].iloc[0] == math.inf
+
+
+class TestExportCityGeojson:
+    def test_writes_geojson(self, tmp_path: Path) -> None:
+        config = load_config()
+        city = CityConfig(
+            key="test",
+            name="Test",
+            osm_query="Test",
+            country="BE",
+            crs="EPSG:32631",
+            buffer_m=1500,
+        )
+
+        hex_df = pd.DataFrame(
+            {
+                "h3": ["891f1d48177ffff"],
+                "score": [5],
+                "n_nodes": [3],
+                "weight_area": [0.5],
+                "weight_residential": [0.3],
+                "min_groceries": [5.2],
+                "min_healthcare": [8.1],
+                "min_education": [float("nan")],
+                "min_green_space": [None],
+                "min_public_transport": [3.0],
+                "min_culture": [12.5],
+                "min_sport": [7.0],
+            }
+        )
+
+        with (
+            patch("fifteen.pipeline.RESULTS_DIR", tmp_path),
+            patch("fifteen.pipeline.DATA_DIR", tmp_path),
+        ):
+            _export_city_geojson(city, hex_df, config)
+
+        path = tmp_path / "test_hex.geojson"
+        assert path.exists()
+        data = json.loads(path.read_text())
+        assert data["type"] == "FeatureCollection"
+        assert len(data["features"]) == 1
+        props = data["features"][0]["properties"]
+        assert props["score"] == 5
+        assert props["min_groceries"] == 5.2
+        assert props["min_education"] is None
+        assert props["min_green_space"] is None
+
+
+class TestCmdAnalyse:
+    def test_cmd_analyse_runs(self) -> None:
+        from fifteen.pipeline import cmd_analyse
+
+        result = cmd_analyse()
+        assert result == 0
