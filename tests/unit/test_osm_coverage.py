@@ -251,6 +251,46 @@ def test_cmd_download_orchestration(tmp_path: Path) -> None:
     assert (tmp_path / "results" / "snapshot.json").exists()
 
 
+def test_cmd_download_strips_colon_columns(tmp_path: Path) -> None:
+    """Destination GeoDataFrames with colon-containing columns are saved without them."""
+    import networkx as nx
+
+    from fifteen.osm import cmd_download
+
+    boundary = gpd.GeoDataFrame(
+        geometry=[Point(3.72, 51.05).buffer(0.01)],
+        crs="EPSG:4326",
+    )
+
+    g = nx.MultiDiGraph(crs="EPSG:4326")
+    g.add_node(1, x=3.72, y=51.05)
+    g.add_node(2, x=3.73, y=51.06)
+    g.add_edge(1, 2, length=500.0)
+
+    dests = {
+        "groceries": gpd.GeoDataFrame(
+            {"name": ["Shop"], "ref:apb": ["123"]},
+            geometry=[Point(3.72, 51.05)],
+            crs="EPSG:4326",
+        ),
+    }
+
+    with (
+        patch("fifteen.osm.download_boundary", return_value=boundary),
+        patch("fifteen.osm.download_network", return_value=g),
+        patch("fifteen.osm.download_destinations", return_value=dests),
+        patch("fifteen.osm.DATA_DIR", tmp_path),
+        patch("fifteen.osm.RESULTS_DIR", tmp_path / "results"),
+        patch("fifteen.osm.PROJECT_ROOT", tmp_path.parent),
+    ):
+        result = cmd_download("gent")
+
+    assert result == 0
+    saved = gpd.read_file(tmp_path / "gent_dest_groceries.gpkg")
+    assert "ref:apb" not in saved.columns
+    assert "name" in saved.columns
+
+
 def test_dedupe_single_item() -> None:
     """Single-item GeoDataFrame returns unchanged."""
     from fifteen.osm import dedupe_destinations
