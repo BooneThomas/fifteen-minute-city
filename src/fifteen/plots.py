@@ -188,6 +188,77 @@ def plot_city_comparison(summary_csv: Path, out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_gap_heatmap(out: Path) -> None:
+    """Heatmap: number of hexagons missing each category, per city."""
+    cities = ["gent", "eindhoven", "leuven"]
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    categories = [
+        "groceries",
+        "healthcare",
+        "education",
+        "green_space",
+        "public_transport",
+        "culture",
+        "sport",
+    ]
+    cat_labels = [c.replace("_", " ").title() for c in categories]
+    threshold = 15.0
+
+    data: list[list[int]] = []
+    valid_cities: list[str] = []
+    for city_key in cities:
+        geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        if not geojson_path.exists():
+            continue
+        with open(geojson_path) as f:
+            gj = json.load(f)
+
+        gaps = []
+        for cat in categories:
+            col = f"min_{cat}"
+            count = sum(
+                1
+                for feat in gj["features"]
+                if feat["properties"]["score"] < 7
+                and (feat["properties"].get(col) is None or feat["properties"][col] > threshold)
+            )
+            gaps.append(count)
+        data.append(gaps)
+        valid_cities.append(names.get(city_key, city_key))
+
+    if not data:
+        return
+
+    import numpy as np
+
+    arr = np.array(data)
+    fig, ax = plt.subplots(figsize=(10, 3.5))
+    im = ax.imshow(arr, cmap="YlOrRd", aspect="auto")
+    ax.set_xticks(range(len(cat_labels)))
+    ax.set_xticklabels(cat_labels, rotation=30, ha="right")
+    ax.set_yticks(range(len(valid_cities)))
+    ax.set_yticklabels(valid_cities)
+
+    for i in range(len(valid_cities)):
+        for j in range(len(cat_labels)):
+            ax.text(
+                j,
+                i,
+                str(arr[i, j]),
+                ha="center",
+                va="center",
+                fontsize=9,
+                color="white" if arr[i, j] > arr.max() * 0.6 else "black",
+            )
+
+    fig.colorbar(im, ax=ax, label="Hexagons missing category")
+    ax.set_title("Gap analysis: missing categories per city")
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -206,5 +277,6 @@ def generate_all_plots() -> int:
         RESULTS_DIR / "summary.csv",
         PLOTS_DIR / "city_comparison.png",
     )
+    plot_gap_heatmap(PLOTS_DIR / "gap_heatmap.png")
     logger.info("All plots generated")
     return 0

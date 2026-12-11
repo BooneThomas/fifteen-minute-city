@@ -108,6 +108,44 @@ def test_city_comparison_without_gini(tmp_path: Path) -> None:
     assert out.stat().st_size > 500
 
 
+def test_gap_heatmap_with_data(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "score": 5,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 20.0,
+                    "min_education": 3.0,
+                    "min_green_space": 2.0,
+                    "min_public_transport": 4.0,
+                    "min_culture": None,
+                    "min_sport": 6.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [0, 0]},
+            }
+        ],
+    }
+    for city in ["gent", "eindhoven", "leuven"]:
+        (results / f"{city}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "gap.png"
+
+    from fifteen.plots import plot_gap_heatmap
+
+    plot_gap_heatmap(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 
