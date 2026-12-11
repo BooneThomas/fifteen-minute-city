@@ -261,6 +261,7 @@
       ['Walkability index', wiStr(gent), wiStr(eindhoven), wiStr(leuven)],
       ['Inner / Outer', innerOuter(gent), innerOuter(eindhoven), innerOuter(leuven)],
       ["Moran's I", moranStr(gent), moranStr(eindhoven), moranStr(leuven)],
+      ['Near miss', nearMissStr(gent), nearMissStr(eindhoven), nearMissStr(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -303,6 +304,13 @@
     var val = city.morans_i;
     if (val === undefined || val === null) return '—';
     return val.toFixed(3);
+  }
+
+  function nearMissStr(city) {
+    var count = city.near_miss_count;
+    var share = city.near_miss_share;
+    if (count === undefined || count === null) return '—';
+    return count + ' (' + (share * 100).toFixed(1) + '%)';
   }
 
   function p10p90(city) {

@@ -611,7 +611,7 @@ def near_miss_analysis(
             is_nan = isinstance(val, float) and math.isnan(val)
             if not is_nan and threshold_min < val <= threshold_min + margin_min:
                 count += 1
-                total_near_miss_hexagons.add(int(idx))  # type: ignore[arg-type]
+                total_near_miss_hexagons.add(int(idx))
         per_cat[cat] = count
 
     return {
