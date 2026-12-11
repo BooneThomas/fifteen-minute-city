@@ -357,6 +357,11 @@ def cmd_stats() -> int:
         mi = summary.get("morans_i")
         if mi is not None:
             print(f"  Moran's I ({city_key}): {mi:.4f} (spatial clustering)")
+        nm = near_miss_analysis(hex_df, config.category_order)
+        if nm["total_near_miss"] > 0:
+            top = sorted(nm["per_category"].items(), key=lambda x: x[1], reverse=True)[:3]
+            nm_str = ", ".join(f"{c} ({n})" for c, n in top)
+            print(f"  Near misses ({city_key}): {nm['total_near_miss']} hexagons ({nm_str})")
 
     print(f"\n  Source: {summary_path}")
     return 0
@@ -572,3 +577,46 @@ def morans_i(df: pd.DataFrame) -> float | None:
         return None
 
     return round(float(n / total_w * numerator / denominator), 4)
+
+
+def near_miss_analysis(
+    df: pd.DataFrame,
+    category_order: list[str],
+    threshold_min: float = 15.0,
+    margin_min: float = 2.0,
+) -> dict[str, Any]:
+    """Count hexagons that would gain a category with a small threshold increase.
+
+    A "near miss" is a hexagon where a category's walking time exceeds the
+    threshold by at most *margin_min* minutes. These hexagons represent
+    low-hanging fruit: a small improvement (faster pedestrian route,
+    new crossing, slightly relaxed threshold) would increase their score.
+    """
+    n_hex = len(df)
+    if n_hex == 0:
+        return {"total_near_miss": 0, "per_category": {}}
+
+    per_cat: dict[str, int] = {}
+    total_near_miss_hexagons: set[int] = set()
+
+    for cat in category_order:
+        col = f"min_{cat}"
+        if col not in df.columns:
+            continue
+        count = 0
+        for idx, row in df.iterrows():
+            val = row.get(col)
+            if val is None:
+                continue
+            is_nan = isinstance(val, float) and math.isnan(val)
+            if not is_nan and threshold_min < val <= threshold_min + margin_min:
+                count += 1
+                total_near_miss_hexagons.add(int(idx))  # type: ignore[arg-type]
+        per_cat[cat] = count
+
+    return {
+        "total_near_miss": len(total_near_miss_hexagons),
+        "share_near_miss": round(len(total_near_miss_hexagons) / n_hex, 4) if n_hex else 0,
+        "margin_min": margin_min,
+        "per_category": per_cat,
+    }

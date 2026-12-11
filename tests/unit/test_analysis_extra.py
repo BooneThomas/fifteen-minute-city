@@ -13,6 +13,7 @@ from fifteen.analysis import (
     gini,
     load_hex_df,
     morans_i,
+    near_miss_analysis,
     priority_areas,
     sensitivity_grid,
 )
@@ -602,3 +603,27 @@ def test_morans_i_no_h3_column() -> None:
     """Moran's I returns None when h3 column is missing."""
     df = pd.DataFrame([{"score": 5}, {"score": 3}, {"score": 7}, {"score": 1}])
     assert morans_i(df) is None
+
+
+def test_near_miss_analysis() -> None:
+    """near_miss_analysis counts hexagons just outside the threshold."""
+    df = pd.DataFrame(
+        [
+            {"score": 1, "min_groceries": 10.0, "min_healthcare": 16.0},
+            {"score": 2, "min_groceries": 5.0, "min_healthcare": 8.0},
+            {"score": 1, "min_groceries": 14.0, "min_healthcare": 16.5},
+        ]
+    )
+    result = near_miss_analysis(
+        df, ["groceries", "healthcare"], threshold_min=15.0, margin_min=2.0
+    )
+    assert result["total_near_miss"] == 2
+    assert result["per_category"]["healthcare"] == 2
+    assert result["per_category"]["groceries"] == 0
+
+
+def test_near_miss_empty() -> None:
+    """near_miss_analysis handles empty DataFrame."""
+    df = pd.DataFrame(columns=["score", "min_groceries"])
+    result = near_miss_analysis(df, ["groceries"], threshold_min=15.0)
+    assert result["total_near_miss"] == 0
