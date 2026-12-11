@@ -299,5 +299,8 @@
   loadSummary();
   updateLegend();
   loadData('gent', function () { updateHexLayer(); });
+  // Preload other cities for instant switching
+  loadData('eindhoven', function () {});
+  loadData('leuven', function () {});
 
 })();
