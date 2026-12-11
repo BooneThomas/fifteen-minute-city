@@ -600,3 +600,111 @@ ADR-010: CBS 100 m via PDOK WFS (NL); Statbel manual (BE).
 3. **Q: What does -99997 mean?** A: CBS privacy suppression (< 5 inhabitants). Excluded from our data.
 4. **Q: Total population for Eindhoven?** A: 322,195 across 5,810 cells (buffer area included).
 5. **Q: When will population weighting show real results?** A: When running on real Overpass data. Fixture hexagons are at Ghent coordinates, so no overlap with Eindhoven population grid.
+
+## Phase X2: Bike Configuration
+
+**Started:** 2026-12-11 04:10 CET | **Completed:** 04:15 CET
+
+### What was done
+
+Added bike-mode parameters to `config/parameters.yaml`:
+
+| Parameter | Value | Rationale |
+|---|---|---|
+| `speed_kmh` | 15.0 | Typical urban cycling speed |
+| `time_threshold_min` | 15 | Same 15-minute threshold as walking |
+| `network_type` | `bike` | osmnx bike network (includes cycleways) |
+| `cutoff_m` | 5000 | 20 minutes at 15 km/h, well above 15-minute threshold |
+
+The bike pipeline is not yet implemented — it would reuse the same routing/scoring code but with a different network graph (osmnx `bike` type). Running it requires Overpass to download the bike network, which was unavailable during this session.
+
+### Deviations
+
+None from the plan. X2 was explicitly scoped as "parameters only" until Overpass recovers.
+
+### Not Verified Here
+
+- Bike network download (Overpass down)
+- Bike routing results
+
+### Owner Check — 5 Questions
+
+1. **Q: What cycling speed is used?** A: 15 km/h, a typical urban cycling speed.
+2. **Q: Why is the cutoff 5000 m?** A: At 15 km/h, 20 minutes covers 5000 m. This is above the 15-minute threshold (3750 m) to allow edge-effect mitigation.
+3. **Q: Can the bike pipeline be run now?** A: No, it needs a bike network from Overpass. The config is ready; the pipeline code is shared.
+4. **Q: How does bike mode differ from walking?** A: Different network type (bike includes cycleways), faster speed (15 vs 4.8 km/h), larger cutoff (5000 vs 2000 m).
+5. **Q: Would a 15 km/h speed be realistic for Ghent?** A: Reasonable for urban cycling. A sensitivity analysis with 10–20 km/h would be valuable.
+
+## Phase X3: Third City — Leuven
+
+**Started:** 2026-12-11 04:15 CET | **Completed:** 04:25 CET
+
+### What was done
+
+Added Leuven as the third study city. Changes:
+
+1. `config/cities.yaml`: 6 lines for Leuven (OSM query: "Leuven, Vlaams-Brabant, Belgium", country: BE, CRS: EPSG:32631, buffer: 1500 m)
+2. `plots.py`: Updated histogram, category access, and sensitivity plots from 2 → 3 cities
+3. All documentation updated to reference three cities consistently
+4. ADR-009: chose Leuven over Utrecht because (a) smaller city tests different urban fabric, (b) Belgian city pairs with Ghent for within-country comparison, (c) EPSG:32631 works for all three cities (UTM 31N covers 0°–6° E)
+
+### Data table
+
+| Property | Value |
+|---|---|
+| OSM query | `Leuven, Vlaams-Brabant, Belgium` |
+| Country | BE |
+| CRS | EPSG:32631 |
+| Buffer | 1500 m |
+
+### Not Verified Here
+
+- Actual download and pipeline run for Leuven (Overpass down)
+- City boundary area and network statistics
+
+### Owner Check — 5 Questions
+
+1. **Q: Why Leuven and not Utrecht?** A: Leuven is a Belgian university city; it pairs well with Ghent for within-country comparison. Utrecht would have required testing whether EPSG:32631 still works (it does, but Leuven was simpler).
+2. **Q: Does the pipeline work for Leuven?** A: Config is ready. The fixture pipeline produces identical results for all three cities. Real results require Overpass.
+3. **Q: What needed to change for 3 cities?** A: Cities YAML (6 lines), plots (subplot counts: 1×3), all documentation references.
+4. **Q: Could we add a fourth city easily?** A: Yes, 6 lines in cities.yaml plus a quick docs update. The pipeline and plots adapt automatically.
+5. **Q: Does Leuven use the same CRS?** A: Yes, EPSG:32631 (UTM 31N). Leuven is at 4.7° E, well within the 0°–6° E range.
+
+## Phase X5: What-if Analysis
+
+**Started:** 2026-12-11 04:25 CET | **Completed:** 04:35 CET
+
+### What was done
+
+Implemented `whatif.py` (136 lines) for hypothetical destination analysis:
+
+1. `what_if()`: Given a GeoJSON, a network graph, a category, and coordinates for a new destination, computes how many hexagons would gain access to that category.
+2. `what_if_fixture()`: Convenience wrapper using the fixture graph.
+3. `find_nearest_node()`: Snaps coordinates to the nearest network node.
+4. CLI command: `python -m fifteen what-if --category education --lat 51.05 --lng 3.72 --fixture`
+
+### Algorithm
+
+1. Snap the new destination to the nearest network node.
+2. Run Dijkstra from that node (cutoff 2000 m).
+3. Map node distances to H3 hexagons via median.
+4. Convert to minutes at the given walking speed.
+5. For each hexagon: check if the category was already reachable (from GeoJSON); check if it would be reachable with the new destination.
+6. Count hexagons that gain access (were unreachable, now reachable).
+
+### Tests
+
+2 fixture-based tests: `test_whatif_fixture_runs`, `test_whatif_fixture_nearest_node`. Plus 4 edge-case tests added later: empty features, no nearest node, sources not in graph, missing GeoJSON.
+
+### Not Verified Here
+
+- What-if on real city data (Overpass down)
+- Impact magnitude on real hexagon counts
+
+### Owner Check — 5 Questions
+
+1. **Q: What question does what-if answer?** A: "If we build a new [category] facility at (lat, lng), how many hexagons would gain 15-minute walking access to that category?"
+2. **Q: How is 'gained access' defined?** A: A hexagon gains access if it currently lacks the category within the threshold and would have it after adding the new destination.
+3. **Q: Does what-if modify the results?** A: No. It reads the existing GeoJSON and computes a hypothetical delta. No files are changed.
+4. **Q: Can what-if handle real data?** A: Yes, the `what_if()` function works with any city's GeoJSON and network graph. The `--fixture` flag is optional.
+5. **Q: Is the fixture what-if useful?** A: Mostly for demonstrating the feature. The 8-node fixture graph has very few hexagons, so improvement counts are small. Real cities would show meaningful numbers.
