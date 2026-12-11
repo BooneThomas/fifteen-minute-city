@@ -285,6 +285,7 @@ alleen de 'woestijn'-hexagonen tonen (score 0–2) of juist de volledig bediende
 | Centrum-periferie Gent | 6,09 vs 3,61 (verschil 2,48) | `results/summary.csv` |
 | Centrum-periferie Eindhoven | 6,48 vs 4,04 (verschil 2,44) | `results/summary.csv` |
 | Centrum-periferie Leuven | 6,46 vs 4,65 (verschil 1,81) | `results/summary.csv` |
+| Walkability index Gent / Eindhoven / Leuven | 72,9 / 78,3 / 82,9 | `results/summary.csv` |
 | Tests | 292 (99% coverage) | `pytest -q` |
 
 ---

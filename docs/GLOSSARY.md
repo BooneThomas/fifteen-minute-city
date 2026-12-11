@@ -79,3 +79,5 @@ Terms used in this project, with examples from the codebase.
 **Centre–periphery gradient** — The difference in mean score between inner hexagons (above-median node density) and outer hexagons (below-median). Measures how sharply access declines at the edge of the city. Ghent has the steepest gradient (2.48 points).
 
 **Validate** — The `python -m fifteen validate` command that checks result integrity: score ranges, non-negative walking times, attribution presence, and CSV–GeoJSON consistency.
+
+**Walkability index** — A composite score (0–100) combining coverage (50%, mean score / max), equity (30%, 1 − Gini), and inclusion (20%, 1 − desert share). Leuven scores highest (82.9), followed by Eindhoven (78.3) and Ghent (72.9).
