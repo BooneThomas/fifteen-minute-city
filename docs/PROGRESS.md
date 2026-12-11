@@ -51,11 +51,11 @@
 ## Phase 7: Final polish (≈45 min) ✓
 - [x] README: map link, method, results, how to run, limitations, attribution
 - [x] Run every README command from a fresh clone in `/tmp` — reproduce.sh --fixture passes
-- [x] GLOSSARY complete (37 terms)
+- [x] GLOSSARY complete (45 terms)
 - [x] BUILD_LOG updated through all phases
 
 ## Phase 8: Study guide (≈40 min) ✓
-- [x] `docs/STUDY_GUIDE.md` in Dutch (453 lines)
+- [x] `docs/STUDY_GUIDE.md` in Dutch (535 lines, 29 vragen)
 
 ## Optional Phases
 - [x] X1: Population weighting — CBS 100m grid via PDOK WFS for Eindhoven (5810 cells, 322k population); Belgian cities use residential proxy (Statbel not machine-accessible). ADR-010.
@@ -69,5 +69,5 @@
 - [ ] Owner: Settings → Pages → Source: GitHub Actions; make the repository public (or use Pro); run the "pages" workflow; open https://boonethomas.github.io/fifteen-minute-city/
 - [ ] Owner: Check the map on a laptop and a phone (all three cities, every layer, the 10/15/20 selector, the tooltip); take two screenshots for the README
 - [ ] Owner: Check CI on GitHub after first push
-- [ ] Owner: Review all 11 ADRs in `docs/OPEN_DECISIONS.md`
+- [ ] Owner: Review all 14 decisions in `docs/OPEN_DECISIONS.md` (11 with ADRs, 3 implicit)
 - [ ] Owner: Download Statbel 1 km population grid for Ghent and Leuven (web portal, manual) → save as `data/population/gent_population.json` and `leuven_population.json` in the same format as `eindhoven_population.json`
