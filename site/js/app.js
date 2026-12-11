@@ -391,13 +391,62 @@
     URL.revokeObjectURL(url);
   });
 
+  // --- URL hash state ---
+
+  function readHash() {
+    var params = {};
+    var hash = window.location.hash.substring(1);
+    hash.split('&').forEach(function (part) {
+      var kv = part.split('=');
+      if (kv.length === 2) params[kv[0]] = decodeURIComponent(kv[1]);
+    });
+    return params;
+  }
+
+  function writeHash() {
+    var parts = ['city=' + state.city, 'layer=' + state.layer];
+    if (state.threshold !== 15) parts.push('threshold=' + state.threshold);
+    window.location.hash = parts.join('&');
+  }
+
+  function applyHash() {
+    var params = readHash();
+    if (params.city && CITIES[params.city]) {
+      state.city = params.city;
+      var btns = document.querySelectorAll('#city-buttons button');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', btns[i].getAttribute('data-city') === state.city);
+      }
+    }
+    if (params.layer) {
+      state.layer = params.layer;
+      document.getElementById('layer-select').value = params.layer;
+    }
+    if (params.threshold) {
+      state.threshold = parseInt(params.threshold, 10);
+      document.getElementById('threshold-select').value = state.threshold;
+      document.getElementById('threshold-label').textContent = state.threshold;
+    }
+  }
+
   // --- Init ---
 
+  applyHash();
   loadSummary();
   updateLegend();
-  loadData('gent', function () { updateHexLayer(); });
+  loadData(state.city, function () {
+    updateHexLayer();
+    var c = CITIES[state.city];
+    map.setView([c.lat, c.lng], c.zoom);
+  });
   // Preload other cities for instant switching
-  loadData('eindhoven', function () {});
-  loadData('leuven', function () {});
+  var preloadCities = ['gent', 'eindhoven', 'leuven'].filter(function (c) { return c !== state.city; });
+  preloadCities.forEach(function (c) { loadData(c, function () {}); });
+
+  // Update hash on state change
+  var origSwitchCity = document.getElementById('city-buttons');
+  origSwitchCity.addEventListener('click', function () { setTimeout(writeHash, 50); });
+  document.getElementById('layer-select').addEventListener('change', function () { setTimeout(writeHash, 50); });
+  document.getElementById('threshold-select').addEventListener('change', function () { setTimeout(writeHash, 50); });
 
 })();
