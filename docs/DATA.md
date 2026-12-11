@@ -9,7 +9,7 @@ data (network + all 7 destination categories).
 
 | Field | Ghent (real) | Eindhoven (real) | Leuven (real) |
 |---|---|---|---|
-| Boundary area (km²) | 157.64 | 88.87 | 56.63 |
+| Boundary area (km²) | 157.64 | 89.36 | 57.49 |
 | OSM boundary query | `Gent, Oost-Vlaanderen, Belgium` | `Eindhoven, Noord-Brabant, Netherlands` | `Leuven, Vlaams-Brabant, Belgium` |
 | CRS | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) |
 | Buffer | 1,500 m | 1,500 m | 1,500 m |
