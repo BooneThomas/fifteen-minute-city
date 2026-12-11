@@ -288,7 +288,7 @@ The sensitivity grid re-computes scores for every combination of walking speed (
 | groceries | 58.9% (8.34 min) | 64.4% (9.09 min) | 67.4% (9.63 min) |
 | culture | 50.9% (10.79 min) | 73.8% (8.70 min) | 70.4% (9.81 min) |
 
-**Bottlenecks:** Ghent — culture (50.9%); Eindhoven — healthcare (57.4%); Leuven — culture (70.4% — still above Ghent's culture, reflecting Leuven's compact layout).
+**Bottlenecks:** Ghent — culture (50.9%); Eindhoven — healthcare (57.4%); Leuven — groceries (67.4%).
 
 **Sensitivity, Ghent** (`results/sensitivity.csv`):
 
@@ -324,7 +324,7 @@ None.
 **Ghent:** mean 4.85, 42.9% at max score, area-weighted 4.85. **Eindhoven:** mean 5.28, 47.7% at max, area-weighted 5.28, population-weighted 6.74 (84.0% at max). **Leuven:** mean 5.56, 49.3% at max, area-weighted 5.56. Population weighting is only available for Eindhoven (CBS grid); Belgian cities lack machine-accessible Statbel data. The population-weighted score is much higher because most people live in well-connected central areas.
 
 **2. Which category limits the score most in each city?**
-**Ghent:** culture (50.9% reachable, median 10.79 min). **Eindhoven:** healthcare (57.4%, median 10.63 min). **Leuven:** culture (70.4%, median 9.81 min — still the lowest category despite being high in absolute terms). Culture relies on a relatively sparse set of venues, making it the typical bottleneck.
+**Ghent:** culture (50.9% reachable, median 10.79 min). **Eindhoven:** healthcare (57.4%, median 10.63 min). **Leuven:** groceries (67.4%, median 9.63 min). The bottleneck differs between cities, reflecting different urban layouts and OSM data coverage.
 
 **3. What changes more: the threshold or the walking speed (H3, real numbers)?**
 Threshold dominates. For Ghent: threshold 10→20 at 4.8 km/h adds 29.7pp to the max-score share; speed 4.0→5.0 at 15 min adds 10.2pp. The threshold has ~3× the effect. This is structural: a 50% threshold increase (10→15 min) adds more reachable area than a 25% speed increase (4.0→5.0 km/h) because walking distance grows linearly with both.

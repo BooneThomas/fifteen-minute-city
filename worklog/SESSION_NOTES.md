@@ -20,7 +20,7 @@
 |------|----------|-----------|------------|------------|--------------|
 | Ghent | 1,400 | 4.85 | 42.9% | Culture (50.9%) | — |
 | Eindhoven | 907 | 5.28 | 47.7% | Healthcare (57.4%) | 6.74 (84.0%) |
-| Leuven | 487 | 5.56 | 49.3% | Culture (70.4%) | — |
+| Leuven | 487 | 5.56 | 49.3% | Groceries (67.4%) | — |
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete

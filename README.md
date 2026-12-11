@@ -34,7 +34,7 @@ flowchart LR
 | Mean score | 4.85 | 5.28 | 5.56 |
 | Share full score | 42.9% | 47.7% | 49.3% |
 | Pop-weighted mean | — | 6.74 | — |
-| Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Culture (70.4%) |
+| Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Groceries (67.4%) |
 
 *Source: `results/summary.csv`. All three cities use real OSM data.*
 

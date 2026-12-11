@@ -168,8 +168,8 @@ het compactst en het best scorend van de drie. Bron: `results/summary.csv`."
 
 **13. Welke categorie is het moeilijkst bereikbaar?**
 "In Gent is cultuur het moeilijkst (50,9% bereikbaar, mediaan 10,8 min). In Eindhoven
-is gezondheidszorg het knelpunt (57,4% bereikbaar, mediaan 10,6 min). In Leuven scoort
-cultuur het laagst (70,4% bereikbaar, mediaan 9,8 min), maar zelfs dat is beter dan Gent.
+is gezondheidszorg het knelpunt (57,4% bereikbaar, mediaan 10,6 min). In Leuven is
+boodschappen het knelpunt (67,4% bereikbaar, mediaan 9,6 min), gevolgd door cultuur (70,4%).
 Alle drie de steden scoren het best op OV (>87%) en sport (>85%). Bron: `results/category_access.csv`."
 
 **14. Wat toont de gevoeligheidsanalyse?**
