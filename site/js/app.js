@@ -81,9 +81,11 @@
     var colour;
 
     if (state.layer === 'score') {
-      // Recompute score for the current threshold
       var score = recomputeScore(props, state.threshold);
       colour = scoreColour(score);
+    } else if (state.layer === 'desert') {
+      var dscore = recomputeScore(props, state.threshold);
+      colour = dscore <= 2 ? '#dc3545' : '#28a745';
     } else {
       var minCol = 'min_' + state.layer;
       colour = minutesColour(props[minCol]);
@@ -157,6 +159,11 @@
 
     if (state.layer === 'score') {
       items = scoreLegend();
+    } else if (state.layer === 'desert') {
+      items = [
+        { colour: '#dc3545', label: 'Desert (score ≤ 2)' },
+        { colour: '#28a745', label: 'Served (score > 2)' },
+      ];
     } else {
       items = minutesLegend();
     }
