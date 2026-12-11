@@ -40,8 +40,13 @@ def test_full_fixture_pipeline_consistency(tmp_path: Path, monkeypatch: object) 
             assert "weight_area" in props
             assert "weight_residential" in props
             for cat in (
-                "groceries", "healthcare", "education", "green_space",
-                "public_transport", "culture", "sport",
+                "groceries",
+                "healthcare",
+                "education",
+                "green_space",
+                "public_transport",
+                "culture",
+                "sport",
             ):
                 assert f"min_{cat}" in props
 
