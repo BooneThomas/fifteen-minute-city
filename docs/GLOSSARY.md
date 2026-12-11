@@ -56,4 +56,14 @@ Terms used in this project, with examples from the codebase.
 
 **Leaflet** — An open-source JavaScript library for interactive maps. The project vendors Leaflet 1.9.4 (BSD-2-Clause) in `site/vendor/leaflet/` to avoid CDN dependencies.
 
-**ADR (Architecture Decision Record)** — A short document recording a design decision, its context, alternatives considered, and the rationale for the choice. This project has 9 ADRs in `docs/decisions/`.
+**ADR (Architecture Decision Record)** — A short document recording a design decision, its context, alternatives considered, and the rationale for the choice. This project has 10 ADRs in `docs/decisions/`.
+
+**CBS (Centraal Bureau voor de Statistiek)** — The national statistics office of the Netherlands. The project uses the CBS 100 m population grid (Vierkantstatistieken 2022, CC-BY 4.0) for population-weighted accessibility scores in Eindhoven.
+
+**PDOK (Publieke Dienstverlening Op de Kaart)** — A Dutch government platform providing geographic web services. The project downloads CBS population data via the PDOK WFS endpoint.
+
+**WFS (Web Feature Service)** — An OGC standard for requesting geographic features over HTTP. Used to download CBS population grid cells programmatically.
+
+**Statbel** — The Belgian federal statistical office. Publishes population grids, but the web portal requires manual download (not machine-accessible). Belgian cities use the residential proxy until Statbel data is provided.
+
+**Population weighting** — Weighting hexagon scores by the number of inhabitants rather than by area or network node count. Gives a fairer picture of how many people benefit from walkability. Implemented in `population.py`.
