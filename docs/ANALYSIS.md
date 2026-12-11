@@ -372,6 +372,25 @@ centre–periphery gradient (§4.6).
 
 Source: `results/summary.csv`, column `morans_i`.
 
+### 4.11 Near-miss analysis: low-hanging fruit
+
+A "near miss" is a hexagon where at least one category's walking time exceeds the
+15-minute threshold by at most 2 minutes (i.e., between 15.0 and 17.0 min). These
+represent low-hanging fruit: a small infrastructure change could bring them within
+the threshold.
+
+| City | Near-miss hexagons | Top category | 2nd | 3rd |
+|------|-------------------|-------------|-----|-----|
+| Ghent | 312 (22.3%) | Culture (82) | Groceries (73) | Green space (62) |
+| Eindhoven | 194 (21.4%) | Groceries (59) | Healthcare (59) | Culture (54) |
+| Leuven | 133 (27.3%) | Groceries (35) | Healthcare (35) | Education (30) |
+
+Over 20% of hexagons in every city are within 2 minutes of gaining a new reachable
+category. This suggests that targeted improvements — a new pedestrian crossing,
+a shortcut, or a relocated facility — could meaningfully improve scores.
+
+Source: computed from `results/<city>_hex.geojson` using `analysis.near_miss_analysis()`.
+
 ---
 
 ## 5. Limitations
