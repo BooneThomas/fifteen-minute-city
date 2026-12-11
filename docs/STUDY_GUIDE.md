@@ -1,9 +1,5 @@
 # Studiegids — Vijftienminutenstad: Gent, Eindhoven en Leuven
 
-> **FIXTURE DATA** — De resultaten in deze gids komen van een test-graaf (8 nodes, 7 edges), niet
-> van echte stadsdata. Overpass was onbereikbaar tijdens de bouw. Vervang door echte data met
-> `python -m fifteen download --city all` zodra Overpass weer werkt.
-
 ---
 
 ## 1. Pitch
@@ -84,7 +80,7 @@ Meerdere nodes kunnen in dezelfde cel vallen; dan nemen we de mediaan van de afs
 
 Alle 7 categorieën zijn binnen 15 minuten bereikbaar → **score = 7/7**.
 
-Bron: `results/summary.csv` → mean_score = 7,0 voor alle 5 hexagonen.
+Bron: `results/summary.csv`. In het echte project: Gent 4,85, Eindhoven 5,28, Leuven 5,56.
 
 ---
 
@@ -167,12 +163,14 @@ categorieën zijn niet bereikbaar binnen de drempel."
 **12. Wat is het hoofdresultaat?**
 "Gent: gemiddelde score 4,85/7, 42,9% van 1.400 hexagonen bereikt alle 7 categorieën.
 Eindhoven: gemiddelde 5,28/7, 47,7% van 907 hexagonen. Met bevolkingsweging (CBS) stijgt
-Eindhoven naar 6,74 (84% bereikt alles). Bron: `results/summary.csv`."
+Eindhoven naar 6,74 (84% bereikt alles). Leuven: gemiddelde 5,56/7, 49,3% van 487 hexagonen —
+het compactst en het best scorend van de drie. Bron: `results/summary.csv`."
 
 **13. Welke categorie is het moeilijkst bereikbaar?**
 "In Gent is cultuur het moeilijkst (50,9% bereikbaar, mediaan 10,8 min). In Eindhoven
-is gezondheidszorg het knelpunt (57,4% bereikbaar, mediaan 10,6 min). Beide steden
-scoren het best op OV en sport (>85%). Bron: `results/category_access.csv`."
+is gezondheidszorg het knelpunt (57,4% bereikbaar, mediaan 10,6 min). In Leuven scoort
+cultuur het laagst (70,4% bereikbaar, mediaan 9,8 min), maar zelfs dat is beter dan Gent.
+Alle drie de steden scoren het best op OV (>87%) en sport (>85%). Bron: `results/category_access.csv`."
 
 **14. Wat toont de gevoeligheidsanalyse?**
 "Bij 4,0 km/h en 10 minuten bereikt slechts 20,7% van de hexagonen alle categorieën. Bij
@@ -215,7 +213,7 @@ er slecht zijn."
 
 | Zwak punt | Hoe het te zeggen |
 |---|---|
-| Leuven nog op fixture | "Gent en Eindhoven draaien op echte OSM-data. Leuven-download is bezig maar nog niet klaar. De eigenaar kan met één commando de rest genereren." |
+| Geen bevolkingsdata voor BE | "Voor Gent en Leuven ontbreekt bevolkingsdata. We gebruiken het aantal knooppunten als proxy. Voor Eindhoven is er CBS-data (100 m-raster, 236.000 inwoners)." |
 | Beperkte bevolkingsdata | "Voor Eindhoven heb ik CBS-data (100 m-raster, 322.000 inwoners). Voor Gent en Leuven gebruik ik het aantal knooppunten als proxy omdat Statbel handmatig gedownload moet worden." |
 | OSM-volledigheid | "OpenStreetMap is niet compleet. Een missende bestemming ziet eruit als een echt gat. Ik benoem dit expliciet op de kaart en in de analyse." |
 | Eén loopsnelheid | "4,8 km/h is een gemiddelde. Ouderen, kinderen en mensen met een beperking lopen langzamer. De gevoeligheidsanalyse test 4,0 en 5,0 km/h." |
@@ -233,14 +231,22 @@ er slecht zijn."
 | H3-resolutie | 9 (~0,1 km²) | `config/parameters.yaml` |
 | Dijkstra-cutoff | 2000 m | `config/parameters.yaml` |
 | Buffer | 1500 m | `config/cities.yaml` |
-| Hexagonen Gent (echt) | 1.400 | `results/summary.csv` |
-| Nodes Gent (echt) | 38.691 | `results/snapshot.json` |
-| Mean score Gent (echt) | 4,85 | `results/summary.csv` |
-| Share full score Gent (echt) | 42,9% | `results/summary.csv` |
+| Hexagonen Gent | 1.400 | `results/summary.csv` |
+| Hexagonen Eindhoven | 907 | `results/summary.csv` |
+| Hexagonen Leuven | 487 | `results/summary.csv` |
+| Nodes Gent | 38.691 | `results/snapshot.json` |
+| Nodes Eindhoven | 39.769 | `results/snapshot.json` |
+| Nodes Leuven | 16.369 | `results/snapshot.json` |
+| Mean score Gent | 4,85 | `results/summary.csv` |
+| Mean score Eindhoven | 5,28 (bevolkingsgewogen 6,74) | `results/summary.csv` |
+| Mean score Leuven | 5,56 | `results/summary.csv` |
+| Share full score Gent | 42,9% | `results/summary.csv` |
+| Share full score Eindhoven | 47,7% (bevolkingsgewogen 84,0%) | `results/summary.csv` |
+| Share full score Leuven | 49,3% | `results/summary.csv` |
 | Gevoeligheid: 4,0 km/h × 10 min | mean 3,57, full 20,7% | `results/sensitivity.csv` |
-| Mediaan cultuur Gent (echt) | 10,8 min | `results/category_access.csv` |
-| Mediaan public_transport Gent (echt) | 3,8 min | `results/category_access.csv` |
-| Tests | 187 (99% coverage) | `pytest -q` |
+| Mediaan cultuur Gent | 10,8 min | `results/category_access.csv` |
+| Mediaan OV Leuven | 4,0 min | `results/category_access.csv` |
+| Tests | 220+ (99% coverage) | `pytest -q` |
 
 ---
 
@@ -388,7 +394,8 @@ CATEGORIEËN (7)
 
 SCORE
   Per hexagoon: 0–7 = aantal categorieën bereikbaar binnen de drempel
-  Mean score (fixture): 7,0    Share full score: 100%
+  Mean score: Gent 4,85 · Eindhoven 5,28 · Leuven 5,56
+  Share full: Gent 42,9% · Eindhoven 47,7% · Leuven 49,3%
 
 COMMANDO'S
   python -m fifteen download --city all

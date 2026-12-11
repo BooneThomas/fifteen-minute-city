@@ -28,14 +28,15 @@ flowchart LR
 
 ### Main results
 
-| Metric | Ghent | Eindhoven | Leuven (fixture) |
+| Metric | Ghent | Eindhoven | Leuven |
 |---|---|---|---|
-| Hexagons | 1,400 | 907 | 5 |
-| Mean score | 4.85 | 5.28 | 7.00 |
-| Share full score | 42.9% | 47.7% | 100.0% |
+| Hexagons | 1,400 | 907 | 487 |
+| Mean score | 4.85 | 5.28 | 5.56 |
+| Share full score | 42.9% | 47.7% | 49.3% |
 | Pop-weighted mean | — | 6.74 | — |
+| Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Culture (70.4%) |
 
-*Source: `results/summary.csv`. Ghent and Eindhoven use real OSM data. Leuven download in progress.*
+*Source: `results/summary.csv`. All three cities use real OSM data.*
 
 ## How to run
 
@@ -114,7 +115,6 @@ scripts/          Reproduce and retry scripts
 
 ## Limitations
 
-- **Fixture data.** Current results are from a hand-made graph, not real OSM data.
 - **OSM completeness.** Missing destinations in OpenStreetMap appear as real gaps in coverage.
 - **Single walking speed.** The analysis uses 4.8 km/h; not everyone walks the same speed. The sensitivity analysis explores 4.0 and 5.0 km/h.
 - **Nearest destination only.** Quality, capacity and opening hours are not measured.

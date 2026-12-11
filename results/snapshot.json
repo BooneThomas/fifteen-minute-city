@@ -1,57 +1,57 @@
 {
   "snapshots": [
     {
-      "city": "eindhoven",
+      "city": "leuven",
       "dest_counts": {
-        "culture": 128,
-        "education": 168,
-        "green_space": 639,
-        "groceries": 194,
-        "healthcare": 90,
-        "public_transport": 757,
-        "sport": 735
+        "culture": 114,
+        "education": 104,
+        "green_space": 378,
+        "groceries": 173,
+        "healthcare": 141,
+        "public_transport": 697,
+        "sport": 958
       },
-      "download_time_utc": "2026-12-11T06:18:55.760678+00:00",
-      "edge_count": 110850,
+      "download_time_utc": "2026-12-11T06:26:16.695595+00:00",
+      "edge_count": 44168,
       "files": {
         "boundary": {
-          "path": "data/eindhoven_boundary.gpkg",
-          "sha256": "5266d5cb14d3ad495191e67b9710b5d14a8b9e9c1a499f6317aa29b255e13c6d"
+          "path": "data/leuven_boundary.gpkg",
+          "sha256": "0dab329cd711a34388fb2cd89055caf085654ba6f8e13e7137fa237715478c88"
         },
         "destinations_culture": {
-          "path": "data/eindhoven_dest_culture.gpkg",
-          "sha256": "0b3fceac04cecf811f2d29601cefd29bb5b6a5b5093c8e42fbe316a19a90756b"
+          "path": "data/leuven_dest_culture.gpkg",
+          "sha256": "6754bb75cd4cee82a964c0b65e6c17d909afa0f77f7d0ec63d8ea7fcd2394d98"
         },
         "destinations_education": {
-          "path": "data/eindhoven_dest_education.gpkg",
-          "sha256": "bf11ad00e46cc2a10b43a0b6b52f0e804c3acf76953e12e03d6b39cc618cce27"
+          "path": "data/leuven_dest_education.gpkg",
+          "sha256": "6edd9ce128004b6a81cea2cbd554474d9eb49e10802946da599685f4a143ee90"
         },
         "destinations_green_space": {
-          "path": "data/eindhoven_dest_green_space.gpkg",
-          "sha256": "43ea121e644acb5114ce6a21f6a8c56cb3c68faa1ff5aca66cf618be83850292"
+          "path": "data/leuven_dest_green_space.gpkg",
+          "sha256": "0124d737e4d154b236e516becb50db439a2e39f3530ac1ff20c2fea838789e46"
         },
         "destinations_groceries": {
-          "path": "data/eindhoven_dest_groceries.gpkg",
-          "sha256": "49afa791f7749cfb05412ff39d74215aa144977c3d73905bbcc8ca9ab6bdf587"
+          "path": "data/leuven_dest_groceries.gpkg",
+          "sha256": "382a68c381d7886e0191fe8256719fc205c3403d0c6d1de0b5102bf392cbb348"
         },
         "destinations_healthcare": {
-          "path": "data/eindhoven_dest_healthcare.gpkg",
-          "sha256": "5b204fdeb4a077df974fe5d36d93114598c48bbdea397083fea6ce526b2abb28"
+          "path": "data/leuven_dest_healthcare.gpkg",
+          "sha256": "fd20f27e851fae0ea1add82d8f59bd51c7a07ee49bedd641091197991806cc2e"
         },
         "destinations_public_transport": {
-          "path": "data/eindhoven_dest_public_transport.gpkg",
-          "sha256": "dfddfc17ea3dea74feaa8d480d6f37245a9022ad3bceef2e240138bb95fd7bc8"
+          "path": "data/leuven_dest_public_transport.gpkg",
+          "sha256": "f60533322171b750dc49c8de89f1f7cc3b0ff31573618a7c6c3575432fae1924"
         },
         "destinations_sport": {
-          "path": "data/eindhoven_dest_sport.gpkg",
-          "sha256": "900957666e9b7301ddccbba3dd66640c0df64d54e9c3c2ae32b8ef3f434e0fd2"
+          "path": "data/leuven_dest_sport.gpkg",
+          "sha256": "5329519375fc9e51e79ff7e1deb849414410bfb830e26bbf8dec515d1dddd701"
         },
         "network": {
-          "path": "data/eindhoven_network.graphml",
-          "sha256": "e2c535878cb9b2e2166cfd110aae1feecbb79dbc6c5cd4b4e2a3592e2b96314d"
+          "path": "data/leuven_network.graphml",
+          "sha256": "36538a3e1939a2daff511b9a203daf72365895b0f10806cbb770a63486060d15"
         }
       },
-      "node_count": 39769,
+      "node_count": 16369,
       "osmnx_version": "2.2.0",
       "overpass_endpoint": "https://maps.mail.ru/osm/tools/overpass/api"
     }

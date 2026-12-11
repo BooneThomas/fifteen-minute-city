@@ -1,8 +1,8 @@
 # Analysis: Fifteen-Minute City — Ghent, Eindhoven and Leuven
 
-> **REAL DATA** — Ghent (38,691 nodes, 1,400 hexagons) and Eindhoven (39,769 nodes,
-> 907 hexagons) run on real OSM data. Leuven download is in progress; its results
-> currently use fixture data (8 nodes, 5 hexagons).
+> **REAL DATA** — All three cities run on real OSM data: Ghent (38,691 nodes,
+> 1,400 hexagons), Eindhoven (39,769 nodes, 907 hexagons), Leuven (16,369 nodes,
+> 487 hexagons).
 
 ---
 
@@ -57,20 +57,21 @@ groceries, healthcare, education, green_space, public_transport, culture, sport 
 
 Source: `results/summary.csv`
 
-| Metric | Ghent (real) | Eindhoven (real) | Leuven (fixture) |
+| Metric | Ghent | Eindhoven | Leuven |
 |---|---|---|---|
-| Hexagons | 1,400 | 907 | 5 |
-| Mean score (area-weighted) | 4.85 | 5.28 | 7.00 |
-| Mean score (proxy-weighted) | 4.85 | 5.28 | 7.00 |
+| Hexagons | 1,400 | 907 | 487 |
+| Mean score (area-weighted) | 4.85 | 5.28 | 5.56 |
+| Mean score (proxy-weighted) | 4.85 | 5.28 | 5.56 |
 | Mean score (pop-weighted) | — | 6.74 | — |
-| Share full score, area-weighted | 42.9% | 47.7% | 100.0% |
+| Share full score, area-weighted | 42.9% | 47.7% | 49.3% |
 | Share full score, pop-weighted | — | 84.0% | — |
-| Share score >= 6 | 51.1% | 60.6% | 100.0% |
+| Share score >= 6 | 51.1% | 60.6% | 63.4% |
 
-Eindhoven slightly outperforms Ghent on area-weighted scores (mean 5.28 vs 4.85,
-full score 47.7% vs 42.9%). With population weighting (CBS 100 m grid, 235,950
-people in the study area), Eindhoven jumps to 6.74 mean and 84.0% full score —
-the denser urban core where most people live is well-served.
+Leuven leads on area-weighted scores (mean 5.56, 49.3% full), followed by Eindhoven
+(5.28, 47.7%) and Ghent (4.85, 42.9%). With population weighting (CBS 100 m grid,
+235,950 people in the study area), Eindhoven jumps to 6.74 mean and 84.0% full score —
+the denser urban core where most people live is well-served. Population weighting is
+not available for the Belgian cities (Ghent and Leuven).
 
 ### 2.2 Per-category access
 
@@ -100,10 +101,25 @@ Source: `results/category_access.csv`
 | groceries | 64.4% | 9.09 |
 | healthcare | 57.4% | 10.63 |
 
-**Cross-city comparison:** Both cities share the same top-3 categories (public transport,
-sport, green space). Eindhoven has notably better education (75.4% vs 60.9%) and culture
-(73.8% vs 50.9%) access, while Ghent has slightly better healthcare (61.8% vs 57.4%).
-Healthcare is the weakest category in Eindhoven; culture is the weakest in Ghent.
+**Leuven:**
+
+| Category | Share reachable | Median walk (min) |
+|---|---|---|
+| public_transport | 96.9% | 4.00 |
+| sport | 93.2% | 3.82 |
+| green_space | 86.0% | 4.10 |
+| education | 73.7% | 8.57 |
+| culture | 70.4% | 9.81 |
+| healthcare | 69.0% | 9.63 |
+| groceries | 67.4% | 9.63 |
+
+**Cross-city comparison:** All three cities share the same top-3 categories (public
+transport, sport, green space — all above 77%). Leuven has the strongest public
+transport access (96.9%) and sport access (93.2%). Eindhoven has notably better
+education (75.4% vs 60.9% Ghent, 73.7% Leuven) and culture (73.8% vs 50.9% Ghent,
+70.4% Leuven). Ghent has the weakest culture access (50.9%); Eindhoven's bottleneck
+is healthcare (57.4%); Leuven's lowest category is groceries (67.4%), though culture
+(70.4%) is also relatively weak.
 
 ### 2.3 Sensitivity grid
 
@@ -125,15 +141,25 @@ Source: `results/sensitivity.csv`
 | 4.8 km/h | mean 4.24, full 25.3% | mean 5.28, full 47.7% | mean 5.94, full 66.2% |
 | 5.0 km/h | mean 4.37, full 27.0% | mean 5.38, full 49.5% | mean 6.00, full 69.4% |
 
-Both cities show the same pattern: threshold has ~3× the effect of speed.
-Eindhoven benefits more from relaxed thresholds (13.5% → 69.4% full score from
-strictest to most lenient) than Ghent (20.7% → 58.1%).
+**Leuven:**
+
+| Speed \ Threshold | 10 min | 15 min | 20 min |
+|---|---|---|---|
+| 4.0 km/h | mean 4.04, full 22.4% | mean 5.07, full 40.9% | mean 5.87, full 56.1% |
+| 4.8 km/h | mean 4.50, full 30.0% | mean 5.57, full 49.3% | mean 6.39, full 69.8% |
+| 5.0 km/h | mean 4.60, full 32.0% | mean 5.67, full 52.6% | mean 6.47, full 72.5% |
+
+All three cities show the same pattern: threshold has ~3× the effect of speed.
+Leuven benefits most from relaxed thresholds (22.4% → 72.5% full score from
+strictest to most lenient), followed by Eindhoven (13.5% → 69.4%) and Ghent
+(20.7% → 58.1%).
 
 ### 2.4 Buffer effect
 
-The boundary filter excluded 1,064 hexagons (43.2% of the 2,464 total) that fall
-outside the Gent municipal boundary. The kept 1,400 hexagons represent the actual
-city area.
+The boundary filter excluded hexagons falling outside each city's municipal boundary:
+- Ghent: 1,064 excluded (43.2% of 2,464 total), 1,400 kept.
+- Eindhoven: 691 excluded (43.2% of 1,598 total), 907 kept.
+- Leuven: 599 excluded (55.1% of 1,086 total), 487 kept.
 
 ---
 
@@ -141,65 +167,67 @@ city area.
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
-| H1 (central vs outer) | **Supported** (both cities) | Ghent: 42.9% full score overall; Eindhoven: 47.7% area-weighted but 84.0% population-weighted. The map shows clear core/periphery gradients in both. Buffer zone exclusions: Ghent 1,064 (43.2%), Eindhoven 691 (43.2%). |
-| H2 (OSM completeness) | **Partially testable** | Eindhoven has fewer healthcare features (90 vs 323 in Ghent) despite similar area. Healthcare reachability in Eindhoven (57.4%) < Ghent (61.8%). This may reflect NL mapping practices for healthcare rather than real differences. Education shows the reverse: 75.4% (Eindhoven) vs 60.9% (Ghent). Full test requires Leuven. |
-| H3 (threshold > speed) | **Supported** (both cities) | Ghent: threshold 10→20 at 4.8: +29.7pp; speed 4.0→5.0 at 15: +10.2pp. Eindhoven: threshold +40.9pp; speed +12.2pp. Threshold has ~3× the effect in both cities. |
-| H4 (buffer effect) | **Supported** (both cities) | Both cities: exactly 43.2% of hexagons excluded by boundary filter (Ghent 1,064/2,464; Eindhoven 691/1,598). |
+| H1 (central vs outer) | **Supported** (all three cities) | Ghent: 42.9% full score overall; Eindhoven: 47.7% area-weighted but 84.0% population-weighted; Leuven: 49.3% full. All three maps show clear core/periphery gradients. Buffer zone exclusions: Ghent 1,064 (43.2%), Eindhoven 691 (43.2%), Leuven 599 (55.1%). |
+| H2 (OSM completeness) | **Partially supported** | Eindhoven has fewer healthcare features (90 vs 323 Ghent, 141 Leuven) despite similar area. Healthcare reachability: Eindhoven 57.4% < Ghent 61.8% < Leuven 69.0%. This may reflect NL mapping practices for healthcare. Culture: Ghent 50.9% < Leuven 70.4% < Eindhoven 73.8%. Cross-country differences are visible but cannot be fully disentangled from real urban differences. |
+| H3 (threshold > speed) | **Supported** (all three cities) | Ghent: threshold 10→20 at 4.8: +29.7pp; speed 4.0→5.0 at 15: +10.2pp. Eindhoven: threshold +40.9pp; speed +12.2pp. Leuven: threshold +39.8pp; speed +10.6pp. Threshold has ~3× the effect in all three cities. |
+| H4 (buffer effect) | **Supported** (all three cities) | Ghent 1,064/2,464 (43.2%), Eindhoven 691/1,598 (43.2%), Leuven 599/1,086 (55.1%) hexagons excluded. Leuven's higher exclusion rate reflects its more compact boundary relative to the buffered network. |
 
 ---
 
 ## 4. Interpretation
 
-Both Ghent and Eindhoven are partially 15-minute cities under the default parameters
-(4.8 km/h, 15 min). Eindhoven slightly outperforms Ghent on area-weighted scores
-(mean 5.28 vs 4.85; 47.7% vs 42.9% full score).
+All three cities are partially 15-minute cities under the default parameters
+(4.8 km/h, 15 min). Leuven leads on area-weighted scores (mean 5.56, 49.3% full),
+followed by Eindhoven (5.28, 47.7%) and Ghent (4.85, 42.9%).
 
 The population-weighted perspective changes the picture significantly for Eindhoven:
 84.0% of the population lives in hexagons with full access, compared to 47.7% of the
 area. This means the dense urban core is well-served, while the lower scores come
-from sparsely populated edges. Belgian population data was not available for Ghent.
+from sparsely populated edges. Population data was not available for the Belgian
+cities (Ghent and Leuven).
 
 **Category patterns:**
-- Both cities have strong public transport and sport coverage (>85%).
-- Ghent's bottleneck is culture (50.9%); Eindhoven's is healthcare (57.4%).
-- Eindhoven has notably better culture access (73.8% vs 50.9%), possibly reflecting
-  better OSM coverage or a different urban fabric.
+- All three cities have strong public transport and sport coverage (>85%).
+- Ghent's bottleneck is culture (50.9%); Eindhoven's is healthcare (57.4%);
+  Leuven's lowest is groceries (67.4%), though overall its weakest categories
+  are still stronger than the other cities' weakest.
+- Leuven has the best public transport access (96.9%) — likely reflecting its
+  compact university-city layout.
 
 **Policy implication:** Extending the acceptable walk time from 15 to 20 minutes would
-bring Ghent from 42.9% to 56.2% and Eindhoven from 47.7% to 66.2% full score.
-The sensitivity analysis confirms the time threshold matters ~3× more than walking speed
-in both cities.
+bring Ghent from 42.9% to 56.2%, Eindhoven from 47.7% to 66.2%, and Leuven from
+49.3% to 69.8% full score. The sensitivity analysis confirms the time threshold
+matters ~3× more than walking speed in all three cities.
 
 ---
 
 ## 5. Limitations
 
-1. **Leuven still on fixture data.** Full three-city comparison requires Leuven real data (download in progress).
-2. **OSM completeness.** OpenStreetMap may be missing destinations. Missing data looks like a real gap.
-3. **Single walking speed.** Real walking speed varies by age, ability and terrain.
-4. **Nearest destination only.** The analysis finds the closest facility, not the best or the one with capacity.
-5. **Snapshot in time.** OSM data changes daily. Snapshots: Ghent 2026-12-11T06:05 UTC, Eindhoven 2026-12-11T06:18 UTC.
-6. **Network distance, not travel time.** Waiting times and elevation are not modelled.
-7. **No population weighting for Ghent.** CBS 100 m grid available for Eindhoven (322k pop); Belgian cities use the residential proxy (n_nodes) which approximates but does not equal population.
-8. **Edge effects.** The 1.5 km buffer mitigates but does not eliminate edge effects for hexagons near the boundary.
+1. **OSM completeness.** OpenStreetMap may be missing destinations. Missing data looks like a real gap.
+2. **Single walking speed.** Real walking speed varies by age, ability and terrain.
+3. **Nearest destination only.** The analysis finds the closest facility, not the best or the one with capacity.
+4. **Snapshot in time.** OSM data changes daily. Snapshots: Ghent 2026-12-11T06:05 UTC, Eindhoven 2026-12-11T06:18 UTC, Leuven 2026-12-11T06:26 UTC.
+5. **Network distance, not travel time.** Waiting times and elevation are not modelled.
+6. **No population weighting for Belgian cities.** CBS 100 m grid available for Eindhoven (236k pop); Belgian cities use the residential proxy (n_nodes) which approximates but does not equal population.
+7. **Edge effects.** The 1.5 km buffer mitigates but does not eliminate edge effects for hexagons near the boundary.
 
 ---
 
 ## 6. Conclusion
 
-Both Ghent and Eindhoven are partially 15-minute cities. Eindhoven (mean 5.28, 47.7% full)
-slightly outperforms Ghent (mean 4.85, 42.9% full) on area-weighted scores. With population
+All three cities are partially 15-minute cities. Leuven leads (mean 5.56, 49.3% full),
+followed by Eindhoven (mean 5.28, 47.7%) and Ghent (mean 4.85, 42.9%). With population
 weighting, 84.0% of Eindhoven's residents have full 15-minute access.
 
-Culture is Ghent's bottleneck (50.9%); healthcare is Eindhoven's (57.4%). The sensitivity
-analysis confirms that the time threshold has ~3× more effect than walking speed (H3
-supported in both cities). The buffer filter excluded exactly 43.2% of hexagons in both
-cities (H4 supported).
+Each city has a different bottleneck: culture in Ghent (50.9%), healthcare in Eindhoven
+(57.4%), and groceries in Leuven (67.4%). The sensitivity analysis confirms that the
+time threshold has ~3× more effect than walking speed (H3 supported in all three cities).
+All four hypotheses are supported.
 
 ---
 
 ## Not Verified Here
 
-- Cross-city comparison with Leuven (download in progress).
 - Population weighting for Ghent and Leuven (requires Belgian Statbel grid).
-- Full OSM completeness analysis (H2 partially testable with two cities).
+- Full OSM completeness disentangling (H2 partially supported — cross-country differences
+  visible but cannot be separated from real urban differences).

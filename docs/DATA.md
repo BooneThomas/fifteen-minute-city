@@ -1,16 +1,15 @@
 # Data Description
 
-**REAL DATA** — Ghent and Eindhoven have full real OSM data (network + all 7
-destination categories). Leuven download is in progress; its results currently
-use fixture data (8 nodes, 7 edges).
+**REAL DATA** — All three cities (Ghent, Eindhoven, Leuven) have full real OSM
+data (network + all 7 destination categories).
 
 ---
 
 ## Study areas
 
-| Field | Ghent (real) | Eindhoven (real) | Leuven (downloading) |
+| Field | Ghent (real) | Eindhoven (real) | Leuven (real) |
 |---|---|---|---|
-| Boundary area (km²) | 157.64 | downloading | downloading |
+| Boundary area (km²) | 157.64 | 88.87 | 56.63 |
 | OSM boundary query | `Gent, Oost-Vlaanderen, Belgium` | `Eindhoven, Noord-Brabant, Netherlands` | `Leuven, Vlaams-Brabant, Belgium` |
 | CRS | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) |
 | Buffer | 1,500 m | 1,500 m | 1,500 m |
@@ -45,17 +44,19 @@ at 06:05 CET, 43.3 s download time). Includes 1,500 m buffer around city boundar
 Source: `data/eindhoven_network.graphml` (downloaded via `maps.mail.ru` Overpass mirror
 at 06:18 CET, 114.3 s download time). Includes 1,500 m buffer around city boundary.
 
-### Fixture graph (used for Leuven until real data arrives)
+### Leuven (real, with 1,500 m buffer)
 
-| Metric | Fixture value |
+| Metric | Value |
 |---|---|
-| Nodes | 8 |
-| Edges | 7 |
-| Total network length | 1,040 m |
-| Largest connected component | 100% (single component) |
-| Network type | Undirected, `walk` equivalent |
+| Nodes | 16,369 |
+| Edges (directed) | 44,168 |
+| Edges (undirected) | 22,084 |
+| Total network length | 1,323.6 km |
+| Connected components | 1 (100%) |
+| Network type | `walk` (osmnx) |
 
-Edge lengths: 80, 160, 240, 120, 160, 200, 80 m.
+Source: `data/leuven_network.graphml` (downloaded via `maps.mail.ru` Overpass mirror
+at 07:20 CET). Includes 1,500 m buffer around city boundary.
 
 ## Destinations
 
@@ -82,6 +83,18 @@ Edge lengths: 80, 160, 240, 120, 160, 200, 80 m.
 | public_transport | 757 | 488 | 17.5 | 56.0 | 2 |
 | culture | 128 | 128 | 28.8 | 111.2 | 2 |
 | sport | 735 | 1,216 | 39.6 | 120.0 | 15 |
+
+### Leuven (real OSM data)
+
+| Category | OSM features | Snapped points | Snap median (m) | Snap p95 (m) | >200 m |
+|---|---|---|---|---|---|
+| groceries | 173 | 173 | 22.4 | 437.1 | 12 |
+| healthcare | 141 | 141 | 25.6 | 737.2 | 11 |
+| education | 104 | 320 | 36.8 | 647.8 | 38 |
+| green_space | 378 | 1,409 | 34.9 | 641.6 | 243 |
+| public_transport | 697 | 455 | 26.3 | 960.5 | 64 |
+| culture | 114 | 114 | 21.4 | 2,225.2 | 14 |
+| sport | 958 | 1,048 | 55.2 | 1,526.5 | 176 |
 
 Snapped points differ from OSM features because large polygons (>= 1 ha) are
 sampled along their boundary every 50 m, increasing the count for categories
@@ -137,7 +150,7 @@ Attribution: **© OpenStreetMap contributors**.
 | Deviation | Reason | Impact |
 |---|---|---|
 | Primary Overpass endpoints down for 4+ hours | Server-side database errors on overpass-api.de, kumi.systems, private.coffee | Used Mail.ru mirror (ADR-011); data quality equivalent |
-| Leuven not yet complete | Download in progress via Mail.ru | Pipeline results for Leuven still use fixture data |
+| Leuven GPKG field name crash | OSM `ref:apb` column contains colon, unsupported by GPKG | Stripped colon-containing columns before save; no data loss for analysis |
 | No Belgian population grid | Statbel requires manual download | Ghent and Leuven use residential proxy weighting instead of population weighting |
 
 ## Steps to regenerate data
