@@ -1,3 +1,154 @@
-"""Static plots for README and docs."""
+"""Visualization: score histograms, category access, sensitivity table.
+
+Writes PNG plots to results/plots/. Uses matplotlib only (no interactive display).
+"""
 
 from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from fifteen.logs import kv, setup
+
+logger = logging.getLogger("fifteen")
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+RESULTS_DIR = PROJECT_ROOT / "results"
+PLOTS_DIR = RESULTS_DIR / "plots"
+
+
+def plot_score_histogram(out: Path) -> None:
+    """Score distribution histogram per city."""
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    cities = ["gent", "eindhoven"]
+    names = ["Ghent", "Eindhoven"]
+
+    for ax, city_key, name in zip(axes, cities, names, strict=False):
+        geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        if not geojson_path.exists():
+            ax.set_title(f"{name} (no data)")
+            continue
+
+        with open(geojson_path) as f:
+            data = json.load(f)
+        scores = [feat["properties"]["score"] for feat in data["features"]]
+
+        ax.hist(scores, bins=range(9), align="left", color="#0d6efd", edgecolor="white")
+        ax.set_title(name)
+        ax.set_xlabel("Score (0–7)")
+        ax.set_xticks(range(8))
+
+    axes[0].set_ylabel("Number of hexagons")
+    fig.suptitle("Score distribution", fontsize=13)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
+def plot_category_access(category_csv: Path, out: Path) -> None:
+    """Per-category reachable share as grouped bars."""
+    if not category_csv.exists():
+        return
+
+    df = pd.read_csv(category_csv)
+    categories = list(df["category"].unique())
+    cities = list(df["city_key"].unique())
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    width = 0.35
+    x = list(range(len(categories)))
+
+    for i, city_key in enumerate(cities):
+        city_data = df[df["city_key"] == city_key]
+        shares: list[float] = []
+        for c in categories:
+            match = city_data[city_data["category"] == c]
+            shares.append(float(match["share_reachable"].iloc[0]) if len(match) > 0 else 0.0)
+        offset = (i - 0.5) * width
+        bars = ax.bar([xi + offset for xi in x], shares, width, label=city_key.title())
+        for bar, val in zip(bars, shares, strict=False):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                bar.get_height() + 0.01,
+                f"{val:.0%}",
+                ha="center",
+                va="bottom",
+                fontsize=8,
+            )
+
+    ax.set_ylabel("Share reachable")
+    ax.set_xticks(x)
+    ax.set_xticklabels([c.replace("_", " ") for c in categories], rotation=30, ha="right")
+    ax.set_ylim(0, 1.15)
+    ax.legend()
+    ax.set_title("Per-category reachable share (within 15 min)")
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
+def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
+    """Sensitivity heat table as a figure."""
+    if not sensitivity_csv.exists():
+        return
+
+    df = pd.read_csv(sensitivity_csv)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    cities = list(df["city_key"].unique())
+    names: dict[str, str] = {"gent": "Ghent", "eindhoven": "Eindhoven"}
+
+    im: Any = None
+    for ax, city_key in zip(axes, cities, strict=False):
+        city_df = df[df["city_key"] == city_key]
+        pivot = city_df.pivot_table(
+            index="speed_kmh", columns="threshold_min", values="mean_score"
+        )
+        im = ax.imshow(pivot.values, cmap="RdYlGn", vmin=0, vmax=7, aspect="auto")
+        ax.set_xticks(range(len(pivot.columns)))
+        ax.set_xticklabels([f"{int(c)} min" for c in pivot.columns])
+        ax.set_yticks(range(len(pivot.index)))
+        ax.set_yticklabels([f"{v} km/h" for v in pivot.index])
+        ax.set_xlabel("Threshold")
+        ax.set_ylabel("Speed")
+        ax.set_title(names.get(city_key, city_key))
+
+        for i in range(len(pivot.index)):
+            for j in range(len(pivot.columns)):
+                ax.text(j, i, f"{pivot.values[i, j]:.1f}", ha="center", va="center", fontsize=9)
+
+    fig.suptitle("Sensitivity: mean score by speed × threshold", fontsize=13)
+    if im is not None:
+        fig.colorbar(im, ax=axes, label="Mean score", shrink=0.8)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
+def generate_all_plots() -> int:
+    """Generate all plots."""
+    setup()
+    PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    plot_score_histogram(PLOTS_DIR / "score_histogram.png")
+    plot_category_access(
+        RESULTS_DIR / "category_access.csv",
+        PLOTS_DIR / "category_access.png",
+    )
+    plot_sensitivity_table(
+        RESULTS_DIR / "sensitivity.csv",
+        PLOTS_DIR / "sensitivity.png",
+    )
+    logger.info("All plots generated")
+    return 0
