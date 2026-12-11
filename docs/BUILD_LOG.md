@@ -347,7 +347,7 @@ Any comparison where OSM data completeness differs between Belgium and the Nethe
 - `site/js/scale.js`: pure functions for the colour palette — colour-blind-safe sequential colours for scores (0–7, red to green) and minutes (green to red). Exports for Node.js testing.
 - `site/js/app.js`: map initialisation, GeoJSON loading per city, hexagon rendering with style driven by `scale.js`, threshold-aware score recomputation, tooltip/popup showing all 7 categories with ✓/✗, city switching, layer/threshold/opacity controls, summary table population from `summary.json`.
 - `site/vendor/leaflet/`: vendored Leaflet 1.9.4 (leaflet.js, leaflet.css, BSD-2-Clause licence).
-- `site/data/`: exported `gent_hex.geojson`, `eindhoven_hex.geojson`, `summary.json` via `python -m fifteen export-site`.
+- `site/data/`: exported `gent_hex.geojson`, `eindhoven_hex.geojson`, `leuven_hex.geojson`, `summary.json` via `python -m fifteen export-site`.
 - `export.py`: copies GeoJSON from `results/` to `site/data/` and builds `summary.json` from the analysis CSVs.
 
 ### How It Works
@@ -355,7 +355,7 @@ The map loads GeoJSON from `site/data/<city>_hex.geojson` using `fetch`. Each he
 
 When the user changes the threshold from 15 to 10 minutes, `app.js` recomputes each hexagon's score client-side by checking which categories have `min_<category> ≤ threshold`. The hexagons are re-rendered with new colours — no server round-trip, no new data fetch. This is possible because the GeoJSON stores minutes per category, not just the final score.
 
-City switching loads the other city's GeoJSON (cached after the first load) and re-centres the map. The summary table reads from `summary.json`.
+City switching loads the other city's GeoJSON (cached after the first load) and re-centres the map. The summary table reads from `summary.json`. A collapsible "Category access" section shows per-category reachable share for all three cities, and each city's bottleneck category is shown in the summary table.
 
 ### Key Decisions
 - **ADR-008 — Static site with Leaflet:** no framework, no CDN, no build step. Leaflet is vendored with its BSD-2-Clause licence. The site is a single HTML file with two JS files and a CSS file. GitHub Pages serves it as-is. This keeps the project simple, the dependency footprint zero, and the site works offline once loaded.
