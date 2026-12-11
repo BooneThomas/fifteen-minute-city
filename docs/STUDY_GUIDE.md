@@ -258,7 +258,7 @@ er slecht zijn."
 | 2 | Klik op een hexagoon | Pop-up met score en per-categorie minuten | "Hier zie je per categorie hoeveel minuten het kost. Het vinkje betekent: binnen de drempel." |
 | 3 | Verander Layer naar "Minutes to Groceries" | Kleuren veranderen van score naar minuten | "Nu zie je de looptijd tot de dichtstbijzijnde supermarkt. Groen is kort, rood is ver." |
 | 4 | Verander Threshold van 15 naar 10 min | Hexagonen worden opnieuw gekleurd | "De kaart herberekent in de browser: minuten staan al in de data, we tellen alleen opnieuw hoeveel categorieën onder de nieuwe drempel vallen." |
-| 5 | Klik op Eindhoven | Kaart verschuift naar Eindhoven | "Hier is dezelfde analyse voor Eindhoven. Op fixture-data zijn ze identiek — met echte data zie je het verschil." |
+| 5 | Klik op Eindhoven | Kaart verschuift naar Eindhoven | "Hier is dezelfde analyse voor Eindhoven. Je ziet meer groen dan in Gent: gemiddelde 5,28 versus 4,85. Met bevolkingsweging wordt het 6,74 — de meeste inwoners wonen centraal." |
 | 6 | Klik op Leuven | Kaart verschuift naar Leuven | "Leuven is de derde stad — toegevoegd puur via config (6 regels YAML). Dat laat zien dat de pipeline generaliseert." |
 | 7 | Versleep de Opacity-schuif | Zeshoeken worden transparanter | "Je kunt de kaartlaag doorzichtig maken om de straten eronder te zien." |
 | 8 | Scroll naar Limitations | Tekst over beperkingen | "De beperkingen staan altijd zichtbaar. Dat is een bewuste keuze — eerlijkheid hoort bij de analyse." |

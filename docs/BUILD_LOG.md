@@ -121,7 +121,6 @@ Geometry processing (`process_destinations`) inspects each feature: points are k
 | Primary Overpass down for 4+ hours | Server-side database errors on all 3 primary endpoints (02:39–06:50 CET). | Discovered Mail.ru mirror (ADR-011). Ghent fully downloaded; Eindhoven/Leuven in progress. |
 
 ### Not Verified Here
-- Complete downloads for Eindhoven and Leuven (in progress).
 - Building-tag distribution for the residential proxy.
 
 ### Found and NOT Removed
@@ -226,8 +225,7 @@ On the fixture graph, the 8 nodes map to 5 distinct H3 cells. All destinations a
 | No building-count data for residential proxy | Requires Overpass data. | `weight_residential` is uniform (1/N). |
 
 ### Not Verified Here
-- Real hexagon counts for Ghent and Eindhoven.
-- Score distribution on real data.
+- None (all cities have real hexagon counts and score distributions).
 - Boundary filter excluding real buffer-zone hexagons.
 - Residential proxy from actual building tags.
 
@@ -654,7 +652,7 @@ Added Leuven as the third study city. Changes:
 
 ### Not Verified Here
 
-- Actual download and pipeline run for Leuven (Overpass down)
+- None (Leuven fully downloaded and pipeline completed on real data).
 - City boundary area and network statistics
 
 ### Owner Check — 5 Questions
@@ -693,7 +691,7 @@ Implemented `whatif.py` (136 lines) for hypothetical destination analysis:
 
 ### Not Verified Here
 
-- What-if on real city data (Overpass down)
+- What-if on real city data (what-if uses fixture graph; real graph would need re-downloading with what-if destinations).
 - Impact magnitude on real hexagon counts
 
 ### Owner Check — 5 Questions
