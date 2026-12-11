@@ -173,6 +173,41 @@
         statsEl.textContent = visible + ' of ' + total + ' hexagons shown';
       }
     }
+    updateScoreDistribution(geojson);
+  }
+
+  function updateScoreDistribution(geojson) {
+    var container = document.getElementById('score-distribution');
+    var labels = document.getElementById('score-dist-labels');
+    if (!container || !labels) return;
+
+    var counts = [0, 0, 0, 0, 0, 0, 0, 0];
+    for (var i = 0; i < geojson.features.length; i++) {
+      var s = recomputeScore(geojson.features[i].properties, state.threshold);
+      counts[s]++;
+    }
+
+    var maxCount = Math.max.apply(null, counts);
+    if (maxCount === 0) maxCount = 1;
+
+    container.innerHTML = '';
+    labels.innerHTML = '';
+    for (var j = 0; j <= 7; j++) {
+      var pct = (counts[j] / maxCount) * 100;
+      var bar = document.createElement('div');
+      bar.style.flex = '1';
+      bar.style.height = Math.max(pct, 2) + '%';
+      bar.style.background = scoreColour(j);
+      bar.style.borderRadius = '2px 2px 0 0';
+      bar.title = j + ': ' + counts[j] + ' hex';
+      container.appendChild(bar);
+
+      var lbl = document.createElement('div');
+      lbl.style.flex = '1';
+      lbl.style.textAlign = 'center';
+      lbl.textContent = String(j);
+      labels.appendChild(lbl);
+    }
   }
 
   function updateLegend() {
