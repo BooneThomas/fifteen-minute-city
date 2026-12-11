@@ -246,7 +246,8 @@ er slecht zijn."
 | Gevoeligheid: 4,0 km/h × 10 min | mean 3,57, full 20,7% | `results/sensitivity.csv` |
 | Mediaan cultuur Gent | 10,8 min | `results/category_access.csv` |
 | Mediaan OV Leuven | 4,0 min | `results/category_access.csv` |
-| Tests | 220+ (99% coverage) | `pytest -q` |
+| Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
+| Tests | 264 (99% coverage) | `pytest -q` |
 
 ---
 
