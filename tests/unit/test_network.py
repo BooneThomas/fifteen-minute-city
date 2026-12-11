@@ -87,3 +87,20 @@ def test_prepare_network_total_length_km(
     graph, stats = prepare_network(simple_digraph, city)
     assert "total_length_km" in stats
     assert stats["total_length_km"] >= 0
+
+
+def test_prepare_network_preserves_wgs84_coords(
+    city: CityConfig,
+    simple_digraph: nx.MultiDiGraph,
+) -> None:
+    """After projection, nodes retain lat/lon in WGS84 for H3 assignment."""
+    from fifteen.network import prepare_network
+
+    graph, _stats = prepare_network(simple_digraph, city)
+    for node_id in graph.nodes():
+        data = graph.nodes[node_id]
+        assert "lat" in data, f"Node {node_id} missing 'lat'"
+        assert "lon" in data, f"Node {node_id} missing 'lon'"
+        # lat/lon should be WGS84 (not UTM metres)
+        assert 40 < data["lat"] < 60, f"Node {node_id} lat looks like UTM: {data['lat']}"
+        assert 0 < data["lon"] < 10, f"Node {node_id} lon looks like UTM: {data['lon']}"

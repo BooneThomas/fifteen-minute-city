@@ -23,6 +23,13 @@ def prepare_network(graph: Any, city: CityConfig) -> tuple[Any, dict[str, int]]:
 
     Returns the prepared graph and a stats dict with node/edge counts.
     """
+    # Store WGS84 coordinates as lat/lon before projecting (H3 needs them)
+    for _node_id, data in graph.nodes(data=True):
+        if "lat" not in data:
+            data["lat"] = data["y"]
+        if "lon" not in data:
+            data["lon"] = data["x"]
+
     # Project to the city's metric CRS
     graph_proj = ox.project_graph(graph, to_crs=city.crs)
 
