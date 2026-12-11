@@ -251,6 +251,7 @@
       ['P10 / P90', p10p90(gent), p10p90(eindhoven), p10p90(leuven)],
       ['Walkability index', wiStr(gent), wiStr(eindhoven), wiStr(leuven)],
       ['Inner / Outer', innerOuter(gent), innerOuter(eindhoven), innerOuter(leuven)],
+      ["Moran's I", moranStr(gent), moranStr(eindhoven), moranStr(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -287,6 +288,12 @@
     var outer = city.outer_mean_score;
     if (inner === undefined || outer === undefined) return '—';
     return inner.toFixed(1) + ' / ' + outer.toFixed(1);
+  }
+
+  function moranStr(city) {
+    var val = city.morans_i;
+    if (val === undefined || val === null) return '—';
+    return val.toFixed(3);
   }
 
   function p10p90(city) {

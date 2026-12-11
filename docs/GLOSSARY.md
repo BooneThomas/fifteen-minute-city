@@ -82,4 +82,6 @@ Terms used in this project, with examples from the codebase.
 
 **Walkability index** — A composite score (0–100) combining coverage (50%, mean score / max), equity (30%, 1 − Gini), and inclusion (20%, 1 − desert share). Leuven scores highest (82.9), followed by Eindhoven (78.3) and Ghent (72.9).
 
+**Moran's I** — A measure of spatial autocorrelation: +1 means similar values cluster together, 0 means random, −1 means dissimilar values are adjacent. All three cities have I > 0.7, confirming that scores cluster spatially. Computed using H3 ring-1 neighbours as the weight matrix. See `analysis.morans_i()`.
+
 **Priority areas** — The most underserved hexagons ranked by ascending score and descending missing-category count. Useful for urban planners to identify where new facilities would have the greatest impact. See `python -m fifteen priorities --city gent`.

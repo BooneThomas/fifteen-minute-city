@@ -242,7 +242,14 @@ en dalend aantal ontbrekende categorieën. Zo zie je welke buurten het slechtst 
 welke categorieën daar ontbreken — handig voor beleidsmakers die willen investeren waar het het
 hardst nodig is."
 
-**26. Wat zou je anders doen met meer tijd?**
+**26. Wat betekent Moran's I en waarom is het relevant?**
+"Moran's I meet ruimtelijke autocorrelatie: of nabijgelegen hexagonen vergelijkbare
+scores hebben. Een waarde boven 0,7 (alle drie de steden) betekent dat lage scores
+bij elkaar clusteren — de slechtst bereikbare buurten vormen aaneengesloten zones.
+Dat is relevant voor beleid: gerichte investeringen in specifieke wijken zijn
+effectiever dan stedsbrede maatregelen."
+
+**27. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
@@ -292,7 +299,8 @@ hardst nodig is."
 | Centrum-periferie Eindhoven | 6,48 vs 4,04 (verschil 2,44) | `results/summary.csv` |
 | Centrum-periferie Leuven | 6,46 vs 4,65 (verschil 1,81) | `results/summary.csv` |
 | Walkability index Gent / Eindhoven / Leuven | 72,9 / 78,3 / 82,9 | `results/summary.csv` |
-| Tests | 292 (99% coverage) | `pytest -q` |
+| Moran's I Gent / Eindhoven / Leuven | 0,740 / 0,703 / 0,720 | `results/summary.csv` |
+| Tests | 286 (211 unit + 75 data, 99% coverage) | `pytest -q` |
 
 ---
 
