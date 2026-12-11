@@ -713,3 +713,32 @@ Source: `docs/ANALYSIS.md` §4.2.
 3. **Q: Does what-if modify the results?** A: No. It reads the existing GeoJSON and computes a hypothetical delta. No files are changed.
 4. **Q: Can what-if handle real data?** A: Yes, the `what_if()` function works with any city's GeoJSON and network graph. The `--fixture` flag is optional.
 5. **Q: Is the fixture what-if useful?** A: Mostly for demonstrating the feature. The 8-node fixture graph has very few hexagons, so improvement counts are small. Real cities would show meaningful numbers.
+
+---
+
+## Post-Phase Polish
+
+### Stats CLI command
+
+Added `python -m fifteen stats` for quick terminal output of results (commit 2376933). Shows hex counts, mean scores, population-weighted scores (Eindhoven), Gini coefficients, and bottleneck categories per city.
+
+### Gini coefficient
+
+Added a Gini coefficient (`gini_score`) to `city_summary()` measuring inequality of score distribution (0 = equal, 1 = maximum inequality). Results: Leuven 0.168, Eindhoven 0.214, Ghent 0.262. Smaller cities distribute access more evenly — this connects to the reporting area decision (ADR-004). Documented in ANALYSIS.md §4.4.
+
+### Density-access correlation
+
+Computed Pearson correlation between destination density (features/km²) and share of hexagons reachable: r = 0.86 across all cities and categories. This suggests bottleneck categories have fewer real facilities, not just routing artefacts. Documented in ANALYSIS.md §4.3.
+
+### Site improvements
+
+- Collapsible per-category access table in sidebar
+- Bottleneck indicator in summary table
+- Gini coefficient row in summary table
+- Keyboard shortcuts (1/2/3) for city switching
+- ARIA labels on controls, theme-color meta tag
+- All 10 site resources verified (HTTP 200)
+
+### Final test count
+
+274 tests (203 unit + 71 data), 99% coverage. Only 6 uncovered lines across the entire codebase (unreachable argparse branches and osmnx graph loading).
