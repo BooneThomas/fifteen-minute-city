@@ -1,8 +1,9 @@
 # Progress
 
-> **Blocker:** Overpass API was unreachable from 02:39 to 04:34 CET. Brief recovery at 04:34
-> allowed boundary downloads but network/destination queries remained unstable.
-> Ghent network was cached from an earlier brief window (02:33). All results use fixture data.
+> **Blocker:** Overpass API was unreachable throughout the entire build session (02:39–05:00+ CET).
+> Status endpoints returned 200 intermittently, but all actual queries failed — overpass-api.de
+> timed out, kumi and private.coffee returned database errors ("open64: 2 No such file or directory").
+> A retry script ran continuously (120s intervals). All results use fixture data.
 > See "Steps for real data" below.
 
 ## Phase 0: Setup and environment (≈30 min) ✓
@@ -62,8 +63,8 @@
 - [x] X1: Population weighting — CBS 100m grid via PDOK WFS for Eindhoven (5810 cells, 322k population); Belgian cities use residential proxy (Statbel not machine-accessible). ADR-010.
 - [x] X2: Bike config parameters added (15 km/h, 5000 m cutoff); bike pipeline deferred (needs Overpass for bike network)
 - [x] X3: Leuven added through config only (ADR-009); 6 lines in cities.yaml
-- [ ] X4: Headless screenshots — deferred (playwright available but fixture data not useful for screenshots)
-- [x] X5: What-if analysis (whatif.py, CLI command, 2 tests)
+- [ ] X4: Headless screenshots — deferred (missing system libraries for Chromium: libatk-1.0.so.0 etc.; cannot install on this machine)
+- [x] X5: What-if analysis (whatif.py, CLI command, 6 tests including edge cases)
 
 ## Owner Tasks
 - [ ] Owner: Push `.github/workflows/ci.yml` and `.github/workflows/pages.yml` manually (the PAT lacks `workflow` scope). The files are in the repo locally under `.github/workflows/`. Steps: `git add -f .github/workflows/ci.yml .github/workflows/pages.yml && git commit -m "Add CI and Pages workflows" && git push`
