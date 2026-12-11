@@ -18,7 +18,7 @@ OSM data  →  Walking network  →  Multi-source Dijkstra  →  H3 hexagons  �
 2. **Route** using multi-source Dijkstra: for every street-network node, compute the shortest walking distance to the nearest destination of each category.
 3. **Aggregate** to H3 hexagons: take the median distance per hexagon, convert metres to minutes at 4.8 km/h.
 4. **Score** each hexagon: how many of the 7 categories are reachable within 15 minutes (0–7).
-5. **Compare** the two cities and test sensitivity to walking speed (4.0–5.0 km/h) and time threshold (10–20 min).
+5. **Compare** the three cities and test sensitivity to walking speed (4.0–5.0 km/h) and time threshold (10–20 min).
 
 ### Main results (FIXTURE DATA)
 
@@ -90,7 +90,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (57 total)
+# All tests (112 total)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)

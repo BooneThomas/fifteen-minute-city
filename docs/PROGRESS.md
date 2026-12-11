@@ -45,7 +45,7 @@
 ## Phase 6: Hardening and reproducibility (≈30 min) ✓
 - [x] Error-path tests (missing files, zero sources, unknown commands)
 - [x] `scripts/reproduce.sh [--fixture]` — runs in 5s on fixture
-- [x] Quality checks pass: 57 tests, ruff clean, mypy clean
+- [x] Quality checks pass: 112 tests (80.8% coverage), ruff clean, mypy clean
 
 ## Phase 7: Final polish (≈45 min) ✓
 - [x] README: map link, method, results, how to run, limitations, attribution
@@ -53,8 +53,8 @@
 - [x] GLOSSARY complete (all terms from plan)
 - [x] BUILD_LOG updated through Phase 5
 
-## Phase 8: Study guide (≈40 min) — in progress
-- [ ] `docs/STUDY_GUIDE.md` in Dutch
+## Phase 8: Study guide (≈40 min) ✓
+- [x] `docs/STUDY_GUIDE.md` in Dutch (446 lines)
 
 ## Optional Phases
 - [ ] X1: Population weighting — deferred (requires external data download)
