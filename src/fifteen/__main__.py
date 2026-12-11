@@ -47,6 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     pop.add_argument("--city", choices=cities, default="all")
 
     sub.add_parser("stats", help="Print a quick summary of the latest results")
+    sub.add_parser("validate", help="Validate result integrity")
 
     wi = sub.add_parser("what-if", help="What-if: add a hypothetical destination")
     wi.add_argument("--category", required=True, help="Category (e.g. education)")
@@ -99,6 +100,10 @@ def main(argv: list[str] | None = None) -> int:
         from fifteen.analysis import cmd_stats
 
         return cmd_stats()
+    elif args.command == "validate":
+        from fifteen.analysis import cmd_validate
+
+        return cmd_validate()
     elif args.command == "what-if":
         import json
 

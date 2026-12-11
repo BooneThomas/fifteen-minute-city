@@ -121,6 +121,8 @@ education (75.4% vs 60.9% Ghent, 73.7% Leuven) and culture (73.8% vs 50.9% Ghent
 is healthcare (57.4%); Leuven's lowest category is groceries (67.4%), though culture
 (70.4%) is also relatively weak.
 
+Plots: `results/plots/category_access.png` (grouped bars), `results/plots/category_radar.png` (radar overlay).
+
 ### 2.3 Sensitivity grid
 
 Source: `results/sensitivity.csv`
@@ -228,6 +230,7 @@ effort (H2). But it suggests that the bottleneck categories are categories with
 genuinely fewer facilities, not just routing artefacts.
 
 Source: `results/category_access.csv`, `docs/DATA.md` density table.
+Plot: `results/plots/density_correlation.png` (scatter with r = 0.86 trend line).
 
 ### 4.4 Equity: Gini coefficient of score distribution
 

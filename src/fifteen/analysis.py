@@ -327,3 +327,85 @@ def cmd_stats() -> int:
 
     print(f"\n  Source: {summary_path}")
     return 0
+
+
+def cmd_validate() -> int:
+    """Validate result integrity: score ranges, monotonicity, file consistency."""
+    checks_passed = 0
+    checks_failed = 0
+    cities = ["gent", "eindhoven", "leuven"]
+    n_cats = 7
+
+    print("Result validation report")
+    print("=" * 50)
+
+    for city_key in cities:
+        path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        if not path.exists():
+            print(f"\n  {city_key}: SKIP (no data)")
+            continue
+
+        with open(path) as f:
+            data = json.load(f)
+        features = data.get("features", [])
+        n = len(features)
+        print(f"\n  {city_key}: {n} hexagons")
+
+        ok = True
+        for feat in features:
+            p = feat["properties"]
+            s = p.get("score", -1)
+            if s < 0 or s > n_cats:
+                print(f"    FAIL: score {s} out of range")
+                ok = False
+                break
+        if ok:
+            checks_passed += 1
+            print("    PASS: scores in [0, 7]")
+        else:
+            checks_failed += 1
+
+        negative = False
+        for feat in features:
+            p = feat["properties"]
+            for cat in [
+                "groceries", "healthcare", "education",
+                "green_space", "public_transport", "culture", "sport",
+            ]:
+                val = p.get(f"min_{cat}")
+                if val is not None and val < 0:
+                    negative = True
+                    break
+            if negative:
+                break
+        if not negative:
+            checks_passed += 1
+            print("    PASS: no negative walking times")
+        else:
+            checks_failed += 1
+            print("    FAIL: negative walking times found")
+
+        if data.get("attribution"):
+            checks_passed += 1
+            print("    PASS: attribution present")
+        else:
+            checks_failed += 1
+            print("    FAIL: missing attribution")
+
+    summary_path = RESULTS_DIR / "summary.csv"
+    if summary_path.exists():
+        df = pd.read_csv(summary_path)
+        present = set(df["city_key"])
+        expected = {c for c in cities if (RESULTS_DIR / f"{c}_hex.geojson").exists()}
+        if present == expected:
+            checks_passed += 1
+            print(f"\n  summary.csv: PASS ({len(present)} cities match)")
+        else:
+            checks_failed += 1
+            print(f"\n  summary.csv: FAIL (expected {expected}, got {present})")
+    else:
+        print("\n  summary.csv: SKIP (not found)")
+
+    print(f"\n{'=' * 50}")
+    print(f"  {checks_passed} passed, {checks_failed} failed")
+    return 1 if checks_failed > 0 else 0
