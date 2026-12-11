@@ -141,6 +141,51 @@ def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_city_comparison(summary_csv: Path, out: Path) -> None:
+    """Side-by-side city comparison on key metrics."""
+    if not summary_csv.exists():
+        return
+
+    df = pd.read_csv(summary_csv).sort_values("city_key")
+    cities = list(df["city"])
+    colours = ["#0d6efd", "#fd7e14", "#198754"]
+
+    metrics: list[tuple[str, str, float]] = [
+        ("mean_score", "Mean score (0–7)", 7.0),
+        ("share_max_score", "Share full score", 1.0),
+    ]
+    if "gini_score" in df.columns:
+        metrics.append(("gini_score", "Gini (lower = more equal)", 0.5))
+
+    fig, axes = plt.subplots(1, len(metrics), figsize=(4 * len(metrics), 3.5))
+    if len(metrics) == 1:
+        axes = [axes]
+
+    for ax, (col, label, max_val) in zip(axes, metrics, strict=False):
+        vals = list(df[col])
+        bars = ax.barh(cities, vals, color=colours[: len(cities)])
+        ax.set_xlim(0, max_val * 1.15)
+        ax.set_title(label, fontsize=10)
+        for bar, val in zip(bars, vals, strict=False):
+            if col == "mean_score":
+                fmt = f"{val:.2f}"
+            elif col == "share_max_score":
+                fmt = f"{val:.1%}"
+            else:
+                fmt = f"{val:.3f}"
+            ax.text(
+                bar.get_width() + max_val * 0.02,
+                bar.get_y() + bar.get_height() / 2,
+                fmt, va="center", fontsize=9,
+            )
+
+    fig.suptitle("City comparison", fontsize=13)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -154,6 +199,10 @@ def generate_all_plots() -> int:
     plot_sensitivity_table(
         RESULTS_DIR / "sensitivity.csv",
         PLOTS_DIR / "sensitivity.png",
+    )
+    plot_city_comparison(
+        RESULTS_DIR / "summary.csv",
+        PLOTS_DIR / "city_comparison.png",
     )
     logger.info("All plots generated")
     return 0
