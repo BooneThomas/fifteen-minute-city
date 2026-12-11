@@ -81,7 +81,7 @@ class TestResultScores:
                 )
                 mismatches += 1
         assert mismatches < len(gdf) * 0.01, (
-            f"{city}: {mismatches} score mismatches (>{len(gdf)*0.01:.0f} = 1%)"
+            f"{city}: {mismatches} score mismatches (>{len(gdf) * 0.01:.0f} = 1%)"
         )
 
 
