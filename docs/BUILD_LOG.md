@@ -795,3 +795,11 @@ Mini bar chart in the map sidebar shows hexagon count per score level (0–7). U
 ### Near-miss export and doc sync
 
 Near-miss counts (total and share) added to `site/data/summary.json` via `export.py`. All doc test counts synchronised to 310 (222 unit + 75 data + 13 JS) across PROGRESS.md, STUDY_GUIDE.md, README.md, BUILD_LOG.md, SESSION_NOTES.md.
+
+### Desert cluster analysis
+
+Connected-component analysis of desert hexagons via H3 adjacency graph traversal. Results: Ghent 50 clusters (largest 47 hex), Eindhoven 24 (largest 78 hex), Leuven 10 (largest 12 hex). Added to stats CLI, map sidebar, summary.json, ANALYSIS.md §4.12, GLOSSARY, and STUDY_GUIDE. Desert cluster size distribution plot (bar chart) added as 11th plot.
+
+### Session 3 summary
+
+Extended session added: Moran's I spatial autocorrelation, near-miss analysis, priority areas CLI, access profile, equity curve plot, desert cluster analysis, gap layer with colours, tooltip overshoot, score distribution chart, near-miss breakdown chart, and desert cluster plot. Coverage boosted from 98.7% to 99.1% (analysis.py at 100%). Total: 310 tests, 11 plots, 44 glossary terms, 28 study guide questions.

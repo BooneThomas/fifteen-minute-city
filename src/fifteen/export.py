@@ -124,14 +124,10 @@ def cmd_export_site() -> int:
             nm = near_miss_analysis(hex_df, config.category_order)
             summary_data["cities"][city_key]["near_miss_count"] = nm["total_near_miss"]
             summary_data["cities"][city_key]["near_miss_share"] = nm["share_near_miss"]
-            summary_data["cities"][city_key]["near_miss_categories"] = nm.get(
-                "per_category", {}
-            )
+            summary_data["cities"][city_key]["near_miss_categories"] = nm.get("per_category", {})
             dc = desert_clusters(hex_df)
             summary_data["cities"][city_key]["desert_cluster_count"] = len(dc)
-            summary_data["cities"][city_key]["desert_largest_cluster"] = (
-                dc[0]["size"] if dc else 0
-            )
+            summary_data["cities"][city_key]["desert_largest_cluster"] = dc[0]["size"] if dc else 0
         except FileNotFoundError:
             pass
 
