@@ -10,8 +10,16 @@ For every small hexagon (H3 resolution 9, ~0.1 km²): which everyday destination
 
 ## Method
 
-```
-OSM data  →  Walking network  →  Multi-source Dijkstra  →  H3 hexagons  →  Score & compare
+```mermaid
+flowchart LR
+    A["OSM Data<br/>(Overpass API)"] --> B["Walking<br/>Network"]
+    A --> C["Destinations<br/>(7 categories)"]
+    B --> D["Multi-source<br/>Dijkstra"]
+    C --> D
+    D --> E["H3 Hexagons<br/>(res 9)"]
+    E --> F["Score<br/>(0–7)"]
+    F --> G["Compare &<br/>Sensitivity"]
+    G --> H["Map &<br/>Analysis"]
 ```
 
 1. **Download** the walking network and destinations from OpenStreetMap (7 categories: groceries, healthcare, education, green space, public transport, culture, sport).
@@ -94,7 +102,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (147 total)
+# All tests (158 total)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)
