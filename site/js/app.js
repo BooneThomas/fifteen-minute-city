@@ -74,6 +74,7 @@
         updateCategoryTable();
         updateSnapshotTable();
         drawAccessProfile();
+        updateNearMissBreakdown();
       })
       .catch(function (err) { console.error('Failed to load summary:', err); });
   }
@@ -394,6 +395,8 @@
     document.title = '15-Minute City: ' + c.name;
     // Load and render
     loadData(state.city, function () { updateHexLayer(); });
+    drawAccessProfile();
+    updateNearMissBreakdown();
   });
 
   document.getElementById('layer-select').addEventListener('change', function (e) {
@@ -591,6 +594,27 @@
       ctx.stroke();
       ctx.setLineDash([]);
     }
+  }
+
+  // --- Near-miss breakdown ---
+
+  function updateNearMissBreakdown() {
+    var el = document.getElementById('nearmiss-bars');
+    if (!el || !state.summary || !state.summary.cities) { if (el) el.innerHTML = ''; return; }
+    var city = state.summary.cities[state.city];
+    if (!city || !city.near_miss_categories) { el.innerHTML = ''; return; }
+    var cats = city.near_miss_categories;
+    var entries = Object.keys(cats).map(function (k) { return { cat: k, count: cats[k] }; });
+    entries.sort(function (a, b) { return b.count - a.count; });
+    var maxCount = entries.length > 0 ? entries[0].count : 1;
+    el.innerHTML = entries.map(function (e) {
+      var pct = Math.round(e.count / maxCount * 100);
+      return '<div style="margin:2px 0;display:flex;align-items:center;gap:4px">' +
+        '<span style="width:100px;text-align:right;flex-shrink:0">' + e.cat.replace('_', ' ') + '</span>' +
+        '<div style="flex:1;background:#e9ecef;border-radius:2px;height:14px">' +
+        '<div style="width:' + pct + '%;background:#fd7e14;border-radius:2px;height:100%"></div>' +
+        '</div><span>' + e.count + '</span></div>';
+    }).join('');
   }
 
   // --- Init ---

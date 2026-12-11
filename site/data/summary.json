@@ -77,6 +77,15 @@
       "morans_i": 0.7029,
       "n_hex": 907,
       "name": "Eindhoven",
+      "near_miss_categories": {
+        "culture": 54,
+        "education": 33,
+        "green_space": 28,
+        "groceries": 59,
+        "healthcare": 59,
+        "public_transport": 26,
+        "sport": 20
+      },
       "near_miss_count": 194,
       "near_miss_share": 0.2139,
       "outer_mean_score": 4.04,
@@ -168,6 +177,15 @@
       "morans_i": 0.7403,
       "n_hex": 1400,
       "name": "Ghent",
+      "near_miss_categories": {
+        "culture": 82,
+        "education": 53,
+        "green_space": 62,
+        "groceries": 73,
+        "healthcare": 60,
+        "public_transport": 31,
+        "sport": 37
+      },
       "near_miss_count": 312,
       "near_miss_share": 0.2229,
       "outer_mean_score": 3.61,
@@ -256,6 +274,15 @@
       "morans_i": 0.7203,
       "n_hex": 487,
       "name": "Leuven",
+      "near_miss_categories": {
+        "culture": 29,
+        "education": 30,
+        "green_space": 25,
+        "groceries": 35,
+        "healthcare": 35,
+        "public_transport": 7,
+        "sport": 13
+      },
       "near_miss_count": 133,
       "near_miss_share": 0.2731,
       "outer_mean_score": 4.65,
