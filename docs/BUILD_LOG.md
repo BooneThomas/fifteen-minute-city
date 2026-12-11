@@ -560,3 +560,43 @@ Added test files:
 ### Documentation Consistency
 
 Updated all docs (STUDY_GUIDE, ANALYSIS, DATA, README) to reference three cities (Ghent, Eindhoven, Leuven) consistently after the X3 addition.
+
+---
+
+## Phase X1: Population Weighting
+
+**Status:** Complete.
+
+### Implementation
+
+Created `src/fifteen/population.py` with CBS 100 m grid download via PDOK WFS (paginated), RD New → WGS84 conversion via pyproj, H3 population assignment, and weighted statistics. CLI: `python -m fifteen download-population --city eindhoven`.
+
+### Data
+
+| City | Source | Grid cells | Total population |
+|---|---|---|---|
+| Eindhoven | CBS via PDOK WFS | 5,810 | 322,195 |
+| Ghent | Statbel (manual only) | — | — |
+| Leuven | Statbel (manual only) | — | — |
+
+CBS licence: CC-BY 4.0. Privacy-suppressed cells excluded.
+
+### Integration
+
+`run_analysis()` loads population data when available and adds `pop_weighted_mean_score`, `pop_weighted_share_max_score`, and `total_population` to `results/summary.csv`.
+
+### Tests
+
+25 tests covering: coordinate conversion, H3 assignment, weight normalisation, weighted statistics, grid loading, mocked WFS download with pagination, CLI command.
+
+### ADR
+
+ADR-010: CBS 100 m via PDOK WFS (NL); Statbel manual (BE).
+
+### Owner Check — 5 Questions
+
+1. **Q: Where does the population data come from?** A: CBS Vierkantstatistieken 100 m (2022) via PDOK WFS. CC-BY 4.0.
+2. **Q: Why no population data for Belgian cities?** A: Statbel web portal not machine-accessible. Pipeline falls back to residential proxy.
+3. **Q: What does -99997 mean?** A: CBS privacy suppression (< 5 inhabitants). Excluded from our data.
+4. **Q: Total population for Eindhoven?** A: 322,195 across 5,810 cells (buffer area included).
+5. **Q: When will population weighting show real results?** A: When running on real Overpass data. Fixture hexagons are at Ghent coordinates, so no overlap with Eindhoven population grid.

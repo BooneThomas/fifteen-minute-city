@@ -57,7 +57,7 @@
 - [x] `docs/STUDY_GUIDE.md` in Dutch (446 lines)
 
 ## Optional Phases
-- [ ] X1: Population weighting — deferred (requires external data download)
+- [x] X1: Population weighting — CBS 100m grid via PDOK WFS for Eindhoven (5810 cells, 322k population); Belgian cities use residential proxy (Statbel not machine-accessible). ADR-010.
 - [x] X2: Bike config parameters added (15 km/h, 5000 m cutoff); bike pipeline deferred (needs Overpass for bike network)
 - [x] X3: Leuven added through config only (ADR-009); 6 lines in cities.yaml
 - [ ] X4: Headless screenshots — deferred (playwright available but fixture data not useful for screenshots)
@@ -69,7 +69,8 @@
 - [ ] Owner: Check the map on a laptop and a phone (all three cities, every layer, the 10/15/20 selector, the tooltip); take two screenshots for the README
 - [ ] Owner: Check CI on GitHub after first push
 - [ ] Owner: Run `python -m fifteen download --city all` when Overpass recovers, then `python -m fifteen run --city all && python -m fifteen analyse && python -m fifteen export-site` to generate real results
-- [ ] Owner: Review all 9 ADRs in `docs/OPEN_DECISIONS.md`
+- [ ] Owner: Review all 10 ADRs in `docs/OPEN_DECISIONS.md`
+- [ ] Owner: Download Statbel 1 km population grid for Ghent and Leuven (web portal, manual) → save as `data/population/gent_population.json` and `leuven_population.json` in the same format as `eindhoven_population.json`
 
 ## Steps for real data
 
