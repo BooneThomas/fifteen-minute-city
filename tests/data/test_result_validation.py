@@ -172,3 +172,17 @@ class TestCSVConsistency:
             assert 0 <= row["share_desert"] <= 1
             assert 0 <= row["median_score"] <= 7
             assert row["p10_score"] <= row["p25_score"] <= row["p75_score"] <= row["p90_score"]
+
+    def test_all_plots_exist(self) -> None:
+        plots_dir = RESULTS_DIR / "plots"
+        expected = [
+            "score_histogram.png",
+            "category_access.png",
+            "sensitivity.png",
+            "city_comparison.png",
+            "gap_heatmap.png",
+        ]
+        for name in expected:
+            path = plots_dir / name
+            assert path.exists(), f"Missing plot: {name}"
+            assert path.stat().st_size > 1000, f"Plot too small: {name}"

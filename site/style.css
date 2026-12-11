@@ -172,3 +172,16 @@ details summary {
     border-bottom: 1px solid #dee2e6;
   }
 }
+
+/* Print: show sidebar only, no map */
+@media print {
+  #map { display: none; }
+  #sidebar {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    border: none;
+  }
+  .controls { break-inside: avoid; }
+  .summary-table { break-inside: avoid; }
+}
