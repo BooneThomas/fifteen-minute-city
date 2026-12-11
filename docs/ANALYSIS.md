@@ -457,10 +457,13 @@ The gap analysis (§4.6) translates these findings into concrete action:
 ### Spatial clustering supports targeted intervention
 
 Moran's I values above 0.7 for all three cities (§4.10) confirm that low-scoring
-hexagons form contiguous zones. Combined with the near-miss analysis (§4.11), which
-shows that over 20% of hexagons in each city are within 2 minutes of gaining a new
-category, targeted neighbourhood-level interventions are both feasible and
-high-impact.
+hexagons form contiguous zones. The desert cluster analysis (§4.12) quantifies this:
+Eindhoven's largest desert cluster (78 hexagons) is a concentrated suburban zone where
+a single new healthcare facility could benefit the most residents. Ghent's desert is
+more fragmented (50 clusters), requiring distributed interventions across multiple
+neighbourhoods. Combined with the near-miss analysis (§4.11), which shows that over
+20% of hexagons in each city are within 2 minutes of gaining a new category, targeted
+neighbourhood-level interventions are both feasible and high-impact.
 
 ---
 

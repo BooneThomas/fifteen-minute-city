@@ -249,7 +249,13 @@ bij elkaar clusteren — de slechtst bereikbare buurten vormen aaneengesloten zo
 Dat is relevant voor beleid: gerichte investeringen in specifieke wijken zijn
 effectiever dan stedsbrede maatregelen."
 
-**27. Wat zou je anders doen met meer tijd?**
+**27. Wat zijn woestijnclusters en wat zeggen ze over beleid?**
+"Woestijnclusters zijn aaneengesloten groepen hexagonen met een score ≤ 2, gevonden via H3-buurrelaties.
+Eindhoven heeft het grootste cluster (78 hex), een geconcentreerde zone in de buitenwijken. Daar heeft
+één nieuw zorgpunt de meeste impact. Gent heeft 50 kleinere clusters — daar moet je op meerdere plekken
+investeren. Leuven heeft maar 10 kleine clusters."
+
+**28. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
@@ -300,6 +306,8 @@ effectiever dan stedsbrede maatregelen."
 | Centrum-periferie Leuven | 6,46 vs 4,65 (verschil 1,81) | `results/summary.csv` |
 | Walkability index Gent / Eindhoven / Leuven | 72,9 / 78,3 / 82,9 | `results/summary.csv` |
 | Moran's I Gent / Eindhoven / Leuven | 0,740 / 0,703 / 0,720 | `results/summary.csv` |
+| Desert clusters Gent / Eindhoven / Leuven | 50 / 24 / 10 | `python -m fifteen stats` |
+| Grootste cluster Eindhoven | 78 hexagons | `python -m fifteen stats` |
 | Tests | 306 (218 unit + 75 data + 13 JS, 99% coverage) | `pytest -q` |
 
 ---
