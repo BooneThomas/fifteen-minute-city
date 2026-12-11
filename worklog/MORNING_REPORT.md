@@ -16,7 +16,7 @@
 - `reproduce.sh --fixture` draait in 9 seconden en slaagt
 - 10 ADR's geschreven en geïndexeerd
 - Studiegids in het Nederlands (453 regels)
-- Glossarium met 33 termen
+- Glossarium met 34 termen
 - What-if analyse: voeg hypothetische bestemming toe en meet impact
 - CBS bevolkingsdata voor Eindhoven gedownload (5.810 cellen, 322k inwoners)
 - Bike-configuratie klaar (15 km/h, 5000 m cutoff)
