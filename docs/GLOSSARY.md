@@ -22,6 +22,8 @@ Terms used in this project, with examples from the codebase.
 
 **Dijkstra's algorithm** — A shortest-path algorithm for graphs with non-negative edge weights. The multi-source variant starts from all source nodes at once and finds, for every other node, the distance to the nearest source. Used in `access.py`.
 
+**Desert share** — The fraction of hexagons with a score of 2 or below. These are areas where residents can walk to at most 2 of the 7 essential categories within 15 minutes. Leuven: 8.8%, Eindhoven: 15.0%, Ghent: 19.7%.
+
 **Edge effect** — Destinations just outside the study area boundary can be closer than the nearest destination inside it. The 1,500 m buffer around the boundary mitigates this.
 
 **Gini coefficient** — A measure of inequality ranging from 0 (perfectly equal) to 1 (maximum inequality). Applied to the score distribution across hexagons: Leuven 0.168, Eindhoven 0.214, Ghent 0.262. Smaller, more compact cities distribute access more evenly.

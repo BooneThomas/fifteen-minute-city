@@ -35,6 +35,7 @@ flowchart LR
 | Share full score | 42.9% | 47.7% | 49.3% |
 | Pop-weighted mean | — | 6.74 | — |
 | Gini (equity) | 0.262 | 0.214 | 0.168 |
+| Desert (score ≤ 2) | 19.7% | 15.0% | 8.8% |
 | Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Groceries (67.4%) |
 
 *Source: `results/summary.csv`. All three cities use real OSM data.*
@@ -106,7 +107,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (274 total, 99% coverage)
+# All tests (280 total, 99% coverage)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)

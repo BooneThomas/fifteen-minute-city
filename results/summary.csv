@@ -1,4 +1,4 @@
-n_hex,speed_kmh,threshold_min,share_max_score,share_score_gte_6,mean_score,gini_score,weighted_mean_score,weighted_share_max_score,pop_weighted_mean_score,pop_weighted_share_max_score,total_population,city,city_key
-907,4.8,15.0,0.4774,0.6064,5.28,0.2136,5.28,0.4774,6.74,0.8398,235950.0,Eindhoven,eindhoven
-1400,4.8,15.0,0.4286,0.5114,4.85,0.2623,4.85,0.4286,,,,Ghent,gent
-487,4.8,15.0,0.4928,0.6345,5.56,0.1681,5.56,0.4928,,,,Leuven,leuven
+n_hex,speed_kmh,threshold_min,share_max_score,share_score_gte_6,mean_score,median_score,gini_score,share_desert,p10_score,p25_score,p75_score,p90_score,weighted_mean_score,weighted_share_max_score,pop_weighted_mean_score,pop_weighted_share_max_score,total_population,city,city_key
+907,4.8,15.0,0.4774,0.6064,5.28,6.0,0.2136,0.1499,1.0,4.0,7.0,7.0,5.28,0.4774,6.74,0.8398,235950.0,Eindhoven,eindhoven
+1400,4.8,15.0,0.4286,0.5114,4.85,6.0,0.2623,0.1971,1.0,3.0,7.0,7.0,4.85,0.4286,,,,Ghent,gent
+487,4.8,15.0,0.4928,0.6345,5.56,6.0,0.1681,0.0883,3.0,4.0,7.0,7.0,5.56,0.4928,,,,Leuven,leuven

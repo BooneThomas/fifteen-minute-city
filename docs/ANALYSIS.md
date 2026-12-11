@@ -248,6 +248,26 @@ matters as much as infrastructure.
 
 Source: `results/summary.csv`, column `gini_score`.
 
+### 4.5 Score distribution: desert share and percentiles
+
+The "desert share" metric identifies hexagons with a score of 2 or below — areas where
+residents can reach at most 2 of 7 essential categories within 15 minutes. The percentiles
+provide a fuller picture of how scores are distributed:
+
+| City | Desert (≤2) | P10 | P25 | Median | P75 | P90 |
+|---|---|---|---|---|---|---|
+| Leuven | 8.8% | 3.0 | 5.0 | 6.0 | 7.0 | 7.0 |
+| Eindhoven | 15.0% | 1.0 | 4.0 | 6.0 | 7.0 | 7.0 |
+| Ghent | 19.7% | 1.0 | 3.0 | 6.0 | 7.0 | 7.0 |
+
+Leuven has the smallest desert (8.8%), consistent with its compact urban form. Ghent's
+desert share (19.7%) is more than double, with P10 at 1.0 — the worst-off 10% of
+hexagons can reach at most 1 category. All three cities share a median of 6 and P90 of 7,
+showing that the majority of each city is well served, but the gap between the well-served
+core and the periphery varies sharply.
+
+Source: `results/summary.csv`, columns `share_desert`, `p10_score`–`p90_score`.
+
 ---
 
 ## 5. Limitations
@@ -265,9 +285,9 @@ Source: `results/summary.csv`, column `gini_score`.
 ## 6. Conclusion
 
 All three cities are partially 15-minute cities. Leuven leads (mean 5.56, 49.3% full,
-Gini 0.168), followed by Eindhoven (mean 5.28, 47.7%, Gini 0.214) and Ghent (mean 4.85,
-42.9%, Gini 0.262). With population weighting, 84.0% of Eindhoven's residents have full
-15-minute access.
+Gini 0.168, desert 8.8%), followed by Eindhoven (mean 5.28, 47.7%, Gini 0.214,
+desert 15.0%) and Ghent (mean 4.85, 42.9%, Gini 0.262, desert 19.7%). With population
+weighting, 84.0% of Eindhoven's residents have full 15-minute access.
 
 Each city has a different bottleneck: culture in Ghent (50.9%), healthcare in Eindhoven
 (57.4%), and groceries in Leuven (67.4%). The Gini coefficients show that smaller,

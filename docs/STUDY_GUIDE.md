@@ -210,7 +210,14 @@ is het minst gelijk (0,262). Dit volgt de grootte: hoe groter de gemeente, hoe
 meer perifere hexagonen met lage scores. Dit bewijst dat de keuze van het
 rapportagegebied (ADR-004) net zo belangrijk is als de infrastructuur."
 
-**21. Wat zou je anders doen met meer tijd?**
+**21. Wat is de "desert share" en wat zegt het?**
+"De desert share is het percentage hexagonen met een score van 2 of lager — gebieden waar
+inwoners hooguit 2 van de 7 categorieën te voet kunnen bereiken. Leuven heeft het kleinste
+woestijnaandeel (8,8%), Eindhoven zit op 15,0% en Gent op 19,7%. In Gent en Eindhoven
+kan de slechtst bediende 10% (P10) slechts 1 categorie bereiken. Dit is een
+beleidsrelevante maat: het identificeert waar prioritair geïnvesteerd moet worden."
+
+**22. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
@@ -255,7 +262,8 @@ rapportagegebied (ADR-004) net zo belangrijk is als de infrastructuur."
 | Mediaan OV Leuven | 4,0 min | `results/category_access.csv` |
 | Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
 | Gini-coëfficiënt Gent / Eindhoven / Leuven | 0,262 / 0,214 / 0,168 | `results/summary.csv` |
-| Tests | 274 (99% coverage) | `pytest -q` |
+| Desert share Gent / Eindhoven / Leuven | 19,7% / 15,0% / 8,8% | `results/summary.csv` |
+| Tests | 278 (99% coverage) | `pytest -q` |
 
 ---
 
@@ -406,6 +414,7 @@ SCORE
   Mean score: Gent 4,85 · Eindhoven 5,28 · Leuven 5,56
   Share full: Gent 42,9% · Eindhoven 47,7% · Leuven 49,3%
   Gini:       Gent 0,262 · Eindhoven 0,214 · Leuven 0,168
+  Desert:     Gent 19,7% · Eindhoven 15,0% · Leuven 8,8%
 
 COMMANDO'S
   python -m fifteen download --city all
