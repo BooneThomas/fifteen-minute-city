@@ -364,7 +364,7 @@ City switching loads the other city's GeoJSON (cached after the first load) and 
 | Deviation | Reason | Impact |
 |---|---|---|
 | `.github/workflows/pages.yml` not pushed | PAT lacks `workflow` scope. | Owner task: push the workflow file manually. Steps in PROGRESS.md. |
-| Fixture data shown on the map | Overpass unreachable. | The map shows 5 small hexagons near Ghent city centre, all score 7/7. The attribution says "FIXTURE DATA". |
+| Initially fixture data shown on the map | Overpass was unreachable at Phase 5 time. | Now resolved: all 3 cities have real OSM data on the map. The fixture banner only shows if the data includes `"fixture": true`. |
 
 ### Not Verified Here
 - The site on GitHub Pages (requires the owner to enable Pages).
