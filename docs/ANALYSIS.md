@@ -1,9 +1,9 @@
-# Analysis: Fifteen-Minute City — Ghent vs Eindhoven
+# Analysis: Fifteen-Minute City — Ghent, Eindhoven and Leuven
 
 > **FIXTURE DATA** — Overpass was unreachable during the build. All results below are from the
-> hand-made fixture graph (8 nodes, 7 edges, 5 H3 hexagons). Both "cities" use the same fixture,
-> so every comparison is trivially equal. Replace with real data by running the pipeline on cached
-> OSM data when Overpass recovers.
+> hand-made fixture graph (8 nodes, 7 edges, 5 H3 hexagons). All three "cities" use the same
+> fixture, so every comparison is trivially equal. Replace with real data by running the pipeline
+> on cached OSM data when Overpass recovers.
 
 ---
 
@@ -58,14 +58,14 @@ groceries, healthcare, education, green_space, public_transport, culture, sport 
 
 Source: `results/summary.csv`
 
-| Metric | Ghent (fixture) | Eindhoven (fixture) |
-|---|---|---|
-| Hexagons | 5 | 5 |
-| Mean score (area-weighted) | 7.00 | 7.00 |
-| Mean score (proxy-weighted) | 7.00 | 7.00 |
-| Share full score, area-weighted | 100.0% | 100.0% |
-| Share full score, proxy-weighted | 100.0% | 100.0% |
-| Share score >= 6 | 100.0% | 100.0% |
+| Metric | Ghent (fixture) | Eindhoven (fixture) | Leuven (fixture) |
+|---|---|---|---|
+| Hexagons | 5 | 5 | 5 |
+| Mean score (area-weighted) | 7.00 | 7.00 | 7.00 |
+| Mean score (proxy-weighted) | 7.00 | 7.00 | 7.00 |
+| Share full score, area-weighted | 100.0% | 100.0% | 100.0% |
+| Share full score, proxy-weighted | 100.0% | 100.0% | 100.0% |
+| Share score >= 6 | 100.0% | 100.0% | 100.0% |
 
 ### 2.2 Per-category access
 
@@ -81,7 +81,7 @@ Source: `results/category_access.csv`
 | culture | 100.0% | 5.50 | 100.0% | 5.50 |
 | sport | 100.0% | 4.50 | 100.0% | 4.50 |
 
-The highest median walking time is for education (9.00 min), and the lowest for public_transport (2.50 min). Both cities show identical values because they use the same fixture graph.
+The highest median walking time is for education (9.00 min), and the lowest for public_transport (2.50 min). All three cities show identical values because they use the same fixture graph.
 
 ### 2.3 Sensitivity grid
 
@@ -96,6 +96,8 @@ Source: `results/sensitivity.csv`
 | 5.0 km/h | mean 7.00, full 100.0% | mean 7.00, full 100.0% | mean 7.00, full 100.0% |
 
 **Eindhoven (fixture):** identical to Ghent.
+
+**Leuven (fixture):** identical to Ghent.
 
 The only cell where the score drops below 7/7 is speed 4.0 km/h x threshold 10 min: mean score 6.40 and only 40.0% of hexagons reach all 7 categories. This is because the education category (median 9.00 min at 4.8 km/h) becomes 10.80 min at 4.0 km/h, exceeding the 10-minute threshold for some hexagons.
 
@@ -142,7 +144,7 @@ No substantive urban-planning conclusions can be drawn from fixture data.
 
 ## 6. Conclusion
 
-The pipeline is validated on fixture data. All hypothesis verdicts are "not testable." Real Overpass data for Ghent and Eindhoven is needed for meaningful results.
+The pipeline is validated on fixture data. All hypothesis verdicts are "not testable." Real Overpass data for Ghent, Eindhoven and Leuven is needed for meaningful results.
 
 ---
 

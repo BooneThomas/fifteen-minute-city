@@ -9,16 +9,16 @@ Overpass recovers.
 
 ## Study areas
 
-| Field | Ghent (fixture) | Eindhoven (fixture) |
-|---|---|---|
-| Boundary area (km²) | N/A | N/A |
-| OSM boundary query | `R2785752` | `R3078654` |
-| CRS | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) |
-| Buffer | 1,500 m | 1,500 m |
+| Field | Ghent (fixture) | Eindhoven (fixture) | Leuven (fixture) |
+|---|---|---|---|
+| Boundary area (km²) | N/A | N/A | N/A |
+| OSM boundary query | `Gent, Oost-Vlaanderen, Belgium` | `Eindhoven, Noord-Brabant, Netherlands` | `Leuven, Vlaams-Brabant, Belgium` |
+| CRS | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) |
+| Buffer | 1,500 m | 1,500 m | 1,500 m |
 
 Boundary data was not downloaded because all three Overpass endpoints were
 unreachable. The fixture graph uses coordinates near Ghent (lat ≈ 51.05,
-lon ≈ 3.72) for both cities.
+lon ≈ 3.72) for all three cities.
 
 ## Walking network
 
@@ -102,7 +102,7 @@ Attribution: **© OpenStreetMap contributors**.
 When Overpass is available again:
 
 ```bash
-# Download boundaries, networks and destinations for both cities
+# Download boundaries, networks and destinations for all three cities
 python -m fifteen download --city all
 
 # Inspect counts, densities and snap distances

@@ -1,4 +1,4 @@
-# Studiegids — Vijftienminutenstad: Gent vs Eindhoven
+# Studiegids — Vijftienminutenstad: Gent, Eindhoven en Leuven
 
 > **FIXTURE DATA** — De resultaten in deze gids komen van een test-graaf (8 nodes, 7 edges), niet
 > van echte stadsdata. Overpass was onbereikbaar tijdens de bouw. Vervang door echte data met
@@ -10,25 +10,27 @@
 
 ### 30 seconden
 
-"Ik heb een open analyse gebouwd die meet hoe goed je in Gent en Eindhoven binnen 15 minuten lopen
-bij je dagelijkse voorzieningen kunt komen — supermarkt, huisarts, school, park, openbaar vervoer,
-cultuur en sport. Het gebruikt echte looproutes uit OpenStreetMap, niet hemelsbrede afstanden,
-en toont alles op een interactieve kaart. De hele pipeline is reproduceerbaar met één commando."
+"Ik heb een open analyse gebouwd die meet hoe goed je in Gent, Eindhoven en Leuven binnen 15 minuten
+lopen bij je dagelijkse voorzieningen kunt komen — supermarkt, huisarts, school, park, openbaar
+vervoer, cultuur en sport. Het gebruikt echte looproutes uit OpenStreetMap, niet hemelsbrede
+afstanden, en toont alles op een interactieve kaart. De hele pipeline is reproduceerbaar met één
+commando."
 
 ### 2 minuten
 
 "De vijftienminutenstad is een stedenbouwkundig idee: alles wat je dagelijks nodig hebt moet binnen
 15 minuten lopen bereikbaar zijn. Veel steden claimen dit, maar meten het zelden.
 
-Mijn project meet het voor twee middelgrote Europese steden: Gent, waar ik gestudeerd heb, en
-Eindhoven, waar ik mijn master doe. Ik gebruik alleen open data van OpenStreetMap.
+Mijn project meet het voor drie middelgrote Europese steden: Gent, waar ik gestudeerd heb,
+Eindhoven, waar ik mijn master doe, en Leuven als derde Belgische stad om de generaliseerbaarheid
+van de pipeline te tonen. Ik gebruik alleen open data van OpenStreetMap.
 
 De pipeline werkt zo: download het loopnetwerk en alle bestemmingen per categorie, bereken met
 Dijkstra's algoritme de kortste loopafstand van elk straatpunt naar de dichtstbijzijnde bestemming,
 groepeer in zeshoeken (H3-hexagonen van circa 0,1 km²), en tel per zeshoek hoeveel van de 7
 categorieën binnen de drempel bereikbaar zijn. Dat geeft een score van 0 tot 7.
 
-Ik vergelijk de twee steden en doe een gevoeligheidsanalyse: wat verandert er als je de loopsnelheid
+Ik vergelijk de drie steden en doe een gevoeligheidsanalyse: wat verandert er als je de loopsnelheid
 of de tijdsdrempel aanpast? De resultaten staan op een statische Leaflet-kaart op GitHub Pages, met
 een zijbalk die de beperkingen altijd laat zien."
 
@@ -109,7 +111,7 @@ Bron: `docs/decisions/ADR-001` t/m `ADR-008`.
 
 **1. Wat is een vijftienminutenstad?**
 "Een stad waar je binnen 15 minuten lopen bij je dagelijkse voorzieningen kunt komen: supermarkt,
-huisarts, school, park, OV, cultuur en sport. Mijn project meet dit voor Gent en Eindhoven."
+huisarts, school, park, OV, cultuur en sport. Mijn project meet dit voor Gent, Eindhoven en Leuven."
 
 **2. Waarom netwerkafstand en niet hemelsbrede afstand?**
 "Hemelsbreed negeert gebouwen, water en snelwegen. Netwerkafstand volgt de echte straten. In de
@@ -161,7 +163,7 @@ categorieën zijn niet bereikbaar binnen de drempel."
 ### Resultaten (fixture)
 
 **12. Wat is het hoofdresultaat?**
-"Op fixture-data: gemiddelde score 7,0 voor beide steden, 100% van de hexagonen bereikt alle
+"Op fixture-data: gemiddelde score 7,0 voor alle drie steden, 100% van de hexagonen bereikt alle
 7 categorieën. Maar dit is een test-graaf van 8 nodes — niet betekenisvol voor een stads-
 vergelijking. Bron: `results/summary.csv`."
 
@@ -213,7 +215,7 @@ er slecht zijn."
 | Geen bevolkingsdata | "Ik gebruik het aantal knooppunten per hexagoon als proxy. Dat is ruw. Met meer tijd zou ik CBS/Statbel-rasters gebruiken." |
 | OSM-volledigheid | "OpenStreetMap is niet compleet. Een missende bestemming ziet eruit als een echt gat. Ik benoem dit expliciet op de kaart en in de analyse." |
 | Eén loopsnelheid | "4,8 km/h is een gemiddelde. Ouderen, kinderen en mensen met een beperking lopen langzamer. De gevoeligheidsanalyse test 4,0 en 5,0 km/h." |
-| Geen hoogteverschil | "Het model neemt vlak terrein aan. In Gent zijn er heuvels; in Eindhoven is het vlak. Dat beïnvloedt de werkelijke looptijd." |
+| Geen hoogteverschil | "Het model neemt vlak terrein aan. In Gent en Leuven zijn er heuvels; in Eindhoven is het vlak. Dat beïnvloedt de werkelijke looptijd." |
 
 ---
 
@@ -247,8 +249,9 @@ er slecht zijn."
 | 3 | Verander Layer naar "Minutes to Groceries" | Kleuren veranderen van score naar minuten | "Nu zie je de looptijd tot de dichtstbijzijnde supermarkt. Groen is kort, rood is ver." |
 | 4 | Verander Threshold van 15 naar 10 min | Hexagonen worden opnieuw gekleurd | "De kaart herberekent in de browser: minuten staan al in de data, we tellen alleen opnieuw hoeveel categorieën onder de nieuwe drempel vallen." |
 | 5 | Klik op Eindhoven | Kaart verschuift naar Eindhoven | "Hier is dezelfde analyse voor Eindhoven. Op fixture-data zijn ze identiek — met echte data zie je het verschil." |
-| 6 | Versleep de Opacity-schuif | Zeshoeken worden transparanter | "Je kunt de kaartlaag doorzichtig maken om de straten eronder te zien." |
-| 7 | Scroll naar Limitations | Tekst over beperkingen | "De beperkingen staan altijd zichtbaar. Dat is een bewuste keuze — eerlijkheid hoort bij de analyse." |
+| 6 | Klik op Leuven | Kaart verschuift naar Leuven | "Leuven is de derde stad — toegevoegd puur via config (6 regels YAML). Dat laat zien dat de pipeline generaliseert." |
+| 7 | Versleep de Opacity-schuif | Zeshoeken worden transparanter | "Je kunt de kaartlaag doorzichtig maken om de straten eronder te zien." |
+| 8 | Scroll naar Limitations | Tekst over beperkingen | "De beperkingen staan altijd zichtbaar. Dat is een bewuste keuze — eerlijkheid hoort bij de analyse." |
 
 ---
 
@@ -363,7 +366,7 @@ VIJFTIENMINUTENSTAD — CHEAT SHEET
 
 Doel:   Meet hoe goed 7 categorieën bereikbaar zijn binnen 15 min lopen
 Data:   OpenStreetMap (ODbL 1.0) via Overpass API
-Steden: Gent (BE), Eindhoven (NL)
+Steden: Gent (BE), Eindhoven (NL), Leuven (BE)
 
 PIPELINE
   download → network prep → Dijkstra per categorie → H3 aggregatie → score → vergelijk
