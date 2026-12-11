@@ -334,7 +334,22 @@ class TestCmdRunRealPath:
 
 
 class TestCmdAnalyse:
-    def test_cmd_analyse_runs(self) -> None:
+    def test_cmd_analyse_runs(self, tmp_path: Path, monkeypatch: object) -> None:
+        import shutil
+
+        import fifteen.analysis as analysis_mod
+        import fifteen.pipeline as pipeline_mod
+
+        results = tmp_path / "results"
+        results.mkdir()
+
+        src = Path(__file__).resolve().parent.parent.parent / "results"
+        for f in src.glob("*.geojson"):
+            shutil.copy(f, results / f.name)
+
+        monkeypatch.setattr(pipeline_mod, "RESULTS_DIR", results)  # type: ignore[attr-defined]
+        monkeypatch.setattr(analysis_mod, "RESULTS_DIR", results)  # type: ignore[attr-defined]
+
         from fifteen.pipeline import cmd_analyse
 
         result = cmd_analyse()

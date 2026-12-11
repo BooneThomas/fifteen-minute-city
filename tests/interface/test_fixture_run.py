@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fifteen.pipeline import RESULTS_DIR, cmd_run
+from fifteen.pipeline import cmd_run
 
 
 def test_fixture_run_produces_geojson(tmp_path: Path, monkeypatch: object) -> None:
@@ -52,14 +52,17 @@ def test_fixture_run_deterministic(tmp_path: Path, monkeypatch: object) -> None:
         assert (dir1 / name).read_text() == (dir2 / name).read_text()
 
 
-def test_fixture_scores_all_seven() -> None:
+def test_fixture_scores_all_seven(tmp_path: Path, monkeypatch: object) -> None:
     """With the fixture's close destinations, all hexagons should reach 7/7."""
+    import fifteen.pipeline as pipeline
+
+    monkeypatch.setattr(pipeline, "RESULTS_DIR", tmp_path)  # type: ignore[attr-defined]
     result = cmd_run(city="all", offline=False, fixture=True)
     assert result == 0
 
     for city_key in ("gent", "eindhoven", "leuven"):
-        path = RESULTS_DIR / f"{city_key}_hex.geojson"
-        if path.exists():
-            data = json.loads(path.read_text())
-            for feat in data["features"]:
-                assert feat["properties"]["score"] == 7
+        path = tmp_path / f"{city_key}_hex.geojson"
+        assert path.exists()
+        data = json.loads(path.read_text())
+        for feat in data["features"]:
+            assert feat["properties"]["score"] == 7

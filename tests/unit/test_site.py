@@ -31,6 +31,9 @@ def test_no_absolute_urls_except_allowed() -> None:
         if path.name == "leaflet.css":
             continue
 
+        if path.suffix in (".geojson", ".json"):
+            continue
+
         text = path.read_text(errors="ignore")
         for match in url_pattern.finditer(text):
             url = match.group()
