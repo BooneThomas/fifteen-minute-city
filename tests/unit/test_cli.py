@@ -84,7 +84,8 @@ def test_whatif_dispatches_fixture(monkeypatch) -> None:  # type: ignore[no-unty
 
     mock = MagicMock(return_value={"delta": 0.1})
     monkeypatch.setattr("fifteen.whatif.what_if_fixture", mock)
-    ret = main(["what-if", "--category", "education", "--lat", "51.05", "--lng", "3.72", "--fixture"])
+    args = ["what-if", "--category", "education", "--lat", "51.05", "--lng", "3.72", "--fixture"]
+    ret = main(args)
     assert ret == 0
     mock.assert_called_once_with(category="education", lat=51.05, lng=3.72)
 
@@ -94,6 +95,17 @@ def test_whatif_dispatches_real(monkeypatch) -> None:  # type: ignore[no-untyped
 
     mock = MagicMock(return_value={"improved_hexagons": 5})
     monkeypatch.setattr("fifteen.whatif.cmd_whatif", mock)
-    ret = main(["what-if", "--category", "culture", "--lat", "51.05", "--lng", "3.72", "--city", "gent"])
+    args = [
+        "what-if",
+        "--category",
+        "culture",
+        "--lat",
+        "51.05",
+        "--lng",
+        "3.72",
+        "--city",
+        "gent",
+    ]
+    ret = main(args)
     assert ret == 0
     mock.assert_called_once_with(city_key="gent", category="culture", lat=51.05, lng=3.72)
