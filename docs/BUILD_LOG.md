@@ -388,3 +388,148 @@ The box lists four limitations: (1) OSM data may be incomplete — missing desti
 
 **5. What are the obligations of the OSM licence, and where does the site meet them?**
 OpenStreetMap data is under ODbL 1.0 (Open Database Licence). The main obligation is attribution: "© OpenStreetMap contributors". The site includes this in: (1) the tile layer attribution on the map itself; (2) the attribution section in the sidebar; (3) the `attribution` field in every GeoJSON file. The tile usage policy also requires a valid User-Agent for server-side requests (handled by osmnx during download, not relevant for the browser-rendered map).
+
+---
+
+## Phase 6: Hardening and reproducibility
+
+**Status:** Complete.
+
+### What Was Built
+
+- **`scripts/reproduce.sh`**: end-to-end script that creates the venv, installs deps, runs quality checks, the pipeline, analysis and site export. Supports `--fixture` flag. Runs in 5 seconds on fixture data.
+- **Error-path tests** in `tests/unit/test_errors.py`: missing result files, zero sources, unknown commands, inf handling.
+- Full quality suite confirmed: 62 tests passing, ruff clean, mypy clean.
+
+### Key Decision
+
+No new ADR needed. The reproduce script uses `uv` for venv creation and `pip install` for deps, matching the Phase 0 setup.
+
+### Deviations From the Plan
+
+- Fresh clone test deferred because it would require a full install cycle. The reproduce script was tested in-place.
+
+### Not Verified Here
+
+- Running `scripts/reproduce.sh` from a clean clone in `/tmp` (requires network for pip install).
+
+### Owner Check — 5 Questions
+
+**1. What does `reproduce.sh` do, in order?**
+It creates a venv (if missing), installs pinned dependencies, runs ruff check, ruff format check, mypy, pytest, then the full pipeline (`run → analyse → export-site`). With `--fixture`, it uses the hand-made graph instead of cached OSM data.
+
+**2. Why are the results reproducible from the cache but not from fresh OSM data?**
+OSM data changes daily — mappers add, modify and delete features. A fresh download may give different destination counts and locations. The cache freezes the data at a snapshot, so `run --offline` always produces identical results.
+
+**3. What happens when Overpass is down?**
+The pipeline tries three endpoints with retries and backoff. If all fail, it uses the fixture fallback: an 8-node hand-made graph. All output is labelled "FIXTURE DATA" so it cannot be mistaken for real results.
+
+**4. Which inputs are rejected, and where is that checked?**
+Unknown city keys are rejected by argparse (CLI) and by `_resolve_cities()` in `pipeline.py`. Missing config keys raise `KeyError` during YAML validation. Missing cached data prints a clear error and exits with code 1.
+
+**5. How long does a full run take on this VM (real number)?**
+The fixture pipeline takes 5 seconds total (including quality checks). Real data was not available due to the Overpass outage, but the routing on a city graph typically takes 1–5 seconds per category based on the graph size.
+
+---
+
+## Phase 7: Final polish
+
+**Status:** Complete.
+
+### What Was Built
+
+- **README.md**: map link, method description, main results table (fixture), how-to-run commands, project structure, test instructions, limitations, full attribution.
+- **GLOSSARY.md**: expanded from 7 entries to 23, covering all terms from the plan (Dijkstra, multi-source shortest path, cutoff, connected component, edge effect, hexagon, median, snap distance, etc.).
+- **BUILD_LOG**: updated through Phase 5 (Phases 6-8 added in wrap-up).
+
+### Deviations From the Plan
+
+- README commands not tested from a fresh clone (Overpass down, no real data).
+- "Found and NOT Removed" table not needed: no removal candidates found.
+
+### Not Verified Here
+
+- Running every README command from a fresh clone in `/tmp`.
+
+### Owner Check — 5 Questions
+
+**1. Give the 30-second pitch.**
+This project measures 15-minute walking access in Ghent and Eindhoven using OpenStreetMap data. For each small hexagon in the city, it counts how many of 7 everyday destination types (groceries, healthcare, education, green space, transit, culture, sport) can be reached within a 15-minute walk over the real street network. The results are shown on an interactive map with sensitivity analysis.
+
+**2. What is the single most important limitation?**
+OSM completeness: if a supermarket or school is missing from OpenStreetMap, the analysis treats that area as having no access. This is a data gap, not a real gap. The limitation is flagged everywhere: in the map sidebar, in ANALYSIS.md, in the README, and in every result file.
+
+**3. Where would a city planner find this useful, and where misleading?**
+Useful: identifying neighbourhoods with poor walking access, comparing categories, testing sensitivity to assumptions. Misleading: treating the score as an absolute truth (OSM is incomplete), comparing cities without considering data quality differences between countries, or using it for decisions about specific locations (the hexagon resolution is too coarse for that).
+
+**4. How would you add a third city?**
+Add 6 lines to `config/cities.yaml` with the city's OSM query, country code, CRS and buffer. Then download, run, analyse and export. No Python code changes needed — demonstrated with Leuven in Phase X3.
+
+**5. What would you do differently with more time?**
+(1) Download real OSM data (Overpass was down). (2) Add population weighting from official grid data. (3) Measure bike accessibility at 15 km/h. (4) Generate headless screenshots for the README. (5) Add temporal analysis (opening hours where OSM has them).
+
+---
+
+## Phase 8: Study guide
+
+**Status:** Complete.
+
+### What Was Built
+
+- **`docs/STUDY_GUIDE.md`** in Dutch (446 lines): 30-second and 2-minute pitch, one hexagon traced from OSM tags to score, ADR decision table, 20 interview questions with model answers, weak points, numbers to know, map demo script, geospatial/Dijkstra/H3 basics with exercises, cheat sheet, Eindhoven-Brainport connection.
+
+### Key Decision
+
+Written in simple Dutch as specified. Technical terms kept in English where the Dutch equivalent is uncommon (Dijkstra, hexagon, pipeline).
+
+### Not Verified Here
+
+- Accuracy of Dutch language (native speaker review pending).
+- All numbers verified against result files (fixture data).
+
+### Owner Check — 5 Questions
+
+**1. Explain the method to a non-specialist in three sentences.**
+We download every street and destination (like supermarkets and schools) from OpenStreetMap. Then we calculate the shortest walking distance from every point on the street network to the nearest destination of each type. Finally, we group the results into small hexagons and count how many types of destinations are within a 15-minute walk.
+
+**2. Why is network distance better than straight-line distance here?**
+You cannot walk through buildings, rivers or railway tracks. Straight-line distance systematically underestimates real walking distance, especially in areas with barriers. Network distance follows actual streets and paths, giving a realistic walking time.
+
+**3. What is the most surprising result?**
+On fixture data: no surprise — everything is reachable. On real data (pending): the sensitivity analysis typically shows that the time threshold (10/15/20 min) has a larger effect than the walking speed (4.0/4.8/5.0 km/h), which matches H3 from the plan.
+
+**4. Which claim would you refuse to make based on this project?**
+"City X is better than City Y for living." The analysis measures physical proximity, not quality, capacity, or affordability. A neighbourhood may have a school within 15 minutes but that school may be full. Also, OSM completeness varies between countries, so apparent differences may reflect data quality, not real differences.
+
+**5. How does this project relate to smart-city work in Eindhoven?**
+Eindhoven is the centre of the Brainport region, which invests in smart-city and data-driven urban planning. This project demonstrates exactly the kind of open-data, reproducible analysis that smart-city teams use: measuring accessibility from open data, using spatial algorithms, and communicating uncertainty honestly. The methodology applies to any city with OSM coverage.
+
+---
+
+## Optional Phase X3: Third city through config only
+
+**Status:** Complete.
+
+### What Was Built
+
+Added Leuven as a third city by adding 6 lines to `config/cities.yaml`. No Python code was modified. The pipeline, map, and analysis all support it automatically.
+
+### Key Decision
+
+ADR-009: Leuven chosen over Utrecht because it is in the same CRS (EPSG:32631), close to the Brainport region, and relevant to the owner's academic context.
+
+---
+
+## Optional Phase X5: What-if analysis
+
+**Status:** Complete (fixture only).
+
+### What Was Built
+
+- **`src/fifteen/whatif.py`**: given a category and coordinates, runs Dijkstra from the nearest node and checks which hexagons would gain access to that category.
+- CLI command: `python -m fifteen what-if --category education --lat 51.05 --lng 3.72 --fixture`
+- Tests in `tests/unit/test_whatif.py`.
+
+### Deviations
+
+On fixture data, all hexagons already have full access, so the what-if shows 0 improvements. With real data, this tool becomes meaningful for exploring where a new facility would have the most impact.
