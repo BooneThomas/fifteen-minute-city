@@ -1,3 +1,206 @@
-"""City summaries, per-category tables, sensitivity analysis."""
+"""City summaries, per-category tables, sensitivity analysis.
+
+Implements §5.4 and §7 of the plan. All results are computed from the
+committed result files (GeoJSON) so they are reproducible.
+"""
 
 from __future__ import annotations
+
+import json
+import logging
+import math
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from fifteen.access import metres_to_minutes
+from fifteen.config import AppConfig
+from fifteen.logs import kv
+
+logger = logging.getLogger("fifteen")
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+RESULTS_DIR = PROJECT_ROOT / "results"
+
+
+def load_hex_df(city_key: str) -> pd.DataFrame:
+    """Load a city's hexagon GeoJSON into a DataFrame."""
+    path = RESULTS_DIR / f"{city_key}_hex.geojson"
+    if not path.exists():
+        raise FileNotFoundError(f"Result file not found: {path}")
+
+    with open(path) as f:
+        data = json.load(f)
+
+    rows = []
+    for feat in data["features"]:
+        row = dict(feat["properties"])
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def city_summary(
+    df: pd.DataFrame,
+    category_order: list[str],
+    speed_kmh: float,
+    threshold_min: float,
+) -> dict[str, Any]:
+    """Compute summary statistics for a city."""
+    n_hex = len(df)
+    if n_hex == 0:
+        return {"n_hex": 0}
+
+    # Recompute reachable flags from the min columns (they're in minutes)
+    score_data: dict[str, Any] = {
+        "n_hex": n_hex,
+        "speed_kmh": speed_kmh,
+        "threshold_min": threshold_min,
+    }
+
+    # Score distribution
+    scores = df["score"]
+    n_cats = len(category_order)
+    score_data["share_max_score"] = round(float((scores == n_cats).mean()), 4)
+    score_data["share_score_gte_6"] = round(float((scores >= min(6, n_cats)).mean()), 4)
+    score_data["mean_score"] = round(float(scores.mean()), 2)
+
+    # Weighted versions
+    if "weight_residential" in df.columns:
+        w = df["weight_residential"]
+        w_total = w.sum()
+        if w_total > 0:
+            score_data["weighted_mean_score"] = round(float((scores * w).sum() / w_total), 2)
+            score_data["weighted_share_max_score"] = round(
+                float(((scores == n_cats) * w).sum() / w_total), 4
+            )
+
+    # Per-category access
+    cat_access: dict[str, dict[str, Any]] = {}
+    for cat_key in category_order:
+        min_col = f"min_{cat_key}"
+        if min_col not in df.columns:
+            continue
+
+        values = df[min_col].dropna()
+        reachable = values[values <= threshold_min]
+
+        cat_data: dict[str, Any] = {
+            "share_reachable": round(float(len(reachable) / n_hex), 4) if n_hex > 0 else 0,
+            "median_min": round(float(values.median()), 2) if len(values) > 0 else None,
+        }
+        cat_access[cat_key] = cat_data
+
+    score_data["category_access"] = cat_access
+    return score_data
+
+
+def sensitivity_grid(
+    df: pd.DataFrame,
+    category_order: list[str],
+    speeds: list[float],
+    thresholds: list[int],
+) -> list[dict[str, Any]]:
+    """Compute the full sensitivity grid for one city.
+
+    For each (speed, threshold) pair, recompute scores from the minute columns.
+    Since distances are stored in metres in the GeoJSON as min_<cat> values
+    at the main speed, we need the original metre values. We work backwards:
+    min_<cat> (minutes at main speed) × speed_m_per_min = metres.
+    Then recompute at the new speed.
+    """
+    results = []
+    for speed in speeds:
+        for threshold in thresholds:
+            # Recompute from stored minutes
+            n_cats = len(category_order)
+            new_scores = []
+            for _, row in df.iterrows():
+                score = 0
+                for cat_key in category_order:
+                    min_val = row.get(f"min_{cat_key}")
+                    is_nan = isinstance(min_val, float) and math.isnan(min_val)
+                    if min_val is not None and not is_nan:
+                        # The stored minutes are at the main speed (4.8 km/h)
+                        # Convert back to metres: metres = minutes × (4.8 × 1000 / 60)
+                        metres = float(min_val) * (4.8 * 1000 / 60)
+                        new_min = metres_to_minutes(metres, speed)
+                        if new_min <= threshold:
+                            score += 1
+                new_scores.append(score)
+
+            scores = pd.Series(new_scores)
+            results.append(
+                {
+                    "speed_kmh": speed,
+                    "threshold_min": threshold,
+                    "mean_score": round(float(scores.mean()), 2),
+                    "share_max_score": round(float((scores == n_cats).mean()), 4),
+                    "share_score_gte_6": round(float((scores >= min(6, n_cats)).mean()), 4),
+                }
+            )
+
+    return results
+
+
+def run_analysis(config: AppConfig) -> int:
+    """Run the full analysis and write result CSVs."""
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    params = config.parameters
+
+    summaries = []
+    all_category_access = []
+    all_sensitivity = []
+
+    for city_key, city in sorted(config.cities.items()):
+        try:
+            df = load_hex_df(city_key)
+        except FileNotFoundError as e:
+            logger.warning(str(e))
+            continue
+
+        # Main summary
+        summary = city_summary(
+            df,
+            config.category_order,
+            params.walking_speed_kmh,
+            float(params.time_threshold_min),
+        )
+        summary["city"] = city.name
+        summary["city_key"] = city_key
+        summaries.append(summary)
+
+        # Per-category access rows
+        for cat_key, cat_data in summary.get("category_access", {}).items():
+            row = {"city": city.name, "city_key": city_key, "category": cat_key}
+            row.update(cat_data)
+            all_category_access.append(row)
+
+        # Sensitivity grid
+        sens = sensitivity_grid(
+            df,
+            config.category_order,
+            params.sensitivity.speeds_kmh,
+            params.sensitivity.thresholds_min,
+        )
+        for row in sens:
+            row["city"] = city.name
+            row["city_key"] = city_key
+        all_sensitivity.extend(sens)
+
+    # Write CSVs
+    if summaries:
+        summary_df = pd.DataFrame(summaries)
+        # Drop the nested category_access dict for CSV
+        cols = [c for c in summary_df.columns if c != "category_access"]
+        summary_df[cols].to_csv(RESULTS_DIR / "summary.csv", index=False)
+        logger.info(kv(action="summary_written", cities=len(summaries)))
+
+    if all_category_access:
+        pd.DataFrame(all_category_access).to_csv(RESULTS_DIR / "category_access.csv", index=False)
+
+    if all_sensitivity:
+        pd.DataFrame(all_sensitivity).to_csv(RESULTS_DIR / "sensitivity.csv", index=False)
+
+    logger.info("Analysis complete")
+    return 0

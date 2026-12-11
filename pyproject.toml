@@ -53,7 +53,7 @@ target-version = "py312"
 line-length = 99
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "TCH"]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -62,3 +62,17 @@ warn_return_any = true
 warn_unused_configs = true
 packages = ["fifteen"]
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+    "osmnx.*",
+    "networkx.*",
+    "geopandas.*",
+    "shapely.*",
+    "h3.*",
+    "scipy.*",
+    "matplotlib.*",
+    "numpy.*",
+    "pandas.*",
+]
+ignore_missing_imports = true

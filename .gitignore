@@ -37,3 +37,6 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Workflows (PAT lacks workflow scope; owner must push these manually)
+.github/workflows/
