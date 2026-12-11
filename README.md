@@ -128,7 +128,7 @@ scripts/          Reproduce and retry scripts
 - [BUILD_LOG.md](docs/BUILD_LOG.md) — Phase-by-phase build record
 - [STUDY_GUIDE.md](docs/STUDY_GUIDE.md) — Study guide in Dutch
 - [GLOSSARY.md](docs/GLOSSARY.md) — Technical terms explained
-- [OPEN_DECISIONS.md](docs/OPEN_DECISIONS.md) — Architectural decisions (ADR-001 to ADR-010)
+- [OPEN_DECISIONS.md](docs/OPEN_DECISIONS.md) — Architectural decisions (ADR-001 to ADR-011)
 
 ## Attribution
 
