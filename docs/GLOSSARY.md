@@ -24,6 +24,8 @@ Terms used in this project, with examples from the codebase.
 
 **Edge effect** — Destinations just outside the study area boundary can be closer than the nearest destination inside it. The 1,500 m buffer around the boundary mitigates this.
 
+**Gini coefficient** — A measure of inequality ranging from 0 (perfectly equal) to 1 (maximum inequality). Applied to the score distribution across hexagons: Leuven 0.168, Eindhoven 0.214, Ghent 0.262. Smaller, more compact cities distribute access more evenly.
+
 **Hexagon** — The spatial unit for reporting results. Each H3 cell at resolution 9 covers about 0.1 km² and contains a varying number of street-network nodes. The score of a hexagon is the median of its nodes' scores.
 
 **Median** — The middle value when sorted. Used instead of the mean to aggregate per-node distances within a hexagon, because it is robust to outlier nodes near the hexagon boundary.
