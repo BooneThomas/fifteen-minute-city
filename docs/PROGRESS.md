@@ -1,7 +1,9 @@
 # Progress
 
-> **Blocker:** Overpass API was unreachable on all endpoints during the entire build session.
-> All results use fixture data. See "Steps for real data" below.
+> **Blocker:** Overpass API was unreachable from 02:39 to 04:34 CET. Brief recovery at 04:34
+> allowed boundary downloads but network/destination queries remained unstable.
+> Ghent network was cached from an earlier brief window (02:33). All results use fixture data.
+> See "Steps for real data" below.
 
 ## Phase 0: Setup and environment (≈30 min) ✓
 - [x] Install Python 3.12 and create `.venv`; `pyproject.toml` with src layout, exact pins, extra `dev`; `pip install -e ".[dev]"`
