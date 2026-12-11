@@ -224,7 +224,19 @@ boodschappen (159). Dit is beleidsrelevant: als je één faciliteit wilt toevoeg
 maximaal effect, begin dan met de categorie met de hoogste gap-telling. Cultuur is een
 top-3-gat in alle drie de steden."
 
-**23. Wat zou je anders doen met meer tijd?**
+**23. Wat is het centrum-periferie-verschil en wat zegt het?**
+"Ik gebruik knooppuntdichtheid als proxy voor centraliteit. De 'inner' hexagonen
+(dichtste helft) scoren gemiddeld 6,09 in Gent en 6,46 in Leuven. De 'outer'
+hexagonen scoren 3,61 in Gent en 4,65 in Leuven. Gent heeft het steilste verloop
+(2,48 punten verschil), Leuven het kleinste (1,81) — consistent met de Gini-coëfficiënt.
+Dit bevestigt dat de ongelijkheid komt door de rand van de stad, niet door het centrum."
+
+**24. Hoe werkt het scorefilter op de kaart?**
+"De kaart heeft twee schuifbalken waarmee je hexagonen kunt filteren op score. Zo kun je
+alleen de 'woestijn'-hexagonen tonen (score 0–2) of juist de volledig bediende gebieden
+(score 7). De export-knop download alleen de zichtbare hexagonen als CSV."
+
+**25. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
@@ -270,7 +282,10 @@ top-3-gat in alle drie de steden."
 | Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
 | Gini-coëfficiënt Gent / Eindhoven / Leuven | 0,262 / 0,214 / 0,168 | `results/summary.csv` |
 | Desert share Gent / Eindhoven / Leuven | 19,7% / 15,0% / 8,8% | `results/summary.csv` |
-| Tests | 287 (99% coverage) | `pytest -q` |
+| Centrum-periferie Gent | 6,09 vs 3,61 (verschil 2,48) | `results/summary.csv` |
+| Centrum-periferie Eindhoven | 6,48 vs 4,04 (verschil 2,44) | `results/summary.csv` |
+| Centrum-periferie Leuven | 6,46 vs 4,65 (verschil 1,81) | `results/summary.csv` |
+| Tests | 292 (99% coverage) | `pytest -q` |
 
 ---
 
