@@ -28,8 +28,12 @@ Leuven boundaries were not downloaded. The pipeline results use the fixture grap
 | Metric | Value |
 |---|---|
 | Nodes | 27,174 |
-| Edges | 71,300 |
-| Total network length | 3,782.6 km |
+| Edges (directed) | 71,300 |
+| Edges (undirected) | 35,650 |
+| Total network length | 1,891.3 km |
+| Largest component | 100% (1 component) |
+| H3 hexagons (res 9) | 1,344 |
+| Avg nodes per hexagon | 20.2 |
 | Network type | `walk` (osmnx) |
 
 Source: `data/gent_network.graphml` (downloaded before the Overpass outage).
