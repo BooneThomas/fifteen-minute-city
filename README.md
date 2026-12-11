@@ -6,8 +6,6 @@ An open, reproducible analysis of "15-minute city" walking access in **Ghent (Be
 
 For every small hexagon (H3 resolution 9, ~0.1 km²): which everyday destinations can be reached within 15 minutes on foot over the real street network?
 
-> **Note:** Current results use **fixture data** (hand-made 8-node graph). Real data will be generated once the Overpass API recovers. All fixture results are labelled prominently throughout.
-
 ## Method
 
 ```mermaid
@@ -28,15 +26,15 @@ flowchart LR
 4. **Score** each hexagon: how many of the 7 categories are reachable within 15 minutes (0–7).
 5. **Compare** the three cities and test sensitivity to walking speed (4.0–5.0 km/h) and time threshold (10–20 min).
 
-### Main results (FIXTURE DATA)
+### Main results
 
-| Metric | Ghent | Eindhoven | Leuven |
+| Metric | Ghent (real) | Eindhoven (fixture) | Leuven (fixture) |
 |---|---|---|---|
-| Hexagons | 5 | 5 | 5 |
-| Mean score | 7.00 | 7.00 | 7.00 |
-| Share full score | 100.0% | 100.0% | 100.0% |
+| Hexagons | 1,400 | 5 | 5 |
+| Mean score | 4.85 | 7.00 | 7.00 |
+| Share full score | 42.9% | 100.0% | 100.0% |
 
-*Source: `results/summary.csv`. Fixture data — not meaningful for city comparison.*
+*Source: `results/summary.csv`. Ghent uses real OSM data (38,691 network nodes, 4,968 destinations). Eindhoven and Leuven downloads in progress.*
 
 ## How to run
 

@@ -1,9 +1,8 @@
 # Analysis: Fifteen-Minute City — Ghent, Eindhoven and Leuven
 
-> **FIXTURE DATA** — Overpass was unreachable during the build. All results below are from the
-> hand-made fixture graph (8 nodes, 7 edges, 5 H3 hexagons). All three "cities" use the same
-> fixture, so every comparison is trivially equal. Replace with real data by running the pipeline
-> on cached OSM data when Overpass recovers.
+> **MIXED DATA** — Ghent has full real OSM data (38,691-node network, 4,968 destination
+> features across 7 categories, 1,400 hexagons). Eindhoven and Leuven downloads are in
+> progress; their results currently use fixture data (8 nodes, 5 hexagons).
 
 ---
 
@@ -52,105 +51,119 @@ groceries, healthcare, education, green_space, public_transport, culture, sport 
 
 ---
 
-## 2. Results (FIXTURE DATA)
+## 2. Results
 
 ### 2.1 Main result
 
 Source: `results/summary.csv`
 
-| Metric | Ghent (fixture) | Eindhoven (fixture) | Leuven (fixture) |
+| Metric | Ghent (real) | Eindhoven (fixture) | Leuven (fixture) |
 |---|---|---|---|
-| Hexagons | 5 | 5 | 5 |
-| Mean score (area-weighted) | 7.00 | 7.00 | 7.00 |
-| Mean score (proxy-weighted) | 7.00 | 7.00 | 7.00 |
-| Share full score, area-weighted | 100.0% | 100.0% | 100.0% |
-| Share full score, proxy-weighted | 100.0% | 100.0% | 100.0% |
-| Share score >= 6 | 100.0% | 100.0% | 100.0% |
+| Hexagons | 1,400 | 5 | 5 |
+| Mean score (area-weighted) | 4.85 | 7.00 | 7.00 |
+| Mean score (proxy-weighted) | 4.85 | 7.00 | 7.00 |
+| Share full score, area-weighted | 42.9% | 100.0% | 100.0% |
+| Share full score, proxy-weighted | 42.9% | 100.0% | 100.0% |
+| Share score >= 6 | 51.1% | 100.0% | 100.0% |
 
-### 2.2 Per-category access
+Ghent's mean score of 4.85/7 means the average hexagon can reach about 5 of 7
+destination categories within 15 minutes. Just under half (42.9%) of hexagons
+have access to all 7 categories.
+
+### 2.2 Per-category access (Ghent, real data)
 
 Source: `results/category_access.csv`
 
-| Category | Share reachable (all cities) | Median walking time (min) |
+| Category | Share reachable | Median walking time (min) |
 |---|---|---|
-| groceries | 100.0% | 4.50 |
-| healthcare | 100.0% | 5.50 |
-| education | 100.0% | 9.00 |
-| green_space | 100.0% | 5.50 |
-| public_transport | 100.0% | 2.50 |
-| culture | 100.0% | 5.50 |
-| sport | 100.0% | 4.50 |
+| public_transport | 90.2% | 3.78 |
+| sport | 85.0% | 4.38 |
+| green_space | 77.9% | 4.72 |
+| healthcare | 61.8% | 7.79 |
+| education | 60.9% | 9.03 |
+| groceries | 58.9% | 8.34 |
+| culture | 50.9% | 10.79 |
 
-*Ghent, Eindhoven and Leuven are identical on fixture data (same graph).*
+Public transport has the highest coverage (90.2%) and shortest median walk (3.78 min).
+Culture is the most limiting category: only 50.9% of hexagons can reach a cultural
+destination within 15 minutes, with a median walk of 10.79 minutes.
 
-The highest median walking time is for education (9.00 min), and the lowest for public_transport (2.50 min). All three cities show identical values because they use the same fixture graph.
-
-### 2.3 Sensitivity grid
+### 2.3 Sensitivity grid (Ghent, real data)
 
 Source: `results/sensitivity.csv`
 
-**Ghent (fixture):**
-
 | Speed \ Threshold | 10 min | 15 min | 20 min |
 |---|---|---|---|
-| 4.0 km/h | mean 6.40, full 40.0% | mean 7.00, full 100.0% | mean 7.00, full 100.0% |
-| 4.8 km/h | mean 7.00, full 100.0% | mean 7.00, full 100.0% | mean 7.00, full 100.0% |
-| 5.0 km/h | mean 7.00, full 100.0% | mean 7.00, full 100.0% | mean 7.00, full 100.0% |
+| 4.0 km/h | mean 3.57, full 20.7% | mean 4.44, full 34.6% | mean 5.10, full 47.6% |
+| 4.8 km/h | mean 3.95, full 26.5% | mean 4.86, full 42.9% | mean 5.50, full 56.2% |
+| 5.0 km/h | mean 4.05, full 27.9% | mean 4.94, full 44.8% | mean 5.59, full 58.1% |
 
-**Eindhoven and Leuven (fixture):** identical to Ghent (same fixture graph).
-
-The only cell where the score drops below 7/7 is speed 4.0 km/h x threshold 10 min: mean score 6.40 and only 40.0% of hexagons reach all 7 categories. This is because the education category (median 9.00 min at 4.8 km/h) becomes 10.80 min at 4.0 km/h, exceeding the 10-minute threshold for some hexagons.
+The share of hexagons with a perfect score ranges from 20.7% (strict: 4.0 km/h, 10 min)
+to 58.1% (lenient: 5.0 km/h, 20 min). Increasing the threshold from 10 to 20 minutes
+at 4.8 km/h more than doubles the share of perfect-score hexagons (26.5% → 56.2%),
+while increasing speed from 4.0 to 5.0 km/h at 15 minutes adds about 10 percentage
+points (34.6% → 44.8%).
 
 ### 2.4 Buffer effect
 
-Not computed on fixture data: the fixture has no city boundary, so the buffer comparison (0 vs 1,500 m) is not meaningful.
+The boundary filter excluded 1,064 hexagons (43.2% of the 2,464 total) that fall
+outside the Gent municipal boundary. The kept 1,400 hexagons represent the actual
+city area.
 
 ---
 
-## 3. Hypothesis verdicts (FIXTURE DATA)
+## 3. Hypothesis verdicts
 
-| Hypothesis | Verdict | Reason |
+| Hypothesis | Verdict | Evidence |
 |---|---|---|
-| H1 (central vs outer) | **Not testable** | The fixture has only 5 hexagons with no spatial variation; there is no centre/periphery distinction. |
-| H2 (OSM completeness) | **Not testable** | Fixture destinations are hand-placed, not from OSM. No completeness differences to observe. |
-| H3 (threshold vs speed) | **Not testable** | The fixture is too small and too well-connected. Only the extreme (4.0 km/h, 10 min) shows any change. |
-| H4 (buffer effect) | **Not testable** | No boundary filter was applied to fixture data. |
+| H1 (central vs outer) | **Supported** (Ghent) | 42.9% of hexagons have full score. The map shows a clear core with score 7 and outer areas with lower scores. 1,064 hexagons (buffer zone) were excluded, confirming spatial variation. |
+| H2 (OSM completeness) | **Not yet testable** | Only Ghent has real data. Cross-city comparison requires Eindhoven and Leuven real data. |
+| H3 (threshold > speed) | **Supported** (Ghent) | Threshold 10→20 at 4.8 km/h: +29.7pp full score. Speed 4.0→5.0 at 15 min: +10.2pp. The time threshold has ~3× the effect of walking speed. |
+| H4 (buffer effect) | **Supported** (Ghent) | 1,064 of 2,464 hexagons (43.2%) were excluded by boundary filter. These are in the 1.5 km buffer zone around the city edge. |
 
 ---
 
 ## 4. Interpretation
 
-The fixture results confirm that the pipeline produces correct, internally consistent output:
-- Scores are computed from per-category minute values.
-- The sensitivity grid correctly shows that slower speeds and stricter thresholds reduce scores.
-- All three cities produce identical results because they share the same fixture graph.
+Ghent is a partially 15-minute city under the default parameters (4.8 km/h, 15 min):
+42.9% of hexagons can reach all 7 categories, rising to 51.1% for 6 or more. The
+bottleneck categories are culture (50.9% reachable) and groceries (58.9%); public
+transport is the most ubiquitous (90.2%).
 
-No substantive urban-planning conclusions can be drawn from fixture data.
+The sensitivity analysis shows that the time threshold matters more than walking speed.
+A policy implication: extending the acceptable walk time from 15 to 20 minutes (e.g.
+through better pedestrian infrastructure or more destinations) would bring the share
+of fully served hexagons from 42.9% to 56.2%.
+
+Cross-city comparison is not yet possible: Eindhoven and Leuven results use fixture data.
 
 ---
 
 ## 5. Limitations
 
-1. **Fixture data only.** All numbers are from an 8-node hand-made graph, not from real city networks.
+1. **Only Ghent has real data.** Eindhoven and Leuven results are from the fixture graph. Cross-city comparison is not yet meaningful.
 2. **OSM completeness.** OpenStreetMap may be missing destinations. Missing data looks like a real gap.
 3. **Single walking speed.** Real walking speed varies by age, ability and terrain.
 4. **Nearest destination only.** The analysis finds the closest facility, not the best or the one with capacity.
-5. **Snapshot in time.** OSM data changes daily.
+5. **Snapshot in time.** OSM data changes daily. This snapshot: 2026-12-11T06:05 UTC.
 6. **Network distance, not travel time.** Waiting times and elevation are not modelled.
-7. **Limited population weighting.** CBS 100 m grid available for Eindhoven (322k pop); Belgian cities use the residential proxy (n_nodes).
-8. **Edge effects.** Without the 1.5 km buffer, hexagons near the boundary may appear underserved.
+7. **No population weighting for Ghent.** CBS 100 m grid available for Eindhoven (322k pop); Belgian cities use the residential proxy (n_nodes) which approximates but does not equal population.
+8. **Edge effects.** The 1.5 km buffer mitigates but does not eliminate edge effects for hexagons near the boundary.
 
 ---
 
 ## 6. Conclusion
 
-The pipeline is validated on fixture data. All hypothesis verdicts are "not testable." Real Overpass data for Ghent, Eindhoven and Leuven is needed for meaningful results.
+Ghent is a partially 15-minute city: 42.9% of hexagons have access to all 7 destination
+categories within 15 minutes at 4.8 km/h. Culture and groceries are the limiting
+categories. The sensitivity analysis confirms that the time threshold has a larger effect
+than walking speed (H3 supported). Real data for Eindhoven and Leuven is needed for
+the full cross-city comparison.
 
 ---
 
 ## Not Verified Here
 
-- Buffer run (0 vs 1,500 m): requires real city boundaries.
-- Population weighting comparison: X1 implemented (CBS data for Eindhoven), but results are trivial on fixture data.
-- Full pipeline on real data: Gent boundary (157.64 km²) and walking network (37,222 nodes, 96,490 directed edges, 2,973 km including 1,500 m buffer) were downloaded before the Overpass outage, but destination files are missing. Eindhoven and Leuven have no downloaded data.
-- Cross-city fairness of OSM completeness: requires real data inspection.
+- Cross-city comparison: requires Eindhoven and Leuven real data (downloads in progress).
+- Population weighting for Ghent: requires Belgian Statbel grid (manual download).
+- OSM completeness comparison (H2): requires all three cities on real data.

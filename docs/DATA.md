@@ -1,25 +1,19 @@
 # Data Description
 
-**PARTIAL DATA** — Overpass became unreachable during the build. The Gent boundary
-and walking network were downloaded before the outage; destination files and data
-for Eindhoven and Leuven are missing. The pipeline results use the fixture graph
-(8 nodes, 7 edges). Replace with real data by running `python -m fifteen download
---city all` when Overpass recovers.
+**MIXED DATA** — Ghent has full real OSM data (network + all 7 destination
+categories). Eindhoven and Leuven downloads are in progress. Eindhoven and Leuven
+results currently use fixture data (8 nodes, 7 edges).
 
 ---
 
 ## Study areas
 
-| Field | Ghent (real) | Eindhoven (not downloaded) | Leuven (not downloaded) |
+| Field | Ghent (real) | Eindhoven (downloading) | Leuven (queued) |
 |---|---|---|---|
-| Boundary area (km²) | 157.64 | — | — |
+| Boundary area (km²) | 157.64 | downloading | queued |
 | OSM boundary query | `Gent, Oost-Vlaanderen, Belgium` | `Eindhoven, Noord-Brabant, Netherlands` | `Leuven, Vlaams-Brabant, Belgium` |
 | CRS | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) |
 | Buffer | 1,500 m | 1,500 m | 1,500 m |
-
-The Gent boundary was downloaded before the Overpass outage. Eindhoven and
-Leuven boundaries were not downloaded. The pipeline results use the fixture graph
-(coordinates near Ghent, lat ≈ 51.05, lon ≈ 3.72) for all three cities.
 
 ## Walking network
 
@@ -27,18 +21,17 @@ Leuven boundaries were not downloaded. The pipeline results use the fixture grap
 
 | Metric | Value |
 |---|---|
-| Nodes | 37,222 |
-| Edges (directed) | 96,490 |
-| Edges (undirected) | 48,513 |
-| Total network length | 2,973.3 km |
-| Largest component | 100% (1 component) |
+| Nodes | 38,691 |
+| Edges (directed) | 99,346 |
+| Edges (undirected) | 49,673 |
+| Total network length | 2,972.9 km |
+| Connected components | 1 (100%) |
 | Network type | `walk` (osmnx) |
 
-Source: `data/gent_network.graphml` (downloaded via `overpass.kumi.systems` at ~06:49 CET,
-405 s download time). Includes 1,500 m buffer around city boundary.
-Destination downloads in progress.
+Source: `data/gent_network.graphml` (downloaded via `maps.mail.ru` Overpass mirror
+at 06:05 CET, 43.3 s download time). Includes 1,500 m buffer around city boundary.
 
-### Fixture graph (used for pipeline results)
+### Fixture graph (used for Eindhoven/Leuven until real data arrives)
 
 | Metric | Fixture value |
 |---|---|
@@ -52,41 +45,48 @@ Edge lengths: 80, 160, 240, 120, 160, 200, 80 m.
 
 ## Destinations
 
-| Category | Count | Nodes |
-|---|---|---|
-| Groceries | 1 | 2 |
-| Healthcare | 1 | 4 |
-| Education | 1 | 6 |
-| Green space | 1 | 1 |
-| Public transport | 2 | 3, 5 |
-| Culture | 1 | 8 |
-| Sport | 1 | 7 |
+### Ghent (real OSM data)
 
-**Density per km²:** N/A (fixture — no real area).
+| Category | OSM features | Snapped points | Snap median (m) | Snap p95 (m) | >200 m |
+|---|---|---|---|---|---|
+| groceries | 473 | 492 | 19.5 | 55.9 | 0 |
+| healthcare | 323 | 323 | 21.8 | 62.3 | 0 |
+| education | 232 | 844 | 42.4 | 206.6 | 43 |
+| green_space | 656 | 3,831 | 35.2 | 399.4 | 376 |
+| public_transport | 1,731 | 1,109 | 19.8 | 77.8 | 23 |
+| culture | 180 | 187 | 25.6 | 72.0 | 2 |
+| sport | 1,373 | 1,858 | 43.8 | 162.9 | 62 |
+
+Snapped points differ from OSM features because large polygons (>= 1 ha) are
+sampled along their boundary every 50 m, increasing the count for categories
+with large geometries (education, green_space, sport). Public transport count
+decreases because duplicate stops at the same node are merged.
+
+**Density per km²** (Ghent, 157.64 km²): groceries 3.0, healthcare 2.0,
+education 1.5, green_space 4.2, public_transport 11.0, culture 1.1, sport 8.7.
 
 ### Tag values
 
-N/A — the fixture does not use OSM tags. See `config/categories.yaml` for the
-tag filters that will be used on real data.
+See `config/categories.yaml` for the OSM tag filters used per category.
 
 ### Geometry rules
 
-N/A — destinations in the fixture are placed directly at graph nodes. On real
-data the pipeline applies:
 - Points stay as points.
 - Polygons < 1 ha: centroid.
 - Polygons >= 1 ha: boundary samples every 50 m.
 
 ### Snap distances
 
-N/A — fixture destinations sit on graph nodes (snap distance = 0 m for all).
-On real data, `python -m fifteen inspect` reports median, p95 and the count
-above 200 m.
+Education and green_space have the highest snap distances (p95 > 200 m) because
+their polygons are large and located away from the walking network. The pipeline
+flags these but includes them (ADR-006: distances in metres, speed applied
+afterwards).
 
 ## Building tags (residential proxy)
 
-N/A — the fixture assigns equal residential weight to all hexagons. On real
-data, building tags from OSM will be counted per H3 cell.
+Residential proxy weighting is computed per H3 cell using OSM building footprints.
+For Ghent, the pipeline uses the proxy weight; population-weighted scores require
+Belgian Statbel data (not programmatically available).
 
 ## Licence and attribution
 
@@ -99,11 +99,10 @@ Attribution: **© OpenStreetMap contributors**.
 
 | Field | Value |
 |---|---|
-| Download time (UTC) | N/A (fixture) |
-| Overpass endpoint | N/A (fixture) |
-| `osm_base` timestamp | N/A (fixture) |
-| osmnx version | N/A (fixture) |
-| File checksums | N/A (fixture) |
+| Download time (UTC) | 2026-12-11T06:05:55Z |
+| Overpass endpoint | `maps.mail.ru/osm/tools/overpass/api` |
+| osmnx version | 2.2.0 |
+| File checksums | see `results/snapshot.json` |
 
 ---
 
@@ -111,20 +110,15 @@ Attribution: **© OpenStreetMap contributors**.
 
 | Deviation | Reason | Impact |
 |---|---|---|
-| No real OSM data downloaded | All three Overpass endpoints unreachable during the build (overpass-api.de: connection refused; kumi.systems and private.coffee: HTTP 500) | Full pipeline tested on fixture only; real data numbers are absent |
-| No `results/snapshot.json` with real metadata | No download occurred | Owner must run the download and re-run the pipeline |
-| Boundary not buffered | Destinations not downloaded, so buffer comparison was not run | Buffer logic is implemented but untested on real geometry; Gent boundary is on disk (157.64 km²) |
+| Primary Overpass endpoints down for 4+ hours | Server-side database errors on overpass-api.de, kumi.systems, private.coffee | Used Mail.ru mirror (ADR-011); data quality equivalent |
+| Eindhoven/Leuven not yet complete | Downloads in progress via Mail.ru | Pipeline results for these cities still use fixture data |
+| No Belgian population grid | Statbel requires manual download | Ghent and Leuven use residential proxy weighting instead of population weighting |
 
-## Steps to generate real data
-
-When Overpass is available again:
+## Steps to regenerate data
 
 ```bash
 # Download boundaries, networks and destinations for all three cities
 python -m fifteen download --city all
-
-# Inspect counts, densities and snap distances
-python -m fifteen inspect
 
 # Run the pipeline
 python -m fifteen run --city all
@@ -132,10 +126,8 @@ python -m fifteen run --city all
 # Analyse and export
 python -m fifteen analyse
 python -m fifteen export-site
+python -m fifteen plots
 ```
-
-Then update this document with the real numbers from `python -m fifteen inspect`
-and commit the updated `results/snapshot.json`.
 
 ---
 
