@@ -133,8 +133,9 @@ bash scripts/reproduce.sh --fixture
 
 ## 7. Laatste commit en push-status
 
-- **Laatste commit:** wordt na dit rapport aangemaakt
+- **Laatste commit:** 5738501 (Add morning report and export session logs)
 - **Alles gepusht:** ja
-- **Totaal commits:** 57+
+- **Totaal commits:** 59
 - **Branch:** main
 - **Werkende boom:** schoon
+- **Overpass monitoring:** blijft draaien tot 11:30 CET; als Overpass herstelt wordt echte data gedownload
