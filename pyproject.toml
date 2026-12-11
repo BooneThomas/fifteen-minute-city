@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fifteen"
 version = "0.1.0"
-description = "15-minute city walking access analysis for Ghent and Eindhoven"
+description = "15-minute city walking access analysis for Ghent, Eindhoven and Leuven"
 requires-python = ">=3.12"
 dependencies = [
     "osmnx==2.2.0",
@@ -46,7 +46,7 @@ addopts = "--strict-markers"
 source = ["fifteen"]
 
 [tool.coverage.report]
-fail_under = 80
+fail_under = 90
 
 [tool.ruff]
 target-version = "py312"
