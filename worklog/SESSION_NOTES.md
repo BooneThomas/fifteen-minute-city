@@ -2,24 +2,23 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 07:09 CET
-- **What I just did:** Added _load_city_data error path test (178 tests, 91.3%). Updated MORNING_REPORT with current numbers. Fixed lint in test file.
-- **Next step:** Monitor lock/Overpass. Continue polish. Finalize at 11:30 CET.
+- **Last update:** 2026-12-11 07:25 CET
+- **What I just did:** Raised coverage from 91% to 99% (183 tests). pipeline.py and osm.py both 100%. Overpass briefly recovered via overpass-api.de at 06:15 — boundary saved, but network download failed (3 attempts). Now trying kumi endpoint.
+- **Next step:** Monitor download. If download succeeds, run full pipeline. Continue polish. Finalize at 11:30 CET.
 - **Open problems:**
-  - Overpass API: kumi and private.coffee return HTTP 200 but serve HTML error pages (not JSON)
-  - Download PID 179745 waiting for /tmp/heavy-jobs.lock (held by vector-search sweep PID 162645, 49+ min)
+  - Download PID 179745: boundary saved, network download trying kumi after 3 failed overpass-api.de attempts
   - PAT lacks workflow scope (owner task)
-  - All results are fixture data (8-node hand-made graph, 5 hexagons, identical for all 3 cities)
-- **Background jobs:** download queue PID 179745 (waiting for lock), monitor bp1oe0q2f
+  - All results still fixture data until download completes
+- **Background jobs:** download PID 179745 (trying kumi for network), monitor bp1oe0q2f
 - **Git status:** Clean. Everything pushed.
-- **Test count:** 178 passed, 91.3% coverage
-- **Last push:** 3a5c50e at 07:09 CET
-- **Total commits:** 105
+- **Test count:** 183 passed, 99% coverage
+- **Last push:** 1eb1bed at 07:22 CET
+- **Total commits:** 112
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
 - [x] Optional X1 (population), X2 (bike config), X3 (Leuven), X5 (what-if) done
-- [x] 178 tests, 91.3% coverage, ruff/mypy strict clean
+- [x] 183 tests, 99% coverage, ruff/mypy strict clean
 - [x] reproduce.sh --fixture passes
 - [x] All docs reference 3 cities consistently
 - [x] Glossary: 34 terms
@@ -30,7 +29,8 @@
 - [x] Site HTTP verification: all resources 200
 - [x] README with Mermaid method diagram
 - [x] BUILD_LOG entries for all phases including X2/X3/X5
-- [x] MORNING_REPORT updated with current numbers (178 tests, 105 commits)
+- [x] MORNING_REPORT updated with current numbers
+- [x] pipeline.py and osm.py both at 100% coverage
 
 ## Remaining for Wrap-up (11:30 CET)
 - [ ] Stop background retry scripts
