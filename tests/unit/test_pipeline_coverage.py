@@ -315,6 +315,24 @@ class TestRunCity:
         assert "score" in hex_df.columns
 
 
+class TestCmdRunRealPath:
+    def test_cmd_run_calls_pipeline_for_city(self, tmp_path: Path) -> None:
+        from fifteen.pipeline import cmd_run
+
+        mock_hex = pd.DataFrame({"h3": ["abc"], "score": [5]})
+        with (
+            patch("fifteen.pipeline._load_city_data") as mock_load,
+            patch("fifteen.pipeline.run_city", return_value=mock_hex),
+            patch("fifteen.pipeline._export_city_geojson"),
+            patch("fifteen.pipeline.RESULTS_DIR", tmp_path),
+        ):
+            mock_load.return_value = (None, None, {})
+            result = cmd_run(city="gent", offline=False, fixture=False)
+
+        assert result == 0
+        mock_load.assert_called_once()
+
+
 class TestCmdAnalyse:
     def test_cmd_analyse_runs(self) -> None:
         from fifteen.pipeline import cmd_analyse
