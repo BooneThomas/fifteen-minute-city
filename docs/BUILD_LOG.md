@@ -747,6 +747,31 @@ Added `share_desert` (hexagons with score ≤ 2), `median_score`, and percentile
 
 Added `gap_counts` to `city_summary()`: for hexagons below score 7, counts which categories are unreachable. Culture (687 hex), groceries (576), and education (548) are Ghent's biggest gaps. Healthcare tops Eindhoven (386). Directly policy-relevant — documented in ANALYSIS.md §4.6.
 
+### Density–access correlation plot
+
+Added scatter plot (`results/plots/density_correlation.png`) showing r = 0.86 correlation between node density per hexagon and score, with trend line. All three cities overlaid.
+
+### Category radar chart
+
+Added `results/plots/category_radar.png`: polar plot comparing per-category reachable share across all three cities. Visually shows each city's access profile.
+
+### Centre–periphery gradient
+
+New metric: split hexagons into inner (above-median node density) and outer halves. Ghent has the steepest gradient (6.09 vs 3.61 = 2.48 gap), Leuven the flattest (6.46 vs 4.65 = 1.81). Added to ANALYSIS.md §4.6, summary.csv, site summary table.
+
+### Validate command
+
+`python -m fifteen validate` checks score ranges, negative walking times, attribution presence, and CSV consistency. 10 checks for the full dataset — all pass.
+
+### Map improvements
+
+- **Score filter sliders**: filter visible hexagons by score range (0–7). Dynamic hexagon count display.
+- **CSV export button**: download visible hexagons as CSV.
+- **URL hash routing**: shareable links with city/layer/threshold state.
+- **Dark mode**: automatic via `prefers-color-scheme: dark`.
+- **Data snapshot table**: shows node count, destination count, and download timestamp per city.
+- **P10/P90 and inner/outer rows** in summary table.
+
 ### Final test count
 
-287 tests (212 unit + 75 data), 99% coverage. pipeline.py and export.py at 100%. Only 8 uncovered lines across the entire codebase (argparse entry points and defensive guards).
+293 tests (218 unit + 75 data), 99% coverage. pipeline.py and export.py at 100%. Only 22 uncovered lines across the entire codebase.
