@@ -76,6 +76,9 @@ python -m http.server -d site 8000
 # Download population data (CBS grid for Eindhoven)
 .venv/bin/python -m fifteen download-population --city eindhoven
 
+# Validate result integrity
+.venv/bin/python -m fifteen validate
+
 # Generate plots
 .venv/bin/python -m fifteen plots
 ```
