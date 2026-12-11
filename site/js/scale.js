@@ -15,6 +15,29 @@ const SCORE_COLOURS = [
   '#1a9850', // 7 — green (all categories)
 ];
 
+/** Sequential palette for gap count (0 = green, 7 = red). */
+const GAP_COLOURS = [
+  '#1a9850', // 0 gaps
+  '#66bd63', // 1
+  '#a6d96a', // 2
+  '#fee08b', // 3
+  '#fdae61', // 4
+  '#f46d43', // 5
+  '#d73027', // 6
+  '#a50026', // 7
+];
+
+function gapColour(gapCount) {
+  const idx = Math.max(0, Math.min(gapCount, GAP_COLOURS.length - 1));
+  return GAP_COLOURS[idx];
+}
+
+function gapLegend() {
+  return GAP_COLOURS.map(function (colour, i) {
+    return { label: i + ' missing', colour: colour };
+  });
+}
+
 /** Sequential palette for per-category minutes (low = green, high = red). */
 const MINUTES_BREAKS = [0, 5, 10, 15, 20, 25];
 const MINUTES_COLOURS = ['#1a9850', '#66bd63', '#a6d96a', '#fee08b', '#f46d43', '#d73027'];
@@ -79,8 +102,8 @@ function minutesLegend() {
 // Export for testing (Node.js) or use as globals in the browser
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    scoreColour, minutesColour, formatMinutes,
-    scoreLegend, minutesLegend,
-    SCORE_COLOURS, MINUTES_BREAKS, MINUTES_COLOURS,
+    scoreColour, minutesColour, gapColour, formatMinutes,
+    scoreLegend, minutesLegend, gapLegend,
+    SCORE_COLOURS, MINUTES_BREAKS, MINUTES_COLOURS, GAP_COLOURS,
   };
 }

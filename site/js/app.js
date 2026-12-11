@@ -89,6 +89,8 @@
       colour = scoreColour(score);
     } else if (state.layer === 'desert') {
       colour = score <= 2 ? '#dc3545' : '#28a745';
+    } else if (state.layer === 'gap') {
+      colour = gapColour(7 - score);
     } else {
       var minCol = 'min_' + state.layer;
       colour = minutesColour(props[minCol]);
@@ -222,6 +224,8 @@
         { colour: '#dc3545', label: 'Desert (score ≤ 2)' },
         { colour: '#28a745', label: 'Served (score > 2)' },
       ];
+    } else if (state.layer === 'gap') {
+      items = gapLegend();
     } else {
       items = minutesLegend();
     }

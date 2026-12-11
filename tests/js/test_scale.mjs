@@ -61,3 +61,27 @@ describe('minutesLegend', () => {
     assert.ok(items[items.length - 1].label.includes('N/A'));
   });
 });
+
+describe('gapColour', () => {
+  it('returns green for 0 gaps', () => {
+    assert.equal(scale.gapColour(0), '#1a9850');
+  });
+
+  it('returns red for 7 gaps', () => {
+    assert.equal(scale.gapColour(7), '#a50026');
+  });
+
+  it('clamps out-of-range values', () => {
+    assert.equal(scale.gapColour(-1), scale.gapColour(0));
+    assert.equal(scale.gapColour(10), scale.gapColour(7));
+  });
+});
+
+describe('gapLegend', () => {
+  it('returns 8 items (0-7)', () => {
+    const items = scale.gapLegend();
+    assert.equal(items.length, 8);
+    assert.ok(items[0].label.includes('0'));
+    assert.ok(items[7].label.includes('7'));
+  });
+});
