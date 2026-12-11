@@ -57,11 +57,11 @@
 - [ ] `docs/STUDY_GUIDE.md` in Dutch
 
 ## Optional Phases
-- [ ] X1: Population weighting
-- [ ] X2: Fifteen minutes by bike
-- [ ] X3: A third city through config only
-- [ ] X4: Headless screenshots
-- [ ] X5: What-if analysis
+- [ ] X1: Population weighting — deferred (requires external data download)
+- [x] X2: Bike config parameters added (15 km/h, 5000 m cutoff); bike pipeline deferred (needs Overpass for bike network)
+- [x] X3: Leuven added through config only (ADR-009); 6 lines in cities.yaml
+- [ ] X4: Headless screenshots — deferred (playwright available but fixture data not useful for screenshots)
+- [x] X5: What-if analysis (whatif.py, CLI command, 2 tests)
 
 ## Owner Tasks
 - [ ] Owner: Push `.github/workflows/ci.yml` and `.github/workflows/pages.yml` manually (the PAT lacks `workflow` scope). The files are in the repo locally under `.github/workflows/`. Steps: `git add -f .github/workflows/ci.yml .github/workflows/pages.yml && git commit -m "Add CI and Pages workflows" && git push`

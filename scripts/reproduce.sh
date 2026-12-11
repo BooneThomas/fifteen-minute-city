@@ -51,6 +51,16 @@ echo "=== Step 5: Analysis ==="
 echo "=== Step 6: Export site data ==="
 .venv/bin/python -m fifteen export-site
 
+echo "=== Step 7: Generate plots ==="
+.venv/bin/python -m fifteen plots
+
+echo "=== Step 8: Node.js scale tests ==="
+if command -v node &> /dev/null; then
+  node --test tests/js/test_scale.mjs
+else
+  echo "Node.js not available; skipping JS tests"
+fi
+
 END=$(date +%s)
 ELAPSED=$((END - START))
 echo ""
