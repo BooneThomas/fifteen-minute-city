@@ -253,6 +253,60 @@ def test_cmd_stats_population_and_bottleneck(tmp_path: Path, capsys) -> None:  #
     assert "57.0%" in out
 
 
+def test_cmd_stats_gini_desert_gap(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    """cmd_stats should show Gini, desert share, and gap analysis."""
+    from fifteen.analysis import cmd_stats
+
+    results = tmp_path / "results"
+    results.mkdir(parents=True, exist_ok=True)
+
+    summary = results / "summary.csv"
+    summary.write_text(
+        "n_hex,mean_score,share_max_score,gini_score,share_desert,city,city_key\n"
+        "100,4.85,0.429,0.262,0.197,Ghent,gent\n"
+    )
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": "891f1d48177ffff",
+                    "score": 5,
+                    "n_nodes": 3,
+                    "weight_area": 0.5,
+                    "weight_residential": 0.3,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 20.0,
+                    "min_education": 3.0,
+                    "min_green_space": 2.0,
+                    "min_public_transport": 4.0,
+                    "min_culture": None,
+                    "min_sport": 6.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
+            },
+        ],
+    }
+    (results / "gent_hex.geojson").write_text(json.dumps(geojson))
+
+    import fifteen.analysis as mod
+
+    orig = mod.RESULTS_DIR
+    mod.RESULTS_DIR = results
+    try:
+        ret = cmd_stats()
+    finally:
+        mod.RESULTS_DIR = orig
+
+    assert ret == 0
+    out = capsys.readouterr().out
+    assert "Gini 0.262" in out
+    assert "desert 19.7%" in out
+    assert "Gap analysis" in out
+
+
 def test_city_summary_gap_counts() -> None:
     """city_summary includes gap_counts for non-full-score hexagons."""
     df = pd.DataFrame(

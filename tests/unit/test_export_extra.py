@@ -80,8 +80,9 @@ def test_export_with_gini_and_population(tmp_path: Path, monkeypatch: object) ->
 
     summary_csv = (
         "city,city_key,n_hex,mean_score,share_max_score,"
-        "gini_score,pop_weighted_mean_score,pop_weighted_share_max_score,total_population\n"
-        "Ghent,gent,100,4.85,0.429,0.262,5.1,0.55,250000\n"
+        "gini_score,median_score,share_desert,p10_score,p25_score,p75_score,p90_score,"
+        "pop_weighted_mean_score,pop_weighted_share_max_score,total_population\n"
+        "Ghent,gent,100,4.85,0.429,0.262,6.0,0.197,1.0,3.0,7.0,7.0,5.1,0.55,250000\n"
     )
     (results / "summary.csv").write_text(summary_csv)
 
@@ -94,3 +95,7 @@ def test_export_with_gini_and_population(tmp_path: Path, monkeypatch: object) ->
     assert gent["pop_weighted_mean_score"] == 5.1
     assert gent["pop_weighted_share_max_score"] == 0.55
     assert gent["total_population"] == 250000
+    assert gent["median_score"] == 6.0
+    assert gent["share_desert"] == 0.197
+    assert gent["p10_score"] == 1.0
+    assert gent["p90_score"] == 7.0
