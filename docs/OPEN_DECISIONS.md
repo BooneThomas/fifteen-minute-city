@@ -15,3 +15,6 @@ Decisions taken during the build that were not settled by the plan. Each has an 
 | 9 | Third city: Leuven | Config-only addition of Leuven | Utrecht (second NL city) | ADR-009 | Low: remove 6 lines from cities.yaml |
 | 10 | Population weighting data | CBS 100 m via PDOK WFS (NL); Statbel manual (BE) | European GEOSTAT 1 km grid | ADR-010 | Low: swap data source in population.py |
 | 11 | Add Mail.ru Overpass endpoint | First in fallback list during outage | Wait for primary endpoints | ADR-011 | Low: remove one line from parameters.yaml |
+| 12 | Desert threshold for clustering | Score ≤ 2 for desert clusters | Score ≤ 1 (stricter) or ≤ 3 (broader) | — | Low: change threshold parameter |
+| 13 | Near-miss margin | 2 minutes above threshold | 1 min (stricter) or 5 min (broader) | — | Low: change margin_min parameter |
+| 14 | Spatial autocorrelation method | Moran's I with H3 ring-1 neighbours | Getis-Ord Gi* (hot/cold spots) | — | Medium: different spatial weights |

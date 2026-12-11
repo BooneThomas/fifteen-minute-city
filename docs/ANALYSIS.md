@@ -465,6 +465,14 @@ neighbourhoods. Combined with the near-miss analysis (§4.11), which shows that 
 20% of hexagons in each city are within 2 minutes of gaining a new category, targeted
 neighbourhood-level interventions are both feasible and high-impact.
 
+### Policy matrix: top interventions per city
+
+| City | Priority 1 | Priority 2 | Priority 3 |
+|------|-----------|-----------|-----------|
+| Ghent | Add cultural facilities (687 hex gap, 50 desert clusters) | Add grocery stores (576 hex gap) | Improve pedestrian routes in near-miss zones (312 hex, 22.3%) |
+| Eindhoven | Add healthcare facilities (386 hex gap, largest cluster 78 hex) | Focus on the concentrated southern desert cluster | Leverage high population density — 84% already have full access |
+| Leuven | Add grocery stores (159 hex gap) | Minimal intervention needed — 82.9 walkability index | Near-miss improvements could lift 133 hex (27.3%) |
+
 ---
 
 ## Not Verified Here
