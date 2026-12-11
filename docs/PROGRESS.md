@@ -51,7 +51,7 @@
 ## Phase 7: Final polish (≈45 min) ✓
 - [x] README: map link, method, results, how to run, limitations, attribution
 - [x] Run every README command from a fresh clone in `/tmp` — reproduce.sh --fixture passes
-- [x] GLOSSARY complete (36 terms)
+- [x] GLOSSARY complete (37 terms)
 - [x] BUILD_LOG updated through all phases
 
 ## Phase 8: Study guide (≈40 min) ✓
