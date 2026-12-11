@@ -8,8 +8,8 @@ The project computes walking distances in metres on a street network. Geographic
 
 ## Options Considered
 
-### Option A: UTM 31N (EPSG:32631) for both cities
-- Pros: Both Ghent (3.72°E) and Eindhoven (5.47°E) fall in UTM zone 31 (0–6°E). Metre-based, well-understood, minimal distortion at these latitudes. One CRS for both cities simplifies comparisons.
+### Option A: UTM 31N (EPSG:32631) for all three cities
+- Pros: Ghent (3.72°E), Leuven (4.70°E) and Eindhoven (5.47°E) all fall in UTM zone 31 (0–6°E). Metre-based, well-understood, minimal distortion at these latitudes. One CRS for all cities simplifies comparisons.
 - Cons: Eindhoven is near the zone boundary; distortion is still small (<1 m/km) but non-zero.
 
 ### Option B: Separate UTM zones per city
@@ -28,7 +28,7 @@ The project computes walking distances in metres on a street network. Geographic
 
 ## Consequences
 
-- **Positive:** Consistent metres everywhere; one CRS for both cities; edge effects reduced by the buffer.
+- **Positive:** Consistent metres everywhere; one CRS for all three cities; edge effects reduced by the buffer.
 - **Negative:** The buffer increases download size and routing time by roughly 30–50%.
 - **Risks:** OSM boundaries may not match official cadastral boundaries exactly; for a portfolio project this is acceptable.
 
