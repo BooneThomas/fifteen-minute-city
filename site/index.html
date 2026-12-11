@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>15-Minute City: Ghent, Eindhoven and Leuven</title>
+  <meta name="description" content="Interactive map showing 15-minute walking access to everyday destinations in Ghent, Eindhoven and Leuven, built from OpenStreetMap data.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="sidebar">
+  <nav id="sidebar" aria-label="Map controls and information">
     <h1>15-Minute City</h1>
     <p style="font-size:0.85rem;color:#495057">Walking access in Ghent, Eindhoven and Leuven</p>
 
@@ -27,7 +28,7 @@
       </div>
 
       <div class="control-group">
-        <label>Layer</label>
+        <label for="layer-select">Layer</label>
         <select id="layer-select">
           <option value="score">Score (0–7 categories)</option>
           <option value="groceries">Minutes to Groceries</option>
@@ -41,7 +42,7 @@
       </div>
 
       <div class="control-group">
-        <label>Threshold: <span id="threshold-label">15</span> min</label>
+        <label for="threshold-select">Threshold: <span id="threshold-label">15</span> min</label>
         <select id="threshold-select">
           <option value="10">10 min</option>
           <option value="15" selected>15 min</option>
@@ -50,7 +51,7 @@
       </div>
 
       <div class="control-group">
-        <label>Opacity: <span id="opacity-label">70</span>%</label>
+        <label for="opacity-slider">Opacity: <span id="opacity-label">70</span>%</label>
         <input type="range" id="opacity-slider" min="10" max="100" value="70">
       </div>
     </div>
@@ -92,9 +93,9 @@
         Tiles: © OpenStreetMap contributors.
       </span>
     </div>
-  </div>
+  </nav>
 
-  <div id="map"></div>
+  <div id="map" role="application" aria-label="Interactive map showing hexagonal walking access scores"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/scale.js"></script>
