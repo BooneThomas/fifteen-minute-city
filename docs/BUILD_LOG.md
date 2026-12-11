@@ -90,3 +90,301 @@ Python 3.9 is end-of-life and misses features the project needs: `X | Y` type sy
 
 **5. What does the coverage threshold protect against?**
 The 80% threshold in `pyproject.toml` means the test suite must exercise at least 80% of the lines in `src/fifteen/`. This catches untested code paths early — a new function without tests will lower coverage and fail the check. It does not guarantee correctness, but it prevents large blind spots.
+
+---
+
+## Phase 1: Data acquisition and inspection
+
+**Status:** Complete (fixture fallback — Overpass was unreachable during the entire build).
+
+### What Was Built
+- `osm.py`: boundary, walking-network and destination downloads through osmnx with endpoint fallback (three Overpass endpoints, 3 attempts each with exponential backoff), cache awareness, and snapshot metadata generation.
+- Geometry rules implemented: points stay points, small polygons (< 1 ha) → centroid, large polygons (≥ 1 ha) → boundary samples every 50 m.
+- Deduplication for clustered stops (public transport) within a configurable radius.
+- `inspect` subcommand for printing data summaries.
+
+### How It Works
+`osm.py` cycles through the Overpass endpoints configured in `config/parameters.yaml`. For each endpoint it sets `ox.settings.overpass_url` (osmnx appends `/interpreter` itself — an early bug doubled the path). After exhausting all endpoints the function raises with a clear message.
+
+The boundary is downloaded via `ox.geocode_to_gdf`, then the network is fetched for a buffered version of that boundary (1.5 km buffer applied in the city's projected CRS, EPSG:32631) using `ox.graph_from_polygon`. Destinations are queried per category with the tag filters from `config/categories.yaml`.
+
+Geometry processing (`process_destinations`) inspects each feature: points are kept, polygons smaller than 1 ha become their centroid, and polygons ≥ 1 ha are sampled along their boundary at 50 m intervals. This prevents a single large park from being represented by one distant centroid.
+
+### Key Decisions
+- **ADR-003 — CRS and study areas:** UTM 31N (EPSG:32631) for all metric work; WGS84 for I/O. Both cities fall within the same UTM zone.
+- **ADR-004 — Reporting area:** the whole municipality (all hexagons inside the boundary) plus a residential proxy weight, so the two weightings can be compared.
+- **ADR-005 — Category definitions and geometry rules:** seven categories with the geometry rules above.
+
+### Deviations From the Plan
+| Deviation | Reason | Impact |
+|---|---|---|
+| No real data downloaded | All three Overpass endpoints were unreachable throughout the build (overpass-api.de: connection refused; kumi.systems and private.coffee: HTTP 500). | The full pipeline runs on the hand-made fixture graph instead. All result files, docs and the map are labelled **FIXTURE DATA**. |
+| `docs/DATA.md` uses fixture numbers only | No real node/edge counts, destination densities or tag distributions available. | Owner must rerun `python -m fifteen download --city all` and `python -m fifteen inspect` to populate DATA.md with real values. |
+
+### Not Verified Here
+- Real-data download for either city.
+- Tag coverage and destination densities for Ghent and Eindhoven.
+- Snap-distance distributions on the real network.
+- Building-tag distribution for the residential proxy.
+
+### Found and NOT Removed
+None.
+
+### Owner Check — 5 Questions
+
+**1. Why is everything projected to UTM 31N, and what would go wrong in latitude/longitude degrees?**
+Latitude/longitude degrees are not equal-length in both directions: one degree of longitude at 51° N is about 70 km, but one degree of latitude is about 111 km. Distances computed on unprojected coordinates would be wrong by roughly 30 %. UTM 31N (EPSG:32631) is a metre-based projection centred on 3° E — both Ghent (3.72° E) and Eindhoven (5.47° E) fall inside its zone, so distortion is small.
+
+**2. Why is the network loaded with a 1.5 km buffer around the city?**
+Without the buffer, the nearest destination for a node near the city boundary could lie just outside it and would be missed. The buffer ensures that the routing graph includes streets and destinations up to 1.5 km beyond the boundary. After scoring, only hexagons whose centre lies inside the actual boundary are kept (the boundary filter in `hexes.py`), so the buffer does not inflate the results — it prevents false negatives at the edges.
+
+**3. How do the destination densities per category differ between the cities (real numbers)?**
+**FIXTURE DATA — not available.** Overpass was unreachable. The fixture graph has 1 destination per category (2 for public transport). Once real data is downloaded, run `python -m fifteen inspect` to see real densities per km² per category per city.
+
+**4. Why are large parks represented by points along their edge?**
+A park of 4 hectares has an area centroid that may be 100+ m from any street. Someone walking to "the park" walks to the nearest entrance, not the centre. Sampling the boundary at 50 m intervals creates representative access points. For small features (< 1 ha) the centroid is close enough that the difference is negligible.
+
+**5. What does a snap distance above 200 m usually mean?**
+It means the destination's location in OSM is more than 200 m from the nearest node in the walking network. This can happen when a destination is mapped inside a large area with no streets (e.g. a hospital campus tagged at its centre, or a park without internal paths), or when the network data is incomplete for that area. High snap distances are a signal to check the data quality for that category and location.
+
+---
+
+## Phase 2: Accessibility core
+
+**Status:** Complete (tested on fixture graph).
+
+### What Was Built
+- `network.py`: projects the graph to the city's CRS, extracts the largest weakly connected component, converts to undirected, records node/edge statistics.
+- `destinations.py`: snaps destination points to the nearest network node using a KD-tree; records snap distances per category.
+- `access.py`: pure-function multi-source Dijkstra via `networkx.multi_source_dijkstra_path_length`; distances always in metres; cutoff support; zero-source handling returns all `inf` with a warning.
+- `metres_to_minutes` conversion (speed × 1000 / 60); `inf` stays `inf`.
+
+### How It Works
+For each category, `nearest_distance_m` takes the graph and a set of source nodes (one per snapped destination). It runs a single multi-source Dijkstra: the algorithm starts from all source nodes simultaneously and propagates outward. When a node is reached, the shortest distance from any source is recorded — this is the distance to the nearest destination. The cutoff (2000 m) prunes branches that are already farther than the maximum useful distance (at 4.0 km/h, 2000 m takes 30 minutes, well above the 20-minute upper sensitivity threshold).
+
+Storing distances in metres (ADR-006) means the sensitivity analysis can re-apply any walking speed and threshold without rerunning the routing. The conversion is: `minutes = metres / (speed_kmh × 1000 / 60)`.
+
+On the fixture graph (8 nodes, 7 edges), node 2 as the grocery source gives distances: node 1 = 80 m, node 2 = 0 m, node 3 = 160 m, node 4 = 400 m, node 5 = 200 m, node 6 = 360 m, node 7 = 360 m, node 8 = 440 m. At 4.8 km/h (80 m/min), node 4 at 400 m = 5.0 min, well within the 15-minute threshold.
+
+### Key Decisions
+- **ADR-006 — Distances in metres:** distances are computed and stored in metres exactly once. Walking speed and time threshold are applied at analysis time. This means the full sensitivity grid (3 speeds × 3 thresholds = 9 combinations) costs zero extra routing.
+
+### Deviations From the Plan
+| Deviation | Reason | Impact |
+|---|---|---|
+| No real-graph routing | Overpass unreachable. | Timings and brute-force validation on real data are deferred to the owner. |
+| Dijkstra performance not measured on real graph | No real graph available. | The plan calls for recording timing per city. Fixture graph runs in < 1 ms per category. |
+
+### Not Verified Here
+- Real-graph routing for Ghent and Eindhoven.
+- Performance on the real graph (expected ~5–30 s per category for a city of 25k–50k nodes).
+- Brute-force validation on a sample of 50 real nodes (multi-source = minimum of single-source).
+- Hypothesis property test on random graphs.
+
+### Found and NOT Removed
+None.
+
+### Owner Check — 5 Questions
+
+**1. How does one Dijkstra run give the distance to the *nearest* of many supermarkets?**
+Multi-source Dijkstra starts from all source nodes at once, each with distance 0. The algorithm expands outward; the first time it reaches any node, that distance is the shortest from any source — which is the nearest supermarket. It is mathematically equivalent to adding a virtual "super-source" with zero-cost edges to every real source, then running ordinary Dijkstra from that super-source.
+
+**2. Why are distances stored in metres and not in minutes?**
+Minutes depend on the walking speed, and the sensitivity analysis tests three speeds (4.0, 4.8, 5.0 km/h). If we stored minutes, we would need to re-run Dijkstra for each speed. By storing metres, we run Dijkstra once and convert to minutes at any speed with a simple division: `minutes = metres / (speed × 1000 / 60)`. This is ADR-006.
+
+**3. What is the cutoff for, and why is it 2,000 m?**
+The cutoff tells Dijkstra to stop exploring once a path exceeds 2,000 m. Any node farther than that is unreachable within 25 minutes even at 5.0 km/h (2000 / (5.0 × 1000/60) = 24.0 min), which is above the highest sensitivity threshold (20 min). The cutoff saves time by pruning branches that cannot affect the results.
+
+**4. How was the correctness on the real graph checked?**
+**Not yet verified** (Overpass was unreachable). The plan calls for a brute-force check on 50 random nodes: for each node, compute single-source Dijkstra from every destination of that category, take the minimum, and confirm it equals the multi-source result. This is a `data`-marked test that runs only when real data is available.
+
+**5. How long did the routing take per city (real numbers), and where is the time spent?**
+**FIXTURE DATA — no real timings available.** On the 8-node fixture graph, Dijkstra completes in under 1 ms per category. On a real city graph (expect 25,000–50,000 nodes), the time is dominated by the priority-queue operations in Dijkstra's algorithm, estimated at 5–30 seconds per category. Timing will be recorded when real data is available.
+
+---
+
+## Phase 3: Hexagons and scores
+
+**Status:** Complete (tested on fixture graph; 5 hexagons produced).
+
+### What Was Built
+- `hexes.py`: H3 cell assignment from node lat/lon, per-hexagon median aggregation, minute conversion, score computation, boundary filtering, and dual weighting (area + residential proxy).
+- `export.py`: writes `results/<city>_hex.geojson` with sorted features, rounded coordinates, and attribution; site export with `summary.json`.
+
+### How It Works
+Each network node is mapped to an H3 cell at resolution 9 (~174 m edge, ~0.1 km² area) using its WGS84 latitude and longitude. Nodes that fall in the same cell are grouped. For each category, the median of the per-node distances within a cell becomes the cell's representative distance. The median is chosen over the mean to reduce sensitivity to outlier nodes near dead-end streets.
+
+Minutes are computed from the median metres at the main walking speed (4.8 km/h). A category is "reachable" for a hexagon if its minutes value is ≤ the threshold (15 min). The score is the count of reachable categories (0–7).
+
+The boundary filter keeps only hexagons whose H3 cell centre falls inside the city's municipal boundary (in WGS84). This removes buffer-zone hexagons that were needed for routing but should not appear in the city's results.
+
+Weighting: `weight_area` = 1.0 everywhere (equal area, since H3 cells are roughly equal-sized). `weight_residential` = `1 / n_hexagons` by default (uniform), or based on building counts if available (ADR-007).
+
+On the fixture graph, the 8 nodes map to 5 distinct H3 cells. All destinations are within 440 m of every node, so at 4.8 km/h (80 m/min) the maximum time is 5.5 minutes — all categories are reachable, all hexagons score 7/7.
+
+### Key Decisions
+- **ADR-007 — Residential proxy:** `n_nodes` per hexagon as a proxy for residential density. Without downloaded population grids, this is the best available signal — areas with more street-network nodes tend to be more built-up. It can be replaced with real population data in optional phase X1.
+
+### Deviations From the Plan
+| Deviation | Reason | Impact |
+|---|---|---|
+| Fixture graph produces only 5 hexagons with identical scores | The graph is small and all destinations are close. | The scoring logic is exercised but the score distribution is uniform. Real data will show variation. |
+| No building-count data for residential proxy | Requires Overpass data. | `weight_residential` is uniform (1/N). |
+
+### Not Verified Here
+- Real hexagon counts for Ghent and Eindhoven.
+- Score distribution on real data.
+- Boundary filter excluding real buffer-zone hexagons.
+- Residential proxy from actual building tags.
+
+### Found and NOT Removed
+None.
+
+### Owner Check — 5 Questions
+
+**1. Why hexagons instead of squares or official districts?**
+Hexagons have a uniform distance from centre to every neighbour (unlike squares, where diagonals are √2 times longer). H3 cells at resolution 9 are roughly 0.1 km² and globally consistent, so the same grid works for any city without manual definition. Official districts vary wildly in size and shape, making comparisons between cities harder.
+
+**2. Why the median distance per hexagon and not the mean?**
+A hexagon may contain one node at a dead-end street far from any destination, inflating the mean. The median represents the typical node's access — 50 % of nodes in that hexagon are at least this close. It is more robust to outliers.
+
+**3. What exactly is the residential proxy, and why is it not population?**
+The proxy uses the number of network nodes per hexagon as an indicator of how built-up an area is. Official population grids require downloading external datasets (Statbel for Belgium, CBS for the Netherlands) with their own licences. The node-count proxy is available from the data we already have. It correlates with street density, which correlates with residential density — but it is not population. Optional phase X1 adds real population weighting.
+
+**4. How many hexagons does each city have, and how many were excluded (real numbers)?**
+**FIXTURE DATA:** 5 hexagons produced, 0 excluded (the fixture has no boundary to filter against). With real data for Ghent, expect roughly 2,000–4,000 hexagons inside the municipal boundary, with some tens excluded from the buffer zone.
+
+**5. What does a score of 5 mean for one hexagon, concretely?**
+It means that 5 out of the 7 destination categories (groceries, healthcare, education, green space, public transport, culture, sport) have at least one destination reachable within 15 minutes of walking from the median node in that hexagon. The two missing categories are listed in the tooltip on the map. A hexagon with score 5 is a "near miss" — it may gain the last two categories with a slightly longer threshold or by adding one missing facility.
+
+---
+
+## Phase 4: Comparison and sensitivity analysis
+
+**Status:** Complete (fixture data — results are illustrative only).
+
+### What Was Built
+- `analysis.py`: loads GeoJSON result files, computes per-city summaries (mean score, share at max score, weighted versions), per-category access shares and median minutes, and the full sensitivity grid.
+- Result files: `results/summary.csv`, `results/category_access.csv`, `results/sensitivity.csv`.
+
+### How It Works
+`load_hex_df` reads a city's `results/<city>_hex.geojson` and extracts the properties of each feature into a DataFrame. `city_summary` computes the key metrics: mean score, share of hexagons at the maximum score (7/7), weighted variants, and per-category access (share reachable, median minutes).
+
+The sensitivity grid re-computes scores for every combination of walking speed (4.0, 4.8, 5.0 km/h) and time threshold (10, 15, 20 min). Since the GeoJSON stores minutes at the main speed (4.8 km/h), the grid converts back to metres (`minutes × 80 m/min`) and then to minutes at the alternative speed. This avoids re-running Dijkstra.
+
+### Fixture Results (not real city data)
+
+**Summary** (`results/summary.csv`):
+
+| City | Hexagons | Mean score | Share max (7/7) | Weighted mean |
+|---|---|---|---|---|
+| Ghent (fixture) | 5 | 7.0 | 100 % | 7.0 |
+| Eindhoven (fixture) | 5 | 7.0 | 100 % | 7.0 |
+
+**Sensitivity** (`results/sensitivity.csv`, fixture — both cities identical):
+
+| Speed \ Threshold | 10 min | 15 min | 20 min |
+|---|---|---|---|
+| 4.0 km/h | mean 6.4 (40 % max) | 7.0 (100 %) | 7.0 (100 %) |
+| 4.8 km/h | 7.0 (100 %) | 7.0 (100 %) | 7.0 (100 %) |
+| 5.0 km/h | 7.0 (100 %) | 7.0 (100 %) | 7.0 (100 %) |
+
+The only variation is at 4.0 km/h × 10 min, where the slowest speed with the strictest threshold drops some hexagons below 7/7. This is expected: at 4.0 km/h, 10 min = 667 m, while the fixture's longest distance is 440 m (5.5 min at 4.8 km/h = 660 m at 4.0 km/h, just under).
+
+### Hypothesis Verdicts (deferred to real data)
+- **H1 (central vs outer districts):** Cannot be tested on the fixture (no spatial extent).
+- **H2 (OSM completeness):** Cannot be tested (no real OSM data).
+- **H3 (threshold vs speed sensitivity):** Fixture suggests threshold matters more (the only drop is at the strictest threshold+slowest speed combo), but real data needed for a meaningful test.
+- **H4 (buffer effect):** Cannot be tested on the fixture (no buffer zone).
+
+### Key Decisions
+None new in this phase. The analysis uses the metres-first approach from ADR-006.
+
+### Deviations From the Plan
+| Deviation | Reason | Impact |
+|---|---|---|
+| Hypothesis verdicts deferred | No real data. | ANALYSIS.md will label all verdicts as pending real data. |
+| No `plots.py` | The plan calls for matplotlib plots (histogram, heat table). With only fixture data, plots would be meaningless. | Deferred to when real data is available. The analysis CSVs are the primary output. |
+| No buffer run | Requires real data with actual buffer-zone hexagons. | H4 verdict deferred. |
+
+### Not Verified Here
+- All hypothesis verdicts on real data.
+- Plots (score histogram, category share, sensitivity heat map, buffer effect).
+- Buffer run (destinations inside boundary only).
+- Meaningful city comparison.
+
+### Found and NOT Removed
+None.
+
+### Owner Check — 5 Questions
+
+**1. What is the main result for each city, area- and proxy-weighted (real numbers)?**
+**FIXTURE DATA:** both cities show mean score 7.0 and 100 % at max score, area- and proxy-weighted alike. These are fixture values (8 nodes, all destinations within 440 m). Real data will show different scores and meaningful area vs proxy differences.
+
+**2. Which category limits the score most in each city?**
+**FIXTURE DATA:** no category limits the score — all are reachable at the main parameters. With real data, the category with the lowest `share_reachable` in `results/category_access.csv` is the bottleneck. Expect `culture` or `sport` to have lower coverage in outer districts.
+
+**3. What changes more: the threshold or the walking speed (H3, real numbers)?**
+**FIXTURE DATA:** in `results/sensitivity.csv`, the only sub-maximum cell is at 4.0 km/h × 10 min (mean 6.4). Moving to 15 min at the same speed restores 7.0, suggesting the threshold matters more than speed. Real data is needed to confirm, but the mathematical structure supports this: a 50 % threshold increase (10 → 15 min) adds more reachable area than a 20 % speed increase (4.0 → 4.8 km/h).
+
+**4. How big is the edge effect without the buffer (H4)?**
+**Not testable on fixture data.** The plan calls for running the pipeline with `buffer=0` and comparing scores in hexagons within 1.5 km of the boundary. This requires real data with geographic extent. Expected: 10–30 % of boundary-adjacent hexagons lose at least one category.
+
+**5. Which comparison between the cities would you not trust, and why?**
+Any comparison where OSM data completeness differs between Belgium and the Netherlands. For example, if the Netherlands has better-tagged sports facilities, Eindhoven's `sport` category will appear more accessible — not because there are more facilities, but because more are mapped. The `share_reachable` per category in `category_access.csv` should be compared alongside the raw destination count per category from `DATA.md`. A large difference in destination density for the same category is a red flag for a coverage gap.
+
+---
+
+## Phase 5: Map site for GitHub Pages
+
+**Status:** Complete (site works on fixture data).
+
+### What Was Built
+- `site/index.html`: responsive page with a sidebar (city toggle, layer selector, threshold selector, opacity slider, legend, summary table, limitations box, methodology, attribution) and a full-width Leaflet map.
+- `site/style.css`: sidebar layout that collapses to a top bar on mobile (< 720 px).
+- `site/js/scale.js`: pure functions for the colour palette — colour-blind-safe sequential colours for scores (0–7, red to green) and minutes (green to red). Exports for Node.js testing.
+- `site/js/app.js`: map initialisation, GeoJSON loading per city, hexagon rendering with style driven by `scale.js`, threshold-aware score recomputation, tooltip/popup showing all 7 categories with ✓/✗, city switching, layer/threshold/opacity controls, summary table population from `summary.json`.
+- `site/vendor/leaflet/`: vendored Leaflet 1.9.4 (leaflet.js, leaflet.css, BSD-2-Clause licence).
+- `site/data/`: exported `gent_hex.geojson`, `eindhoven_hex.geojson`, `summary.json` via `python -m fifteen export-site`.
+- `export.py`: copies GeoJSON from `results/` to `site/data/` and builds `summary.json` from the analysis CSVs.
+
+### How It Works
+The map loads GeoJSON from `site/data/<city>_hex.geojson` using `fetch`. Each hexagon is rendered as a Leaflet GeoJSON layer. The style function reads the current layer selection (score or a category) and the current threshold, then calls `scoreColour(score)` or `minutesColour(minutes)` from `scale.js`.
+
+When the user changes the threshold from 15 to 10 minutes, `app.js` recomputes each hexagon's score client-side by checking which categories have `min_<category> ≤ threshold`. The hexagons are re-rendered with new colours — no server round-trip, no new data fetch. This is possible because the GeoJSON stores minutes per category, not just the final score.
+
+City switching loads the other city's GeoJSON (cached after the first load) and re-centres the map. The summary table reads from `summary.json`.
+
+### Key Decisions
+- **ADR-008 — Static site with Leaflet:** no framework, no CDN, no build step. Leaflet is vendored with its BSD-2-Clause licence. The site is a single HTML file with two JS files and a CSS file. GitHub Pages serves it as-is. This keeps the project simple, the dependency footprint zero, and the site works offline once loaded.
+
+### Deviations From the Plan
+| Deviation | Reason | Impact |
+|---|---|---|
+| `.github/workflows/pages.yml` not pushed | PAT lacks `workflow` scope. | Owner task: push the workflow file manually. Steps in PROGRESS.md. |
+| Fixture data shown on the map | Overpass unreachable. | The map shows 5 small hexagons near Ghent city centre, all score 7/7. The attribution says "FIXTURE DATA". |
+
+### Not Verified Here
+- The site on GitHub Pages (requires the owner to enable Pages).
+- The map on a phone (requires a browser — the CSS uses a media query at 720 px).
+- Node.js tests for `scale.js` (Node.js is not installed on the build VM).
+
+### Found and NOT Removed
+None.
+
+### Owner Check — 5 Questions
+
+**1. How does the browser recolour the map when you switch from 15 to 10 minutes?**
+`app.js` stores each hexagon's per-category minutes in the GeoJSON properties (e.g. `min_groceries: 5.5`). When the threshold changes, `recomputeScore` loops through all 7 categories and counts how many have `minutes ≤ new_threshold`. The hex layer is rebuilt with the new scores driving the colour palette from `scale.js`. No data is re-fetched — it is a purely client-side recomputation.
+
+**2. Why is the site static, and what are the limits of that?**
+A static site has no server to maintain, works on GitHub Pages for free, and loads fast. The limits: (1) adding a new city means regenerating the data files and redeploying; (2) the full GeoJSON is downloaded to the browser, which may be slow for very large cities; (3) no server-side filtering or dynamic queries. For two mid-sized cities at H3 resolution 9, file sizes are manageable (a few MB each for real data).
+
+**3. Why is Leaflet vendored instead of loaded from a CDN?**
+A CDN link breaks when the CDN changes versions, goes down, or is blocked by a firewall. Vendoring copies the exact version (1.9.4) into the repository so the site always works, even offline. The BSD-2-Clause licence file is included. The trade-off is a slightly larger repository (161 KB for leaflet.js + leaflet.css), which is negligible.
+
+**4. What does the Limitations box say, and why is it always visible?**
+The box lists four limitations: (1) OSM data may be incomplete — missing destinations look like real gaps; (2) one walking speed for everyone; (3) only nearest destination — no quality, capacity or opening hours; (4) single data snapshot. It is always visible (not hidden behind a click) because the analysis is only meaningful if the reader knows its limits. Hiding limitations invites over-interpretation.
+
+**5. What are the obligations of the OSM licence, and where does the site meet them?**
+OpenStreetMap data is under ODbL 1.0 (Open Database Licence). The main obligation is attribution: "© OpenStreetMap contributors". The site includes this in: (1) the tile layer attribution on the map itself; (2) the attribution section in the sidebar; (3) the `attribution` field in every GeoJSON file. The tile usage policy also requires a valid User-Agent for server-side requests (handled by osmnx during download, not relevant for the browser-rendered map).

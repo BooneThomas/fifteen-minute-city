@@ -15,3 +15,35 @@ Terms used in this project, with examples from the codebase.
 **Overpass API** — A read-only API to query OpenStreetMap data. Used via osmnx to download walking networks and destination features. Three endpoints are configured as fallbacks.
 
 **UTM (Universal Transverse Mercator)** — A map projection that divides the world into 60 zones. Zone 31N covers both Ghent and Eindhoven (0°–6° E). Working in UTM gives distances in metres, which is essential for routing and buffer calculations.
+
+**Connected component** — A set of nodes in a graph where every node can be reached from every other. The walking network may have disconnected islands; the pipeline keeps only the largest weakly connected component to avoid unreachable pockets.
+
+**Cutoff** — Maximum distance (in metres) for the Dijkstra search. Nodes beyond the cutoff get distance `inf`. Set to 2,000 m in this project (25 minutes at 4.8 km/h), which is well above the 15-minute threshold.
+
+**Dijkstra's algorithm** — A shortest-path algorithm for graphs with non-negative edge weights. The multi-source variant starts from all source nodes at once and finds, for every other node, the distance to the nearest source. Used in `access.py`.
+
+**Edge effect** — Destinations just outside the study area boundary can be closer than the nearest destination inside it. The 1,500 m buffer around the boundary mitigates this.
+
+**Hexagon** — The spatial unit for reporting results. Each H3 cell at resolution 9 covers about 0.1 km² and contains a varying number of street-network nodes. The score of a hexagon is the median of its nodes' scores.
+
+**Median** — The middle value when sorted. Used instead of the mean to aggregate per-node distances within a hexagon, because it is robust to outlier nodes near the hexagon boundary.
+
+**Multi-source shortest path** — A Dijkstra run seeded from multiple source nodes simultaneously. Returns, for each node in the graph, the distance to the nearest source. This is how "distance to the nearest supermarket" is computed for all nodes at once.
+
+**Node (network)** — An intersection or end point in the walking network graph. The OSM walking network for a city typically has 10,000–50,000 nodes.
+
+**OSM tag** — A key=value pair describing a feature in OpenStreetMap. For example, `shop=supermarket` marks a supermarket. Tags are the basis for filtering destinations into the seven categories.
+
+**Projection** — The mathematical transformation from a curved surface (the Earth) to a flat plane (the map). Different projections preserve different properties; UTM preserves distances locally, which is why it is used for routing.
+
+**Proxy (residential)** — An approximation used in place of real population data. This project uses the number of network nodes per hexagon as a proxy for residential density, since areas with more streets tend to have more homes.
+
+**Resolution (H3)** — The level of detail in the H3 grid. Higher resolution means smaller cells. Resolution 9 (≈ 0.1 km²) is a good balance between detail and noise for a city-level analysis.
+
+**Sensitivity analysis** — Testing how the result changes when input assumptions are varied. This project varies walking speed (4.0, 4.8, 5.0 km/h), time threshold (10, 15, 20 min), and border buffer (0, 1500 m).
+
+**Snap distance** — The straight-line distance from a destination's true location to the nearest network node. Large snap distances (> 200 m) usually indicate a destination in an area with few mapped streets.
+
+**Way** — An ordered list of nodes in OpenStreetMap, used to represent streets, paths, and building outlines. The walking network is built from ways tagged as walkable.
+
+**Relation** — A grouping of nodes and ways in OpenStreetMap. Used for complex features like multipolygon buildings or public transport routes.
