@@ -170,7 +170,7 @@ het compactst en het best scorend van de drie. Bron: `results/summary.csv`."
 "In Gent is cultuur het moeilijkst (50,9% bereikbaar, mediaan 10,8 min). In Eindhoven
 is gezondheidszorg het knelpunt (57,4% bereikbaar, mediaan 10,6 min). In Leuven is
 boodschappen het knelpunt (67,4% bereikbaar, mediaan 9,6 min), gevolgd door cultuur (70,4%).
-Alle drie de steden scoren het best op OV (>87%) en sport (>85%). Bron: `results/category_access.csv`."
+Alle drie de steden scoren het best op OV (≥87%) en sport (≥85%). Bron: `results/category_access.csv`."
 
 **14. Wat toont de gevoeligheidsanalyse?**
 "Bij 4,0 km/h en 10 minuten bereikt slechts 20,7% van de hexagonen alle categorieën. Bij
@@ -235,7 +235,7 @@ top-3-gat in alle drie de steden."
 | Zwak punt | Hoe het te zeggen |
 |---|---|
 | Geen bevolkingsdata voor BE | "Voor Gent en Leuven ontbreekt bevolkingsdata. We gebruiken het aantal knooppunten als proxy. Voor Eindhoven is er CBS-data (100 m-raster, 236.000 inwoners)." |
-| Beperkte bevolkingsdata | "Voor Eindhoven heb ik CBS-data (100 m-raster, 322.000 inwoners). Voor Gent en Leuven gebruik ik het aantal knooppunten als proxy omdat Statbel handmatig gedownload moet worden." |
+| Beperkte bevolkingsdata | "Voor Eindhoven heb ik CBS-data (100 m-raster, 236.000 inwoners in de analyse-hexagonen). Voor Gent en Leuven gebruik ik het aantal knooppunten als proxy omdat Statbel handmatig gedownload moet worden." |
 | OSM-volledigheid | "OpenStreetMap is niet compleet. Een missende bestemming ziet eruit als een echt gat. Ik benoem dit expliciet op de kaart en in de analyse." |
 | Eén loopsnelheid | "4,8 km/h is een gemiddelde. Ouderen, kinderen en mensen met een beperking lopen langzamer. De gevoeligheidsanalyse test 4,0 en 5,0 km/h." |
 | Geen hoogteverschil | "Het model neemt vlak terrein aan. In Gent en Leuven zijn er heuvels; in Eindhoven is het vlak. Dat beïnvloedt de werkelijke looptijd." |
@@ -270,7 +270,7 @@ top-3-gat in alle drie de steden."
 | Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
 | Gini-coëfficiënt Gent / Eindhoven / Leuven | 0,262 / 0,214 / 0,168 | `results/summary.csv` |
 | Desert share Gent / Eindhoven / Leuven | 19,7% / 15,0% / 8,8% | `results/summary.csv` |
-| Tests | 280 (99% coverage) | `pytest -q` |
+| Tests | 284 (99% coverage) | `pytest -q` |
 
 ---
 
