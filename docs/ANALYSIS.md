@@ -137,7 +137,7 @@ No substantive urban-planning conclusions can be drawn from fixture data.
 4. **Nearest destination only.** The analysis finds the closest facility, not the best or the one with capacity.
 5. **Snapshot in time.** OSM data changes daily.
 6. **Network distance, not travel time.** Waiting times and elevation are not modelled.
-7. **No population weighting.** The residential proxy (n_nodes) is rough.
+7. **Limited population weighting.** CBS 100 m grid available for Eindhoven (322k pop); Belgian cities use the residential proxy (n_nodes).
 8. **Edge effects.** Without the 1.5 km buffer, hexagons near the boundary may appear underserved.
 
 ---
@@ -151,5 +151,5 @@ The pipeline is validated on fixture data. All hypothesis verdicts are "not test
 ## Not Verified Here
 
 - Buffer run (0 vs 1,500 m): requires real city boundaries.
-- Population weighting comparison: optional Phase X1.
+- Population weighting comparison: X1 implemented (CBS data for Eindhoven), but results are trivial on fixture data.
 - Cross-city fairness of OSM completeness: requires real data inspection.
