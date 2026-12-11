@@ -73,6 +73,7 @@
         updateSummaryTable();
         updateCategoryTable();
         updateSnapshotTable();
+        drawAccessProfile();
       })
       .catch(function (err) { console.error('Failed to load summary:', err); });
   }
@@ -491,6 +492,80 @@
       state.threshold = parseInt(params.threshold, 10);
       document.getElementById('threshold-select').value = state.threshold;
       document.getElementById('threshold-label').textContent = state.threshold;
+    }
+  }
+
+  // --- Access profile chart ---
+
+  function drawAccessProfile() {
+    var canvas = document.getElementById('profile-canvas');
+    if (!canvas || !state.summary || !state.summary.cities) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    var colours = { gent: '#0d6efd', eindhoven: '#fd7e14', leuven: '#198754' };
+    var pad = { left: 35, right: 10, top: 10, bottom: 25 };
+    var pw = w - pad.left - pad.right;
+    var ph = h - pad.top - pad.bottom;
+
+    // Axes
+    ctx.strokeStyle = '#ccc';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, pad.top);
+    ctx.lineTo(pad.left, h - pad.bottom);
+    ctx.lineTo(w - pad.right, h - pad.bottom);
+    ctx.stroke();
+
+    // Y-axis labels
+    ctx.fillStyle = '#666';
+    ctx.font = '9px sans-serif';
+    ctx.textAlign = 'right';
+    for (var yp = 0; yp <= 100; yp += 25) {
+      var y = pad.top + ph - (yp / 100 * ph);
+      ctx.fillText(yp + '%', pad.left - 3, y + 3);
+    }
+
+    // X-axis labels
+    ctx.textAlign = 'center';
+    var thresholds = [5, 10, 15, 20, 25, 30];
+    for (var ti = 0; ti < thresholds.length; ti++) {
+      var x = pad.left + (ti / (thresholds.length - 1)) * pw;
+      ctx.fillText(thresholds[ti] + 'm', x, h - pad.bottom + 14);
+    }
+
+    // Draw lines
+    var cities = ['gent', 'eindhoven', 'leuven'];
+    for (var ci = 0; ci < cities.length; ci++) {
+      var city = state.summary.cities[cities[ci]];
+      if (!city || !city.access_profile) continue;
+      var profile = city.access_profile;
+
+      ctx.strokeStyle = colours[cities[ci]];
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var pi = 0; pi < profile.length; pi++) {
+        var px = pad.left + (pi / (profile.length - 1)) * pw;
+        var py = pad.top + ph - (profile[pi].share_full * ph);
+        if (pi === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // 15-min reference line
+    var idx15 = thresholds.indexOf(15);
+    if (idx15 >= 0) {
+      var rx = pad.left + (idx15 / (thresholds.length - 1)) * pw;
+      ctx.strokeStyle = '#dc354566';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(rx, pad.top);
+      ctx.lineTo(rx, h - pad.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
   }
 

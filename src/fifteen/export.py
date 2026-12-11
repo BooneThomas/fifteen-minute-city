@@ -107,6 +107,17 @@ def cmd_export_site() -> int:
                     cats[row["category"]]["median_min"] = float(median)
             summary_data["cities"][city_key]["categories"] = cats
 
+    # Add access profile data
+    from fifteen.analysis import access_profile, load_hex_df
+
+    for city_key in list(summary_data["cities"].keys()):
+        try:
+            hex_df = load_hex_df(city_key)
+            profile = access_profile(hex_df, config.category_order)
+            summary_data["cities"][city_key]["access_profile"] = profile
+        except FileNotFoundError:
+            pass
+
     # Add snapshot info
     snapshot_path = RESULTS_DIR / "snapshot.json"
     if snapshot_path.exists():
