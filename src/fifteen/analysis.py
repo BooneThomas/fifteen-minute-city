@@ -80,9 +80,7 @@ def city_summary(
         wp = df["weight_population"]
         wp_total = wp.sum()
         if wp_total > 0:
-            score_data["pop_weighted_mean_score"] = round(
-                float((scores * wp).sum() / wp_total), 2
-            )
+            score_data["pop_weighted_mean_score"] = round(float((scores * wp).sum() / wp_total), 2)
             score_data["pop_weighted_share_max_score"] = round(
                 float(((scores == n_cats) * wp).sum() / wp_total), 4
             )
