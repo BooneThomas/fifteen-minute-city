@@ -38,6 +38,8 @@ flowchart LR
 | Desert (score ≤ 2) | 19.7% | 15.0% | 8.8% |
 | Walkability index | 72.9 | 78.3 | 82.9 |
 | Moran's I (clustering) | 0.740 | 0.703 | 0.720 |
+| Near miss (≤ 2 min) | 312 (22.3%) | 194 (21.4%) | 133 (27.3%) |
+| Desert clusters | 50 (max 47) | 24 (max 78) | 10 (max 12) |
 | Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Groceries (67.4%) |
 
 *Source: `results/summary.csv`. All three cities use real OSM data.*
