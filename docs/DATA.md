@@ -149,7 +149,8 @@ and commit the updated `results/snapshot.json`.
 | Leuven | Statbel Pop 1 km² 2023 | 1 km | — | — | Open data (manual download required) |
 
 CBS data is downloaded programmatically via the PDOK WFS endpoint. Privacy-suppressed cells
-(fewer than 5 inhabitants, coded as -99997) are excluded.
+(fewer than 5 inhabitants, coded as -99997) are excluded. The 5,810 CBS cells map to 967 H3
+hexagons at resolution 9; the densest hexagon contains 1,715 people.
 
 The population grid is used to compute population-weighted accessibility scores: how many
 *people* (not just hexagons) have 15-minute access to all 7 categories.
