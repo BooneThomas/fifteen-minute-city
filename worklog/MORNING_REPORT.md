@@ -11,7 +11,7 @@
 
 - Volledige pipeline: download → routing → H3-hexagonen → scores → vergelijking
 - 3 steden geconfigureerd: Gent, Eindhoven, Leuven
-- 160 tests, 90% code-coverage, ruff en mypy strikt schoon
+- 167 tests, 91% code-coverage, ruff en mypy strikt schoon
 - Interactieve Leaflet-kaart met 3 steden, drempelselector, legenda, beperkingen-box
 - `reproduce.sh --fixture` draait in 9 seconden en slaagt
 - 10 ADR's geschreven en geïndexeerd
@@ -39,7 +39,7 @@
 
 3. **CBS bevolkingsdata succesvol** — 5.810 cellen voor Eindhoven met 322.195 inwoners, gedownload via PDOK WFS. Klaar voor echte analyse zodra Overpass werkt. (`data/population/eindhoven_population.json`, niet gecommit)
 
-4. **Testdekking 90%** — Van 82% naar 90% gebracht met gerichte tests voor edge cases, mocked downloads, en configuratievalidatie. 160 tests in 5 seconden.
+4. **Testdekking 91%** — Van 82% naar 91% gebracht met gerichte tests voor edge cases, mocked downloads, en configuratievalidatie. 167 tests in 5 seconden.
 
 5. **Overpass was de hele sessie onbereikbaar** — Alle 3 endpoints faalden op echte queries (database-fouten op kumi/private.coffee, timeout op overpass-api.de). Een retry-script draaide continu zonder succes.
 
@@ -133,9 +133,9 @@ bash scripts/reproduce.sh --fixture
 
 ## 7. Laatste commit en push-status
 
-- **Laatste commit:** 5738501 (Add morning report and export session logs)
+- **Laatste commit:** b9c92c6 (Update README test count to 167)
 - **Alles gepusht:** ja
-- **Totaal commits:** 59
+- **Totaal commits:** 66
 - **Branch:** main
 - **Werkende boom:** schoon
 - **Overpass monitoring:** blijft draaien tot 11:30 CET; als Overpass herstelt wordt echte data gedownload
