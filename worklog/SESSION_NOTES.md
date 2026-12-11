@@ -2,18 +2,18 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 05:25 CET
-- **What I just did:** Pushed coverage from 90% to 91% (168 tests). Added Hypothesis property test for Dijkstra. Config.py, population.py, whatif.py now 100% covered. Added area-weighting glossary entry. Bumped coverage threshold to 90%. Fixed README test count. Updated morning report numbers.
-- **Next step:** Monitor Overpass via retry script. If it recovers, download real data. Otherwise finalize at 11:30 CET.
+- **Last update:** 2026-12-11 05:40 CET
+- **What I just did:** Added _city_keys fallback test (__main__.py now 96%), updated test counts in README/PROGRESS/STUDY_GUIDE (170 tests). Updated environment outage timeline.
+- **Next step:** Monitor Overpass via retry script. Continue polish/edge-case testing. Finalize at 11:30 CET.
 - **Open problems:**
   - Overpass API down on all endpoints since session start (02:39 CET). retry_v3.sh running (PID 158269).
   - PAT lacks workflow scope (owner task)
   - All results are fixture data (8-node hand-made graph, 5 hexagons, identical for all 3 cities)
 - **Background jobs:** retry_v3.sh (PID 158269, 120s intervals), monitor task buzi3vz69
 - **Git status:** Clean. Everything pushed.
-- **Test count:** 168 passed, 91% coverage
-- **Last push:** ab57a40 at 05:22 CET
-- **Total commits:** 68
+- **Test count:** 170 passed, 91% coverage
+- **Last push:** 099fe2a at 05:38 CET
+- **Total commits:** 78
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
