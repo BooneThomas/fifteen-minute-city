@@ -11,6 +11,8 @@ for attempt in $(seq 1 20); do
         flock /tmp/heavy-jobs.lock .venv/bin/python -m fifteen download --city gent
         echo "Gent done. Downloading Eindhoven..."
         flock /tmp/heavy-jobs.lock .venv/bin/python -m fifteen download --city eindhoven
+        echo "Eindhoven done. Downloading Leuven..."
+        flock /tmp/heavy-jobs.lock .venv/bin/python -m fifteen download --city leuven
         echo "All downloads complete!"
         exit 0
     else
