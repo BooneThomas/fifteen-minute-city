@@ -182,6 +182,7 @@
       ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score), pct(leuven.share_max_score)],
       ['Pop-weighted', popScore(gent), popScore(eindhoven), popScore(leuven)],
       ['Gini (equity)', giniStr(gent), giniStr(eindhoven), giniStr(leuven)],
+      ['Desert (score ≤ 2)', pct(gent.share_desert), pct(eindhoven.share_desert), pct(leuven.share_desert)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 

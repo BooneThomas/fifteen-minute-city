@@ -96,6 +96,18 @@ def test_city_comparison_with_data(tmp_path: Path) -> None:
     assert out.stat().st_size > 1000
 
 
+def test_city_comparison_without_gini(tmp_path: Path) -> None:
+    """When gini_score column is absent, only 2 metrics are plotted (single-axes path)."""
+    from fifteen.plots import plot_city_comparison
+
+    summary = tmp_path / "summary.csv"
+    summary.write_text("n_hex,mean_score,share_max_score,city,city_key\n100,5.0,0.5,Ghent,gent\n")
+    out = tmp_path / "comparison_no_gini.png"
+    plot_city_comparison(summary, out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 

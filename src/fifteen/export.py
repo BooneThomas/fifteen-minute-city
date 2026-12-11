@@ -65,6 +65,18 @@ def cmd_export_site() -> int:
                 summary_data["cities"][city_key]["weighted_mean_score"] = float(
                     row["weighted_mean_score"]
                 )
+            extra_float_cols = (
+                "median_score",
+                "share_desert",
+                "p10_score",
+                "p25_score",
+                "p75_score",
+                "p90_score",
+            )
+            for col in extra_float_cols:
+                val = row.get(col)
+                if val is not None and not (isinstance(val, float) and val != val):
+                    summary_data["cities"][city_key][col] = float(val)
             pop_cols = (
                 "pop_weighted_mean_score",
                 "pop_weighted_share_max_score",

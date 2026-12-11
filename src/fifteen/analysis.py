@@ -75,7 +75,11 @@ def city_summary(
     score_data["share_max_score"] = round(float((scores == n_cats).mean()), 4)
     score_data["share_score_gte_6"] = round(float((scores >= min(6, n_cats)).mean()), 4)
     score_data["mean_score"] = round(float(scores.mean()), 2)
+    score_data["median_score"] = round(float(scores.median()), 1)
     score_data["gini_score"] = round(gini(scores.to_numpy(dtype=float)), 4)
+    score_data["share_desert"] = round(float((scores <= 2).mean()), 4)
+    for pct in (10, 25, 75, 90):
+        score_data[f"p{pct}_score"] = round(float(np.percentile(scores, pct)), 1)
 
     # Proxy-weighted versions
     if "weight_residential" in df.columns:
@@ -263,9 +267,14 @@ def cmd_stats() -> int:
         gini_val = row.get("gini_score")
         if gini_val is not None and not (isinstance(gini_val, float) and gini_val != gini_val):
             gini_str = f", Gini {gini_val:.3f}"
+        desert_str = ""
+        desert_val = row.get("share_desert")
+        is_nan = isinstance(desert_val, float) and desert_val != desert_val
+        if desert_val is not None and not is_nan:
+            desert_str = f", desert {desert_val:.1%}"
         print(
             f"  {city}: {row['n_hex']} hexagons, mean {row['mean_score']:.2f}/7, "
-            f"{row['share_max_score']:.1%} full score{gini_str}"
+            f"{row['share_max_score']:.1%} full score{gini_str}{desert_str}"
         )
         pop = row.get("pop_weighted_mean_score")
         if pop is not None and not (isinstance(pop, float) and pop != pop):

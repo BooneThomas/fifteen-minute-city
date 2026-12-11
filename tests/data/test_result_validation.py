@@ -153,3 +153,22 @@ class TestCSVConsistency:
             g = row["gini_score"]
             assert 0 <= g <= 1, f"{row['city_key']}: Gini {g} out of [0, 1]"
             assert g < 0.5, f"{row['city_key']}: Gini {g} unexpectedly high for city scores"
+
+    def test_desert_and_percentiles_present(self) -> None:
+        import pandas as pd
+
+        summary = pd.read_csv(RESULTS_DIR / "summary.csv")
+        expected = (
+            "share_desert",
+            "median_score",
+            "p10_score",
+            "p25_score",
+            "p75_score",
+            "p90_score",
+        )
+        for col in expected:
+            assert col in summary.columns, f"Missing column: {col}"
+        for _, row in summary.iterrows():
+            assert 0 <= row["share_desert"] <= 1
+            assert 0 <= row["median_score"] <= 7
+            assert row["p10_score"] <= row["p25_score"] <= row["p75_score"] <= row["p90_score"]

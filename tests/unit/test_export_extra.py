@@ -65,3 +65,32 @@ def test_export_with_snapshot(tmp_path: Path, monkeypatch: object) -> None:
     summary = json.loads((site_data / "summary.json").read_text())
     assert "snapshot" in summary
     assert summary["snapshot"]["snapshots"][0]["city"] == "gent"
+
+
+def test_export_with_gini_and_population(tmp_path: Path, monkeypatch: object) -> None:
+    """Export includes gini_score and population columns when present."""
+    import fifteen.export as export_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    site_data = tmp_path / "site" / "data"
+
+    monkeypatch.setattr(export_mod, "RESULTS_DIR", results)
+    monkeypatch.setattr(export_mod, "SITE_DATA_DIR", site_data)
+
+    summary_csv = (
+        "city,city_key,n_hex,mean_score,share_max_score,"
+        "gini_score,pop_weighted_mean_score,pop_weighted_share_max_score,total_population\n"
+        "Ghent,gent,100,4.85,0.429,0.262,5.1,0.55,250000\n"
+    )
+    (results / "summary.csv").write_text(summary_csv)
+
+    ret = export_mod.cmd_export_site()
+    assert ret == 0
+
+    summary = json.loads((site_data / "summary.json").read_text())
+    gent = summary["cities"]["gent"]
+    assert gent["gini_score"] == 0.262
+    assert gent["pop_weighted_mean_score"] == 5.1
+    assert gent["pop_weighted_share_max_score"] == 0.55
+    assert gent["total_population"] == 250000
