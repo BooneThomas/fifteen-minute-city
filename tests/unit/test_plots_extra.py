@@ -184,6 +184,24 @@ def test_walking_times_boxplot(tmp_path: Path, monkeypatch: object) -> None:
     assert out.stat().st_size > 500
 
 
+def test_category_radar(tmp_path: Path) -> None:
+    from fifteen.plots import plot_category_radar
+
+    csv = tmp_path / "category_access.csv"
+    df = pd.DataFrame(
+        {
+            "city_key": ["gent", "gent", "eindhoven", "eindhoven"],
+            "category": ["groceries", "healthcare", "groceries", "healthcare"],
+            "share_reachable": [0.85, 0.72, 0.9, 0.65],
+        }
+    )
+    df.to_csv(csv, index=False)
+    out = tmp_path / "radar.png"
+    plot_category_radar(csv, out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_density_correlation(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 

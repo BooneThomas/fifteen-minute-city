@@ -318,6 +318,58 @@ def plot_walking_times_boxplot(out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_category_radar(category_csv: Path, out: Path) -> None:
+    """Radar chart: per-category reachable share for each city."""
+    if not category_csv.exists():
+        return
+
+    import numpy as np
+
+    df = pd.read_csv(category_csv)
+    categories = list(df["category"].unique())
+    cities = list(df["city_key"].unique())
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    colours = {"gent": "#0d6efd", "eindhoven": "#fd7e14", "leuven": "#198754"}
+
+    n = len(categories)
+    if n == 0:
+        return
+    angles = np.linspace(0, 2 * np.pi, n, endpoint=False).tolist()
+    angles.append(angles[0])
+
+    fig, ax = plt.subplots(figsize=(7, 7), subplot_kw={"projection": "polar"})
+
+    for city_key in cities:
+        city_data = df[df["city_key"] == city_key]
+        values: list[float] = []
+        for cat in categories:
+            match = city_data[city_data["category"] == cat]
+            values.append(float(match["share_reachable"].iloc[0]) if len(match) > 0 else 0.0)
+        values.append(values[0])
+        ax.plot(
+            angles,
+            values,
+            "o-",
+            linewidth=2,
+            markersize=4,
+            label=names.get(city_key, city_key),
+            color=colours.get(city_key, "#333"),
+        )
+        ax.fill(angles, values, alpha=0.1, color=colours.get(city_key, "#333"))
+
+    ax.set_xticks(angles[:-1])
+    ax.set_xticklabels([c.replace("_", " ").title() for c in categories], fontsize=9)
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks([0.25, 0.50, 0.75, 1.00])
+    ax.set_yticklabels(["25%", "50%", "75%", "100%"], fontsize=8)
+    ax.set_title("Category access profile", y=1.08, fontsize=13)
+    ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.1))
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def plot_density_correlation(out: Path) -> None:
     """Scatter: node density (nodes per hex) vs score, all cities."""
     cities = ["gent", "eindhoven", "leuven"]
@@ -403,5 +455,9 @@ def generate_all_plots() -> int:
     plot_gap_heatmap(PLOTS_DIR / "gap_heatmap.png")
     plot_walking_times_boxplot(PLOTS_DIR / "walking_times.png")
     plot_density_correlation(PLOTS_DIR / "density_correlation.png")
+    plot_category_radar(
+        RESULTS_DIR / "category_access.csv",
+        PLOTS_DIR / "category_radar.png",
+    )
     logger.info("All plots generated")
     return 0
