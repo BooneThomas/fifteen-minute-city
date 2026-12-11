@@ -349,6 +349,50 @@ def test_equity_curve(tmp_path: Path, monkeypatch: object) -> None:
     assert out.stat().st_size > 500
 
 
+def test_desert_clusters_plot(tmp_path: Path, monkeypatch: object) -> None:
+    import h3
+
+    import fifteen.analysis as analysis_mod
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+    monkeypatch.setattr(analysis_mod, "RESULTS_DIR", results)
+
+    centre = h3.latlng_to_cell(51.05, 3.72, 9)
+    ring1 = list(h3.grid_ring(centre, 1))
+
+    features = []
+    for cell in [centre] + ring1[:3]:
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {"h3": cell, "score": 1},
+                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
+            }
+        )
+    for cell in ring1[3:]:
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {"h3": cell, "score": 7},
+                "geometry": {"type": "Point", "coordinates": [3.73, 51.06]},
+            }
+        )
+    geojson = {"type": "FeatureCollection", "features": features}
+    for city in ["gent", "eindhoven", "leuven"]:
+        (results / f"{city}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "clusters.png"
+
+    from fifteen.plots import plot_desert_clusters
+
+    plot_desert_clusters(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 

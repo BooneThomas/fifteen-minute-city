@@ -538,6 +538,51 @@ def plot_equity_curve(out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_desert_clusters(out: Path) -> None:
+    """Bar chart: desert cluster size distribution per city."""
+    from fifteen.analysis import desert_clusters, load_hex_df
+
+    cities = ["gent", "eindhoven", "leuven"]
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    colours = {"gent": "#0d6efd", "eindhoven": "#fd7e14", "leuven": "#198754"}
+
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+    has_data = False
+
+    for ax, city_key in zip(axes, cities, strict=False):
+        try:
+            df = load_hex_df(city_key)
+        except FileNotFoundError:
+            ax.set_visible(False)
+            continue
+        clusters = desert_clusters(df)
+        if not clusters:
+            ax.text(0.5, 0.5, "No desert", ha="center", va="center", transform=ax.transAxes)
+            ax.set_title(names.get(city_key, city_key))
+            continue
+        has_data = True
+        sizes = sorted([c["size"] for c in clusters], reverse=True)
+        ax.bar(
+            range(len(sizes)),
+            sizes,
+            color=colours.get(city_key, "#333"),
+            alpha=0.8,
+        )
+        ax.set_title(f"{names.get(city_key, city_key)} ({len(clusters)} clusters)")
+        ax.set_xlabel("Cluster rank")
+        if ax == axes[0]:
+            ax.set_ylabel("Hexagons in cluster")
+
+    if not has_data:
+        plt.close(fig)
+        return
+    fig.suptitle("Desert cluster sizes (score ≤ 2)", fontsize=13, y=1.02)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -565,5 +610,6 @@ def generate_all_plots() -> int:
     )
     plot_access_profile(PLOTS_DIR / "access_profile.png")
     plot_equity_curve(PLOTS_DIR / "equity_curve.png")
+    plot_desert_clusters(PLOTS_DIR / "desert_clusters.png")
     logger.info("All plots generated")
     return 0
