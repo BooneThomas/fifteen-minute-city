@@ -31,4 +31,6 @@ Recorded during Phase 0 on 2026-12-11.
 | `https://overpass.private.coffee/api/status` | 500 | 0.32 s |
 | `https://nominatim.openstreetmap.org/status` | 200 | 0.06 s |
 
-Only `overpass-api.de` is available. The fallback order in `config/parameters.yaml` lists all three; the pipeline tries them in order with retries and backoff. If all fail, the fixture fallback procedure from §4.4 of the plan applies.
+At session start, `overpass-api.de` returned HTTP 200 for status checks but all three endpoints failed on actual Overpass queries (connection refused or HTTP 500). The outage persisted throughout the entire build session (02:39–04:08+ CET). The pipeline's fixture fallback procedure (§4.4 of the plan) was used instead.
+
+The fallback order in `config/parameters.yaml` lists all three endpoints; the pipeline tries them in order with retries and backoff.
