@@ -127,7 +127,9 @@
   function showPopup(feature, layer) {
     var p = feature.properties;
     var score = recomputeScore(p, state.threshold);
-    var html = '<b>Score: ' + score + ' / 7</b><br>';
+    var html = '<b>Score: ' + score + ' / 7</b>';
+    if (p.h3) html += ' <span style="color:#6c757d;font-size:0.75em">(' + p.h3.substring(0, 8) + '…)</span>';
+    html += '<br>';
     var categories = [
       ['groceries', 'Groceries'], ['healthcare', 'Healthcare'],
       ['education', 'Education'], ['green_space', 'Green space'],
@@ -140,7 +142,8 @@
       var val = p['min_' + key];
       var reachable = val !== null && val !== undefined && val <= state.threshold;
       var icon = reachable ? '✓' : '✗';
-      html += icon + ' ' + name + ': ' + formatMinutes(val) + '<br>';
+      var colour = reachable ? '#198754' : '#dc3545';
+      html += '<span style="color:' + colour + '">' + icon + '</span> ' + name + ': ' + formatMinutes(val) + '<br>';
     }
     layer.bindPopup(html, { maxWidth: 250 }).openPopup();
   }
