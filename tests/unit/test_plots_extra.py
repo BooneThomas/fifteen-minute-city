@@ -80,6 +80,22 @@ def test_score_histogram_with_geojson(tmp_path: Path, monkeypatch: object) -> No
     assert out.stat().st_size > 500
 
 
+def test_city_comparison_with_data(tmp_path: Path) -> None:
+    from fifteen.plots import plot_city_comparison
+
+    summary = tmp_path / "summary.csv"
+    summary.write_text(
+        "n_hex,speed_kmh,threshold_min,share_max_score,share_score_gte_6,"
+        "mean_score,gini_score,city,city_key\n"
+        "100,4.8,15.0,0.5,0.6,5.0,0.20,Ghent,gent\n"
+        "80,4.8,15.0,0.4,0.5,4.8,0.25,Eindhoven,eindhoven\n"
+    )
+    out = tmp_path / "comparison.png"
+    plot_city_comparison(summary, out)
+    assert out.exists()
+    assert out.stat().st_size > 1000
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 
