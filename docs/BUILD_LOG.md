@@ -749,4 +749,4 @@ Added `gap_counts` to `city_summary()`: for hexagons below score 7, counts which
 
 ### Final test count
 
-280 tests (209 unit + 71 data), 99.4% coverage. pipeline.py and export.py at 100%. Only 8 uncovered lines across the entire codebase (argparse entry points and defensive guards).
+287 tests (212 unit + 75 data), 99% coverage. pipeline.py and export.py at 100%. Only 8 uncovered lines across the entire codebase (argparse entry points and defensive guards).
