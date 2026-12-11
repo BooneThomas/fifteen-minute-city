@@ -236,7 +236,13 @@ Dit bevestigt dat de ongelijkheid komt door de rand van de stad, niet door het c
 alleen de 'woestijn'-hexagonen tonen (score 0–2) of juist de volledig bediende gebieden
 (score 7). De export-knop download alleen de zichtbare hexagonen als CSV."
 
-**25. Wat zou je anders doen met meer tijd?**
+**25. Hoe identificeer je de prioriteitsgebieden voor nieuwe voorzieningen?**
+"Het commando `python -m fifteen priorities --city gent` rangschikt hexagonen op stijgende score
+en dalend aantal ontbrekende categorieën. Zo zie je welke buurten het slechtst bediend zijn en
+welke categorieën daar ontbreken — handig voor beleidsmakers die willen investeren waar het het
+hardst nodig is."
+
+**26. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 

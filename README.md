@@ -77,6 +77,9 @@ python -m http.server -d site 8000
 # Download population data (CBS grid for Eindhoven)
 .venv/bin/python -m fifteen download-population --city eindhoven
 
+# Identify most underserved hexagons
+.venv/bin/python -m fifteen priorities --city gent --top 10
+
 # Validate result integrity
 .venv/bin/python -m fifteen validate
 
@@ -111,7 +114,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (287 total, 99% coverage)
+# All tests (281 total, 99% coverage)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)

@@ -81,3 +81,5 @@ Terms used in this project, with examples from the codebase.
 **Validate** — The `python -m fifteen validate` command that checks result integrity: score ranges, non-negative walking times, attribution presence, and CSV–GeoJSON consistency.
 
 **Walkability index** — A composite score (0–100) combining coverage (50%, mean score / max), equity (30%, 1 − Gini), and inclusion (20%, 1 − desert share). Leuven scores highest (82.9), followed by Eindhoven (78.3) and Ghent (72.9).
+
+**Priority areas** — The most underserved hexagons ranked by ascending score and descending missing-category count. Useful for urban planners to identify where new facilities would have the greatest impact. See `python -m fifteen priorities --city gent`.
