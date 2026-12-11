@@ -1,7 +1,7 @@
 # Ochtendrapport — Vijftienminutenstad
 
 **Datum:** 2026-12-11
-**Sessie:** 02:39 – 07:30+ CET (wordt bijgewerkt bij afsluiting)
+**Sessie:** 02:39 – 10:30 CET
 
 ---
 
@@ -13,16 +13,18 @@
   - Gent: 38.691 nodes, 1.400 hexagonen, gemiddelde 4,85/7, 42,9% volledig
   - Eindhoven: 39.769 nodes, 907 hexagonen, gemiddelde 5,28/7, 47,7% volledig, bevolkingsgewogen 6,74
   - Leuven: 16.369 nodes, 487 hexagonen, gemiddelde 5,56/7, 49,3% volledig
-- 240 tests (188 unit + 52 data), 99,53% code-coverage, ruff en mypy strikt schoon
-- Interactieve Leaflet-kaart met 3 steden op echte data, drempelselector, legenda, beperkingen-box
-- `reproduce.sh --fixture` draait in ~10 seconden en slaagt
-- 11 ADR's geschreven en geïndexeerd
-- Studiegids in het Nederlands (453 regels)
-- Glossarium met 34 termen
+- 313 tests (225 unit + 75 data + 13 JS), 99% code-coverage, ruff en mypy strikt schoon
+- Interactieve Leaflet-kaart met 3 steden, drempelselector, legenda, tooltip, score-filter, CSV-export
+- `reproduce.sh --fixture` draait in ~21 seconden en slaagt
+- 11 ADR's geschreven en geïndexeerd, 14 beslissingen in OPEN_DECISIONS.md
+- Studiegids in het Nederlands (535 regels, 29 vragen)
+- Glossarium met 45 termen
+- 11 plots (histogrammen, radar, gevoeligheid, vergelijking, gap-heatmap, correlatie, Lorenz-curve, toegangsprofiel, woestijnclusters)
 - What-if analyse: voeg hypothetische bestemming toe en meet impact
 - CBS bevolkingsdata voor Eindhoven (5.810 cellen, 322k inwoners)
+- Moran's I ruimtelijke autocorrelatie (> 0.7 in alle steden)
+- Nabijheidsmisanalyse, woestijnclusters, scorestabiliteit
 - Bike-configuratie klaar (15 km/h, 5000 m cutoff)
-- Hypothesetoetsen H1, H2, H3, H4 ondersteund door echte data van alle 3 steden
 
 ### Af maar NIET geverifieerd
 
@@ -32,43 +34,43 @@
 
 ---
 
-## 2. De 3–5 belangrijkste resultaten
+## 2. De 5 belangrijkste resultaten
 
-1. **Alle 3 steden geanalyseerd op echte data** — Leuven scoort het hoogst (5,56/7), gevolgd door Eindhoven (5,28) en Gent (4,85). Leuven profiteert van een compact stadscentrum. (`results/summary.csv`)
+1. **Alle 3 steden geanalyseerd op echte data** — Leuven scoort het hoogst (5,56/7), gevolgd door Eindhoven (5,28) en Gent (4,85). Leuven profiteert van een compact stadscentrum. (`results/gent_summary.json`, `results/eindhoven_summary.json`, `results/leuven_summary.json`)
 
-2. **Bevolkingsweging maakt groot verschil** — Eindhoven: gebiedsgewogen 5,28 → bevolkingsgewogen 6,74 (84,0% volledig). De meeste inwoners wonen in goed verbonden wijken; de lagere gebiedsgemiddelde komt door spaarzaam bebouwde buitengebieden.
+2. **Bevolkingsweging maakt groot verschil** — Eindhoven: gebiedsgewogen 5,28 → bevolkingsgewogen 6,74 (84,0% volledig). De meeste inwoners wonen in goed verbonden wijken; de lagere gebiedsgemiddelde komt door spaarzaam bebouwde buitengebieden. (`results/eindhoven_summary.json`)
 
 3. **Gevoeligheid: drempel > snelheid** — Bij 4,0 km/h en 10 min: 20,7% maximale score. Bij 5,0 km/h en 20 min: 58,1%. De tijdsdrempel heeft ~3× meer effect dan de loopsnelheid. (`results/sensitivity.csv`)
 
-4. **Testdekking 99,53%** — 240 tests (188 unit + 52 data). Alle modules 100% behalve `__main__.py` (96%) en `whatif.py` (97%).
+4. **Scores clusteren ruimtelijk** — Moran's I > 0,7 in alle steden. Lage scores zitten bij elkaar in "woestijnclusters": Gent 50 clusters (grootste 47 hexagonen), Eindhoven 24 (grootste 78). Dit is relevant voor beleid: gerichte interventies in clusters hebben meer impact. (`results/gent_summary.json`)
 
-5. **Mail.ru Overpass-mirror redde de dag** — Na 4+ uur storing op alle 3 primaire endpoints, ontdekte `maps.mail.ru/osm/tools/overpass/api`. Alle 3 steden volledig gedownload. (ADR-011)
+5. **21–27% van de hexagonen zijn bijna-bereikbaar** — Met 2 minuten extra looptijd zou een significant deel van de stad een categorie erbij krijgen. Dit geeft beleidsmakers concrete aangrijpingspunten. (`site/data/summary.json`)
 
 ---
 
 ## 3. Wat niet gelukt is, en waarom
 
-- **X4 headless screenshots niet gemaakt.** Chromium vereist systeembibliotheken (libatk-1.0.so.0 etc.) die niet geïnstalleerd konden worden.
-
-- **Belgische bevolkingsdata niet beschikbaar.** Statbel web portal vereist handmatige download. Gent en Leuven gebruiken de residential proxy (n_nodes) als alternatief.
-
-- **GitHub workflows niet gepusht.** PAT mist `workflow` scope. Owner-taak.
+| Item | Reden |
+|------|-------|
+| X4: headless screenshots | Systeembibliotheken (libatk, libgobject) ontbreken; kan niet geïnstalleerd worden |
+| GitHub workflows | PAT mist `workflow` scope; bestanden staan lokaal klaar |
+| Belgische bevolkingsdata | Statbel vereist handmatige download; Gent/Leuven gebruiken residential proxy |
 
 ---
 
 ## 4. De 5 belangrijkste beslissingen om na te kijken
 
-1. **ADR-006: Afstanden in meters** — Meters worden eenmalig opgeslagen; snelheid en drempel worden achteraf toegepast. Dit maakt de gevoeligheidsanalyse mogelijk zonder herberekening.
+Zie `docs/OPEN_DECISIONS.md` voor alle 14 beslissingen.
 
-2. **ADR-007: Residential proxy (n_nodes)** — Aantal netwerk-nodes per hexagoon als proxy voor bevolkingsdichtheid. Eenvoudig maar onnauwkeurig — CBS/Statbel data is beter (ADR-010).
+1. **ADR-005 — Categorieën en OSM-tags** (beslissing #3): De keuze van de 7 categorieën en welke OSM-tags erbij horen bepaalt alle resultaten. Moeite om terug te draaien: hoog.
 
-3. **ADR-009: Leuven als derde stad** — Gekozen boven Utrecht vanwege: kleinere stad toont andere stedelijke structuur, Belgisch paar met Gent, zelfde CRS.
+2. **ADR-006 — Afstanden in meters** (beslissing #4): Meters worden opgeslagen; snelheid en drempel achteraf toegepast. Maakt gevoeligheidsanalyse mogelijk zonder herberekening.
 
-4. **ADR-010: Bevolkingsweging via PDOK WFS** — CBS 100m grid voor Nederland, Statbel handmatig voor België. CC-BY 4.0 licentie.
+3. **ADR-010 — CBS bevolkingsweging** (beslissing #10): Alleen Eindhoven heeft echte populatiedata. Gent/Leuven vallen terug op residential proxy.
 
-5. **ADR-011: Mail.ru Overpass-mirror** — Toegevoegd als primair endpoint na 4+ uur storing. 8 slots, verse data, betrouwbaar voor alle 3 steden.
+4. **Beslissing #12 — Woestijndrempel**: Score ≤ 2 als woestijn. Geen formeel ADR, beïnvloedt de woestijn- en clusterstatistieken.
 
-Alle 11 ADR's staan in `docs/OPEN_DECISIONS.md`.
+5. **Beslissing #13 — Nabijheidsmismarge**: 2 minuten marge voor bijna-bereikbare categorieën. Beïnvloedt near-miss-percentages (21–27%).
 
 ---
 
@@ -84,10 +86,10 @@ git push
 
 ### B. GitHub Pages aanzetten
 1. Ga naar repository Settings → Pages
-2. Source: GitHub Actions
+2. Source: **GitHub Actions**
 3. Maak het repo public (of gebruik Pro)
 4. Run de "pages" workflow handmatig
-5. Open https://boonethomas.github.io/fifteen-minute-city/
+5. Open `https://boonethomas.github.io/fifteen-minute-city/`
 
 ### C. Kaart bekijken
 - Bekijk op laptop en telefoon
@@ -96,7 +98,6 @@ git push
 
 ### D. CI controleren
 - Na de eerste push: controleer of de CI-workflow groen is
-- Fix eventuele issues met Python-versie of dependencies
 
 ### E. Statbel bevolkingsdata downloaden
 - Download handmatig 1 km bevolkingsgrid voor Gent en Leuven
@@ -104,8 +105,7 @@ git push
 - Zelfde formaat als `eindhoven_population.json`
 
 ### F. ADR's reviewen
-- Bekijk alle 11 ADR's in `docs/OPEN_DECISIONS.md`
-- Status wijzigen naar "Accepted" na review
+- Bekijk alle 14 beslissingen in `docs/OPEN_DECISIONS.md`
 
 ---
 
@@ -124,9 +124,9 @@ bash scripts/reproduce.sh --fixture
 
 ## 7. Laatste commit en push-status
 
-- **Laatste commit:** (wordt bijgewerkt bij afsluiting)
+- **Laatste commit:** wordt bijgewerkt na eindcommit
 - **Alles gepusht:** ja
-- **Totaal commits:** 143+
+- **Totaal commits:** ~280
 - **Branch:** main
 - **Werkende boom:** schoon
-- **Downloads:** alle 3 steden volledig op echte OSM-data
+- **Tests:** 313 (225 unit + 75 data + 13 JS), 99% coverage
