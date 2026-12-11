@@ -145,6 +145,41 @@ class TestExportCityGeojson:
         assert data["snapshot"] == snapshot
 
 
+class TestExportFixtureGeojsonMissingColumn:
+    def test_missing_category_column_becomes_none(self, tmp_path: Path) -> None:
+        """When a category column is absent, the property is set to None."""
+        import h3
+
+        from fifteen.pipeline import _export_fixture_geojson
+
+        config = load_config()
+
+        hex_df = pd.DataFrame(
+            {
+                "h3": ["891f1d48177ffff"],
+                "score": [5],
+                "n_nodes": [3],
+                "weight_area": [0.5],
+                "weight_residential": [0.3],
+                "min_groceries": [5.2],
+                "min_healthcare": [8.1],
+                "min_education": [4.0],
+                "min_green_space": [2.0],
+                "min_public_transport": [3.0],
+                "min_culture": [6.5],
+                # min_sport deliberately missing
+            }
+        )
+
+        with patch("fifteen.pipeline.RESULTS_DIR", tmp_path):
+            _export_fixture_geojson(hex_df, config, h3)
+
+        data = json.loads((tmp_path / "gent_hex.geojson").read_text())
+        props = data["features"][0]["properties"]
+        assert props["min_sport"] is None
+        assert props["min_groceries"] == 5.2
+
+
 class TestBuildFixtureGraph:
     def test_structure(self) -> None:
         g = _build_fixture_graph()
