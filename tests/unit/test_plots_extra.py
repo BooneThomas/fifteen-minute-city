@@ -319,6 +319,36 @@ def test_access_profile_plot(tmp_path: Path, monkeypatch: object) -> None:
     assert out.stat().st_size > 500
 
 
+def test_equity_curve(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"score": s},
+                "geometry": {"type": "Point", "coordinates": [0, 0]},
+            }
+            for s in [0, 2, 4, 5, 7, 7, 3, 1]
+        ],
+    }
+    for city in ["gent", "eindhoven", "leuven"]:
+        (results / f"{city}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "equity.png"
+
+    from fifteen.plots import plot_equity_curve
+
+    plot_equity_curve(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 

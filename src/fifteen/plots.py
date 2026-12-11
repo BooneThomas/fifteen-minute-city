@@ -485,6 +485,59 @@ def plot_access_profile(out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_equity_curve(out: Path) -> None:
+    """Lorenz-style curve: cumulative share of hexagons vs cumulative share of score.
+
+    A perfectly equal city follows the diagonal; the area between the curve
+    and the diagonal is the Gini coefficient.
+    """
+    import numpy as np
+
+    cities = ["gent", "eindhoven", "leuven"]
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    colours = {"gent": "#0d6efd", "eindhoven": "#fd7e14", "leuven": "#198754"}
+
+    fig, ax = plt.subplots(figsize=(6, 6))
+    ax.plot([0, 1], [0, 1], "k--", linewidth=0.8, alpha=0.5, label="Perfect equality")
+    has_data = False
+
+    for city_key in cities:
+        geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        if not geojson_path.exists():
+            continue
+
+        with open(geojson_path) as f:
+            data = json.load(f)
+        scores = sorted(feat["properties"]["score"] for feat in data["features"])
+        if not scores:
+            continue
+        has_data = True
+        n = len(scores)
+        cum_pop = np.arange(1, n + 1) / n
+        cum_score = np.cumsum(scores) / sum(scores) if sum(scores) > 0 else cum_pop
+        ax.plot(
+            cum_pop,
+            cum_score,
+            color=colours.get(city_key, "#333"),
+            label=names.get(city_key, city_key),
+            linewidth=2,
+        )
+
+    ax.set_xlabel("Cumulative share of hexagons")
+    ax.set_ylabel("Cumulative share of total score")
+    ax.set_title("Equity curve (Lorenz)")
+    if has_data:
+        ax.legend(loc="upper left")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_aspect("equal")
+    ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -511,5 +564,6 @@ def generate_all_plots() -> int:
         PLOTS_DIR / "category_radar.png",
     )
     plot_access_profile(PLOTS_DIR / "access_profile.png")
+    plot_equity_curve(PLOTS_DIR / "equity_curve.png")
     logger.info("All plots generated")
     return 0

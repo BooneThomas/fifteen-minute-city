@@ -185,6 +185,7 @@ class TestCSVConsistency:
             "density_correlation.png",
             "category_radar.png",
             "access_profile.png",
+            "equity_curve.png",
         ]
         for name in expected:
             path = plots_dir / name
