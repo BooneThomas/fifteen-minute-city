@@ -36,7 +36,7 @@ echo "=== Step 4: Run pipeline ==="
 if [ "$FIXTURE" -eq 1 ]; then
   .venv/bin/python -m fifteen run --fixture
 else
-  if [ -f data/gent_network.graphml ] && [ -f data/eindhoven_network.graphml ]; then
+  if [ -f data/gent_network.graphml ] && [ -f data/eindhoven_network.graphml ] && [ -f data/leuven_network.graphml ]; then
     .venv/bin/python -m fifteen run --city all --offline
   else
     echo "No cached data found. Run 'python -m fifteen download --city all' first,"
