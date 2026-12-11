@@ -60,6 +60,9 @@ python -m http.server -d site 8000
 # What-if: test impact of adding a hypothetical destination
 .venv/bin/python -m fifteen what-if --category education --lat 51.05 --lng 3.72 --fixture
 
+# Download population data (CBS grid for Eindhoven)
+.venv/bin/python -m fifteen download-population --city eindhoven
+
 # Generate plots
 .venv/bin/python -m fifteen plots
 ```
@@ -127,3 +130,5 @@ Data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, 
 Map tiles: © OpenStreetMap contributors. Tile usage follows the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 
 Map library: [Leaflet](https://leafletjs.com/) 1.9.4 (BSD-2-Clause), vendored in `site/vendor/leaflet/`.
+
+Population data: CBS Vierkantstatistieken 100 m (2022), via [PDOK](https://www.pdok.nl/), CC-BY 4.0.
