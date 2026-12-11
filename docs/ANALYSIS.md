@@ -264,14 +264,16 @@ Source: `results/summary.csv`, column `gini_score`.
 
 ## 6. Conclusion
 
-All three cities are partially 15-minute cities. Leuven leads (mean 5.56, 49.3% full),
-followed by Eindhoven (mean 5.28, 47.7%) and Ghent (mean 4.85, 42.9%). With population
-weighting, 84.0% of Eindhoven's residents have full 15-minute access.
+All three cities are partially 15-minute cities. Leuven leads (mean 5.56, 49.3% full,
+Gini 0.168), followed by Eindhoven (mean 5.28, 47.7%, Gini 0.214) and Ghent (mean 4.85,
+42.9%, Gini 0.262). With population weighting, 84.0% of Eindhoven's residents have full
+15-minute access.
 
 Each city has a different bottleneck: culture in Ghent (50.9%), healthcare in Eindhoven
-(57.4%), and groceries in Leuven (67.4%). The sensitivity analysis confirms that the
-time threshold has ~3× more effect than walking speed (H3 supported in all three cities).
-All four hypotheses are supported.
+(57.4%), and groceries in Leuven (67.4%). The Gini coefficients show that smaller,
+more compact cities distribute access more equitably. The sensitivity analysis confirms
+that the time threshold has ~3× more effect than walking speed (H3 supported in all
+three cities). All four hypotheses are supported.
 
 ---
 
