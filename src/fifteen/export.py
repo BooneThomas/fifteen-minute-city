@@ -61,6 +61,15 @@ def cmd_export_site() -> int:
                 summary_data["cities"][city_key]["weighted_mean_score"] = float(
                     row["weighted_mean_score"]
                 )
+            pop_cols = (
+                "pop_weighted_mean_score",
+                "pop_weighted_share_max_score",
+                "total_population",
+            )
+            for col in pop_cols:
+                val = row.get(col)
+                if val is not None and not (isinstance(val, float) and val != val):
+                    summary_data["cities"][city_key][col] = float(val)
 
     if category_path.exists():
         import pandas as pd

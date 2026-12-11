@@ -35,7 +35,10 @@
       "mean_score": 5.28,
       "n_hex": 907,
       "name": "Eindhoven",
+      "pop_weighted_mean_score": 6.74,
+      "pop_weighted_share_max_score": 0.8398,
       "share_max_score": 0.4774,
+      "total_population": 235950.0,
       "weighted_mean_score": 5.28
     },
     "gent": {
