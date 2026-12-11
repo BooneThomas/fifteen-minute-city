@@ -105,6 +105,47 @@ class TestExportCityGeojson:
         assert props["min_green_space"] is None
 
 
+    def test_includes_snapshot_when_present(self, tmp_path: Path) -> None:
+        config = load_config()
+        city = CityConfig(
+            key="test",
+            name="Test",
+            osm_query="Test",
+            country="BE",
+            crs="EPSG:32631",
+            buffer_m=1500,
+        )
+
+        hex_df = pd.DataFrame(
+            {
+                "h3": ["891f1d48177ffff"],
+                "score": [7],
+                "n_nodes": [3],
+                "weight_area": [0.5],
+                "weight_residential": [0.3],
+                "min_groceries": [5.2],
+                "min_healthcare": [8.1],
+                "min_education": [4.0],
+                "min_green_space": [2.0],
+                "min_public_transport": [3.0],
+                "min_culture": [6.5],
+                "min_sport": [7.0],
+            }
+        )
+
+        snapshot = {"timestamp": "2026-12-11T03:00:00Z", "endpoint": "overpass-api.de"}
+        (tmp_path / "snapshot.json").write_text(json.dumps(snapshot))
+
+        with (
+            patch("fifteen.pipeline.RESULTS_DIR", tmp_path),
+            patch("fifteen.pipeline.DATA_DIR", tmp_path),
+        ):
+            _export_city_geojson(city, hex_df, config)
+
+        data = json.loads((tmp_path / "test_hex.geojson").read_text())
+        assert data["snapshot"] == snapshot
+
+
 class TestBuildFixtureGraph:
     def test_structure(self) -> None:
         g = _build_fixture_graph()

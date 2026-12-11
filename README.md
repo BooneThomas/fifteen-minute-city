@@ -102,7 +102,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (174 total, 91% coverage)
+# All tests (175 total, 91% coverage)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)
