@@ -166,6 +166,45 @@ def test_cmd_inspect_missing_boundary(tmp_path: Path) -> None:
         _inspect_city(city, config)
 
 
+def test_inspect_city_with_boundary_and_network(tmp_path: Path) -> None:
+    """_inspect_city prints stats when boundary and network files exist."""
+    import networkx as nx
+    import osmnx as ox
+
+    from fifteen.config import CityConfig, load_config
+    from fifteen.osm import _inspect_city
+
+    config = load_config()
+    city = CityConfig(
+        key="test",
+        name="Test",
+        osm_query="Test",
+        country="BE",
+        crs="EPSG:32631",
+        buffer_m=1500,
+    )
+    boundary = gpd.GeoDataFrame(
+        geometry=[Point(3.72, 51.05).buffer(0.01)],
+        crs="EPSG:4326",
+    )
+    boundary.to_file(tmp_path / "test_boundary.gpkg", driver="GPKG")
+
+    g = nx.MultiDiGraph(crs="EPSG:4326")
+    g.add_node(1, x=3.72, y=51.05)
+    g.add_node(2, x=3.73, y=51.06)
+    g.add_edge(1, 2, length=500.0)
+    ox.save_graphml(g, tmp_path / "test_network.graphml")
+
+    dest = gpd.GeoDataFrame(
+        geometry=[Point(3.72, 51.05)],
+        crs="EPSG:4326",
+    )
+    dest.to_file(tmp_path / "test_dest_groceries.gpkg", driver="GPKG")
+
+    with patch("fifteen.osm.DATA_DIR", tmp_path):
+        _inspect_city(city, config)
+
+
 def test_cmd_inspect_dispatches() -> None:
     """cmd_inspect calls _inspect_city for each city."""
     from fifteen.osm import cmd_inspect
