@@ -59,6 +59,7 @@
 - [ ] X5: What-if analysis
 
 ## Owner Tasks
+- [ ] Owner: Push `.github/workflows/ci.yml` and `.github/workflows/pages.yml` manually (the PAT lacks `workflow` scope). The files are in the repo locally under `.github/workflows/`. Steps: `git add -f .github/workflows/ci.yml .github/workflows/pages.yml && git commit -m "Add CI and Pages workflows" && git push`
 - [ ] Owner: Settings → Pages → Source: GitHub Actions; make the repository public (or use Pro); run the "pages" workflow; open https://boonethomas.github.io/fifteen-minute-city/
 - [ ] Owner: Check the map on a laptop and a phone (both cities, every layer, the 10/15/20 selector, the tooltip); take two screenshots for the README
 - [ ] Owner: Check CI on GitHub after first push
