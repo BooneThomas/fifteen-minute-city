@@ -238,7 +238,7 @@ er slecht zijn."
 | Gevoeligheid: 4,0 km/h × 10 min | mean 6,4, full 40% | `results/sensitivity.csv` |
 | Mediaan education (fixture) | 9,0 min | `results/category_access.csv` |
 | Mediaan public_transport (fixture) | 2,5 min | `results/category_access.csv` |
-| Tests | 170 (91% coverage) | `pytest -q` |
+| Tests | 174 (91% coverage) | `pytest -q` |
 
 ---
 
