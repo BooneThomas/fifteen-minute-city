@@ -165,14 +165,14 @@ categorieën zijn niet bereikbaar binnen de drempel."
 ### Resultaten
 
 **12. Wat is het hoofdresultaat?**
-"Voor Gent op echte OSM-data: gemiddelde score 4,85 van 7. 42,9% van de 1.400 hexagonen
-bereikt alle 7 categorieën binnen 15 minuten. Eindhoven en Leuven draaien nog op fixture-data.
-Bron: `results/summary.csv`."
+"Gent: gemiddelde score 4,85/7, 42,9% van 1.400 hexagonen bereikt alle 7 categorieën.
+Eindhoven: gemiddelde 5,28/7, 47,7% van 907 hexagonen. Met bevolkingsweging (CBS) stijgt
+Eindhoven naar 6,74 (84% bereikt alles). Bron: `results/summary.csv`."
 
 **13. Welke categorie is het moeilijkst bereikbaar?**
-"In Gent is cultuur het moeilijkst: slechts 50,9% van de hexagonen bereikt een culturele
-bestemming binnen 15 minuten, met een mediaan looptijd van 10,8 minuten.
-Bron: `results/category_access.csv`."
+"In Gent is cultuur het moeilijkst (50,9% bereikbaar, mediaan 10,8 min). In Eindhoven
+is gezondheidszorg het knelpunt (57,4% bereikbaar, mediaan 10,6 min). Beide steden
+scoren het best op OV en sport (>85%). Bron: `results/category_access.csv`."
 
 **14. Wat toont de gevoeligheidsanalyse?**
 "Bij 4,0 km/h en 10 minuten bereikt slechts 20,7% van de hexagonen alle categorieën. Bij
@@ -215,7 +215,7 @@ er slecht zijn."
 
 | Zwak punt | Hoe het te zeggen |
 |---|---|
-| Gent op echte data, rest fixture | "Gent draait op echte OSM-data (38.691 nodes, 4.968 bestemmingen). Eindhoven en Leuven zijn nog fixture omdat de downloads laat zijn gestart (Overpass was 4+ uur onbereikbaar). De eigenaar kan met één commando de rest genereren." |
+| Leuven nog op fixture | "Gent en Eindhoven draaien op echte OSM-data. Leuven-download is bezig maar nog niet klaar. De eigenaar kan met één commando de rest genereren." |
 | Beperkte bevolkingsdata | "Voor Eindhoven heb ik CBS-data (100 m-raster, 322.000 inwoners). Voor Gent en Leuven gebruik ik het aantal knooppunten als proxy omdat Statbel handmatig gedownload moet worden." |
 | OSM-volledigheid | "OpenStreetMap is niet compleet. Een missende bestemming ziet eruit als een echt gat. Ik benoem dit expliciet op de kaart en in de analyse." |
 | Eén loopsnelheid | "4,8 km/h is een gemiddelde. Ouderen, kinderen en mensen met een beperking lopen langzamer. De gevoeligheidsanalyse test 4,0 en 5,0 km/h." |
