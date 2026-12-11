@@ -465,6 +465,16 @@
   var preloadCities = ['gent', 'eindhoven', 'leuven'].filter(function (c) { return c !== state.city; });
   preloadCities.forEach(function (c) { loadData(c, function () {}); });
 
+  // --- Mobile sidebar toggle ---
+  var toggleBtn = document.getElementById('sidebar-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      var sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+      map.invalidateSize();
+    });
+  }
+
   // Update hash on state change
   var origSwitchCity = document.getElementById('city-buttons');
   origSwitchCity.addEventListener('click', function () { setTimeout(writeHash, 50); });
