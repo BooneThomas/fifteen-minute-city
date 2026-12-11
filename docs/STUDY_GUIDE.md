@@ -308,7 +308,7 @@ investeren. Leuven heeft maar 10 kleine clusters."
 | Moran's I Gent / Eindhoven / Leuven | 0,740 / 0,703 / 0,720 | `results/summary.csv` |
 | Desert clusters Gent / Eindhoven / Leuven | 50 / 24 / 10 | `python -m fifteen stats` |
 | Grootste cluster Eindhoven | 78 hexagons | `python -m fifteen stats` |
-| Tests | 306 (218 unit + 75 data + 13 JS, 99% coverage) | `pytest -q` |
+| Tests | 309 (221 unit + 75 data + 13 JS, 99% coverage) | `pytest -q` |
 
 ---
 
