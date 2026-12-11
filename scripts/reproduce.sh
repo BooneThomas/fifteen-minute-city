@@ -72,7 +72,10 @@ if [ "$BACKED_UP" -eq 1 ]; then
   fi
 fi
 
-echo "=== Step 8: Node.js scale tests ==="
+echo "=== Step 8: Validate results ==="
+.venv/bin/python -m fifteen validate
+
+echo "=== Step 9: Node.js scale tests ==="
 if command -v node &> /dev/null; then
   node --test tests/js/test_scale.mjs
 else

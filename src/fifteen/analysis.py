@@ -382,8 +382,13 @@ def cmd_validate() -> int:
         for feat in features:
             p = feat["properties"]
             for cat in [
-                "groceries", "healthcare", "education",
-                "green_space", "public_transport", "culture", "sport",
+                "groceries",
+                "healthcare",
+                "education",
+                "green_space",
+                "public_transport",
+                "culture",
+                "sport",
             ]:
                 val = p.get(f"min_{cat}")
                 if val is not None and val < 0:
