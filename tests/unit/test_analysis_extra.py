@@ -10,6 +10,7 @@ import pytest
 
 from fifteen.analysis import (
     city_summary,
+    desert_clusters,
     gini,
     load_hex_df,
     morans_i,
@@ -727,3 +728,35 @@ def test_cmd_stats_wi_morans_nearmiss(tmp_path: Path, capsys) -> None:  # type: 
     assert "Moran" in out
     assert "Near misses" in out
     assert "healthcare" in out
+
+
+def test_desert_clusters_adjacent() -> None:
+    """Adjacent desert hexagons form one cluster."""
+    import h3
+
+    centre = h3.latlng_to_cell(51.05, 3.72, 9)
+    ring1 = list(h3.grid_ring(centre, 1))
+
+    rows = [{"h3": centre, "score": 1}]
+    for cell in ring1[:3]:
+        rows.append({"h3": cell, "score": 2})
+    for cell in ring1[3:]:
+        rows.append({"h3": cell, "score": 7})
+
+    df = pd.DataFrame(rows)
+    clusters = desert_clusters(df, desert_threshold=2)
+    assert len(clusters) >= 1
+    total = sum(c["size"] for c in clusters)
+    assert total == 4
+
+
+def test_desert_clusters_no_desert() -> None:
+    """No desert hexagons returns empty list."""
+    df = pd.DataFrame([{"h3": "abc", "score": 7}])
+    assert desert_clusters(df) == []
+
+
+def test_desert_clusters_no_h3_column() -> None:
+    """Missing h3 column returns empty list."""
+    df = pd.DataFrame([{"score": 1}])
+    assert desert_clusters(df) == []

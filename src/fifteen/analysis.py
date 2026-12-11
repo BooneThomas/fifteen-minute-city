@@ -362,6 +362,10 @@ def cmd_stats() -> int:
             top = sorted(nm["per_category"].items(), key=lambda x: x[1], reverse=True)[:3]
             nm_str = ", ".join(f"{c} ({n})" for c, n in top)
             print(f"  Near misses ({city_key}): {nm['total_near_miss']} hexagons ({nm_str})")
+        dc = desert_clusters(hex_df)
+        if dc:
+            biggest = dc[0]["size"]
+            print(f"  Desert clusters ({city_key}): {len(dc)}, largest {biggest} hex")
 
     print(f"\n  Source: {summary_path}")
     return 0
@@ -620,3 +624,62 @@ def near_miss_analysis(
         "margin_min": margin_min,
         "per_category": per_cat,
     }
+
+
+def desert_clusters(
+    df: pd.DataFrame,
+    desert_threshold: int = 2,
+) -> list[dict[str, Any]]:
+    """Find connected clusters of desert hexagons using H3 adjacency.
+
+    Returns a list of clusters sorted by size (largest first), each with
+    the cluster's hexagon IDs, size, and mean score.
+    """
+    if "h3" not in df.columns or "score" not in df.columns:
+        return []
+
+    desert_mask = df["score"] <= desert_threshold
+    desert_hexes = set(df.loc[desert_mask, "h3"].tolist())
+    if not desert_hexes:
+        return []
+
+    import h3
+
+    visited: set[str] = set()
+    clusters: list[list[str]] = []
+
+    for hex_id in desert_hexes:
+        if hex_id in visited:
+            continue
+        cluster: list[str] = []
+        stack = [hex_id]
+        while stack:
+            current = stack.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            if current in desert_hexes:
+                cluster.append(current)
+                try:
+                    neighbors = h3.grid_disk(current, 1)
+                except Exception:
+                    continue
+                for n in neighbors:
+                    if n not in visited and n in desert_hexes:
+                        stack.append(n)
+        if cluster:
+            clusters.append(cluster)
+
+    result: list[dict[str, Any]] = []
+    h3_to_score = dict(zip(df["h3"], df["score"], strict=False))
+    for cluster in sorted(clusters, key=len, reverse=True):
+        scores = [h3_to_score[h] for h in cluster if h in h3_to_score]
+        result.append(
+            {
+                "size": len(cluster),
+                "mean_score": round(sum(scores) / len(scores), 2) if scores else 0,
+                "hexagons": cluster,
+            }
+        )
+
+    return result

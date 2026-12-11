@@ -263,6 +263,7 @@
       ['Inner / Outer', innerOuter(gent), innerOuter(eindhoven), innerOuter(leuven)],
       ["Moran's I", moranStr(gent), moranStr(eindhoven), moranStr(leuven)],
       ['Near miss', nearMissStr(gent), nearMissStr(eindhoven), nearMissStr(leuven)],
+      ['Desert clusters', clusterStr(gent), clusterStr(eindhoven), clusterStr(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -312,6 +313,13 @@
     var share = city.near_miss_share;
     if (count === undefined || count === null) return '—';
     return count + ' (' + (share * 100).toFixed(1) + '%)';
+  }
+
+  function clusterStr(city) {
+    var n = city.desert_cluster_count;
+    var big = city.desert_largest_cluster;
+    if (n === undefined || n === null) return '—';
+    return n + ' (max ' + big + ')';
   }
 
   function p10p90(city) {

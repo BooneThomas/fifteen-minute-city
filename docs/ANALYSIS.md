@@ -391,6 +391,24 @@ a shortcut, or a relocated facility — could meaningfully improve scores.
 
 Source: computed from `results/<city>_hex.geojson` using `analysis.near_miss_analysis()`.
 
+### 4.12 Desert cluster analysis
+
+Desert hexagons (score ≤ 2) are not randomly scattered — they form connected clusters
+via H3 adjacency. Identifying these clusters helps planners target intervention zones.
+
+| City | Clusters | Largest cluster (hex) |
+|------|----------|-----------------------|
+| Ghent | 50 | 47 |
+| Eindhoven | 24 | 78 |
+| Leuven | 10 | 12 |
+
+Eindhoven has the largest single desert cluster (78 hexagons), suggesting a concentrated
+underserved zone where a single new facility could benefit many residents. Ghent's
+desert is more fragmented (50 smaller clusters), requiring more distributed interventions.
+Leuven's desert is small and scattered.
+
+Source: computed from `results/<city>_hex.geojson` using `analysis.desert_clusters()`.
+
 ---
 
 ## 5. Limitations

@@ -87,3 +87,5 @@ Terms used in this project, with examples from the codebase.
 **Moran's I** — A measure of spatial autocorrelation: +1 means similar values cluster together, 0 means random, −1 means dissimilar values are adjacent. All three cities have I > 0.7, confirming that scores cluster spatially. Computed using H3 ring-1 neighbours as the weight matrix. See `analysis.morans_i()`.
 
 **Priority areas** — The most underserved hexagons ranked by ascending score and descending missing-category count. Useful for urban planners to identify where new facilities would have the greatest impact. See `python -m fifteen priorities --city gent`.
+
+**Desert cluster** — A connected group of desert hexagons (score ≤ 2) found by graph traversal over H3 adjacency. Ghent has 50 clusters (largest 47 hex), Eindhoven 24 (largest 78 hex), Leuven 10 (largest 12 hex). Large clusters represent concentrated underserved areas where a single new facility could have outsized impact. See `analysis.desert_clusters()`.

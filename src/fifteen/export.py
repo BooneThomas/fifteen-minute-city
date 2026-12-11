@@ -108,8 +108,13 @@ def cmd_export_site() -> int:
                     cats[row["category"]]["median_min"] = float(median)
             summary_data["cities"][city_key]["categories"] = cats
 
-    # Add access profile and near-miss data
-    from fifteen.analysis import access_profile, load_hex_df, near_miss_analysis
+    # Add access profile, near-miss, and desert cluster data
+    from fifteen.analysis import (
+        access_profile,
+        desert_clusters,
+        load_hex_df,
+        near_miss_analysis,
+    )
 
     for city_key in list(summary_data["cities"].keys()):
         try:
@@ -121,6 +126,11 @@ def cmd_export_site() -> int:
             summary_data["cities"][city_key]["near_miss_share"] = nm["share_near_miss"]
             summary_data["cities"][city_key]["near_miss_categories"] = nm.get(
                 "per_category", {}
+            )
+            dc = desert_clusters(hex_df)
+            summary_data["cities"][city_key]["desert_cluster_count"] = len(dc)
+            summary_data["cities"][city_key]["desert_largest_cluster"] = (
+                dc[0]["size"] if dc else 0
             )
         except FileNotFoundError:
             pass
