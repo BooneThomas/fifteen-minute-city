@@ -94,7 +94,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (137 total)
+# All tests (147 total)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)
