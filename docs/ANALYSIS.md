@@ -314,6 +314,24 @@ more compact cities distribute access more equitably. The sensitivity analysis c
 that the time threshold has ~3× more effect than walking speed (H3 supported in all
 three cities). All four hypotheses are supported.
 
+### Policy implications from gap analysis
+
+The gap analysis (§4.6) translates these findings into concrete action:
+
+1. **Ghent**: Adding cultural facilities in underserved areas would improve scores for
+   687 hexagons — the single highest-impact intervention across all cities. Grocery stores
+   (576 hex) and schools (548 hex) follow. The 19.7% desert share suggests concentrating
+   new facilities in peripheral neighbourhoods.
+
+2. **Eindhoven**: Healthcare is the #1 gap (386 hex), consistent with the bottleneck
+   analysis. However, population weighting shows 84.0% of residents already have full
+   access — the gap hexagons are mostly low-density suburban areas. Policy should balance
+   per-capita access vs geographical coverage.
+
+3. **Leuven**: The lowest desert share (8.8%) and highest equity (Gini 0.168) suggest
+   this compact city is closest to the 15-minute ideal. Groceries (159 hex) is the main
+   gap, but even the worst-off 10th percentile (P10 = 3.0) can reach 3 categories.
+
 ---
 
 ## Not Verified Here
