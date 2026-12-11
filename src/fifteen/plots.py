@@ -176,7 +176,9 @@ def plot_city_comparison(summary_csv: Path, out: Path) -> None:
             ax.text(
                 bar.get_width() + max_val * 0.02,
                 bar.get_y() + bar.get_height() / 2,
-                fmt, va="center", fontsize=9,
+                fmt,
+                va="center",
+                fontsize=9,
             )
 
     fig.suptitle("City comparison", fontsize=13)

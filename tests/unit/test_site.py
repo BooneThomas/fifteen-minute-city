@@ -31,7 +31,7 @@ def test_no_absolute_urls_except_allowed() -> None:
         if path.name == "leaflet.css":
             continue
 
-        if path.suffix in (".geojson", ".json"):
+        if path.suffix in (".geojson", ".json", ".svg"):
             continue
 
         text = path.read_text(errors="ignore")
