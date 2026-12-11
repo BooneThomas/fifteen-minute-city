@@ -184,6 +184,36 @@ def test_walking_times_boxplot(tmp_path: Path, monkeypatch: object) -> None:
     assert out.stat().st_size > 500
 
 
+def test_density_correlation(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"score": s, "n_nodes": n},
+                "geometry": {"type": "Point", "coordinates": [0, 0]},
+            }
+            for s, n in [(5, 20), (3, 5), (7, 50), (1, 2), (6, 30)]
+        ],
+    }
+    for city in ["gent", "eindhoven", "leuven"]:
+        (results / f"{city}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "density.png"
+
+    from fifteen.plots import plot_density_correlation
+
+    plot_density_correlation(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 

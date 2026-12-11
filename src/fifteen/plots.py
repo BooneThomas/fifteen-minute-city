@@ -318,6 +318,70 @@ def plot_walking_times_boxplot(out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_density_correlation(out: Path) -> None:
+    """Scatter: node density (nodes per hex) vs score, all cities."""
+    cities = ["gent", "eindhoven", "leuven"]
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    colours = {"gent": "#0d6efd", "eindhoven": "#fd7e14", "leuven": "#198754"}
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    all_density: list[float] = []
+    all_scores: list[float] = []
+
+    for city_key in cities:
+        geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        if not geojson_path.exists():
+            continue
+
+        with open(geojson_path) as f:
+            data = json.load(f)
+
+        density = [feat["properties"]["n_nodes"] for feat in data["features"]]
+        scores = [feat["properties"]["score"] for feat in data["features"]]
+        all_density.extend(density)
+        all_scores.extend(scores)
+
+        ax.scatter(
+            density,
+            scores,
+            alpha=0.3,
+            s=10,
+            color=colours.get(city_key, "#333"),
+            label=names.get(city_key, city_key),
+        )
+
+    if all_density:
+        import numpy as np
+
+        d = np.array(all_density, dtype=float)
+        s = np.array(all_scores, dtype=float)
+        r = float(np.corrcoef(d, s)[0, 1])
+        z = np.polyfit(d, s, 1)
+        p = np.poly1d(z)
+        x_line = np.linspace(d.min(), d.max(), 100)
+        ax.plot(x_line, p(x_line), "r--", linewidth=1, alpha=0.7)
+        ax.text(
+            0.95,
+            0.05,
+            f"r = {r:.2f}",
+            transform=ax.transAxes,
+            ha="right",
+            va="bottom",
+            fontsize=11,
+            bbox={"facecolor": "white", "alpha": 0.8, "edgecolor": "gray"},
+        )
+
+    ax.set_xlabel("Network nodes per hexagon")
+    ax.set_ylabel("Score (0–7)")
+    ax.set_title("Density–access correlation")
+    if all_density:
+        ax.legend()
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -338,5 +402,6 @@ def generate_all_plots() -> int:
     )
     plot_gap_heatmap(PLOTS_DIR / "gap_heatmap.png")
     plot_walking_times_boxplot(PLOTS_DIR / "walking_times.png")
+    plot_density_correlation(PLOTS_DIR / "density_correlation.png")
     logger.info("All plots generated")
     return 0

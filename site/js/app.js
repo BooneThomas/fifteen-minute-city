@@ -190,6 +190,7 @@
       ['Pop-weighted', popScore(gent), popScore(eindhoven), popScore(leuven)],
       ['Gini (equity)', giniStr(gent), giniStr(eindhoven), giniStr(leuven)],
       ['Desert (score ≤ 2)', pct(gent.share_desert), pct(eindhoven.share_desert), pct(leuven.share_desert)],
+      ['P10 / P90', p10p90(gent), p10p90(eindhoven), p10p90(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -213,6 +214,13 @@
     var val = city.pop_weighted_mean_score;
     if (val === undefined || val === null) return '—';
     return val.toFixed(2);
+  }
+
+  function p10p90(city) {
+    var p10 = city.p10_score;
+    var p90 = city.p90_score;
+    if (p10 === undefined || p90 === undefined) return '—';
+    return p10.toFixed(1) + ' / ' + p90.toFixed(1);
   }
 
   function updateCategoryTable() {
