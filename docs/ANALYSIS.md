@@ -271,7 +271,25 @@ core and the periphery varies sharply.
 
 Source: `results/summary.csv`, columns `share_desert`, `p10_score`–`p90_score`.
 
-### 4.6 Gap analysis: highest-impact missing categories
+### 4.6 Centre–periphery gradient
+
+Using network node density as a proxy for urban centrality (top 50% = "inner", bottom
+50% = "outer"), the score gap reveals how sharply access declines at the edge:
+
+| City | Inner mean | Outer mean | Gap |
+|---|---|---|---|
+| Leuven | 6.46 | 4.65 | 1.81 |
+| Eindhoven | 6.48 | 4.04 | 2.44 |
+| Ghent | 6.09 | 3.61 | 2.48 |
+
+Ghent has the steepest gradient (2.48 points), confirming that its high Gini and
+desert share are driven by peripheral hexagons. Leuven's compact form means even its
+"outer" hexagons score 4.65 on average — close to the total city mean of 5.56.
+
+Source: `python -m fifteen stats`, computed from `results/<city>_hex.geojson`.
+Plot: `results/plots/density_correlation.png` visualises the same relationship.
+
+### 4.7 Gap analysis: highest-impact missing categories
 
 For hexagons that do not reach score 7, we count which categories are missing (unreachable
 within 15 minutes). The top 3 gaps per city indicate where new facilities would have the

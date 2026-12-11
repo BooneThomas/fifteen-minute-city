@@ -120,6 +120,15 @@ def city_summary(
 
     score_data["category_access"] = cat_access
 
+    # Centre-periphery comparison (using node density as proxy)
+    if "n_nodes" in df.columns and n_hex >= 4:
+        median_density = df["n_nodes"].median()
+        inner = df[df["n_nodes"] >= median_density]["score"]
+        outer = df[df["n_nodes"] < median_density]["score"]
+        if len(inner) > 0 and len(outer) > 0:
+            score_data["inner_mean_score"] = round(float(inner.mean()), 2)
+            score_data["outer_mean_score"] = round(float(outer.mean()), 2)
+
     # Gap analysis: for non-full-score hexagons, which categories are missing?
     gap_df = df[scores < n_cats]
     if len(gap_df) > 0:
@@ -324,6 +333,10 @@ def cmd_stats() -> int:
             top3 = sorted(gaps.items(), key=lambda x: x[1], reverse=True)[:3]
             gap_str = ", ".join(f"{c} ({n})" for c, n in top3)
             print(f"\n  Gap analysis ({city_key}): {gap_str}")
+        inner = summary.get("inner_mean_score")
+        outer = summary.get("outer_mean_score")
+        if inner is not None and outer is not None:
+            print(f"  Centre vs periphery ({city_key}): {inner:.2f} vs {outer:.2f}")
 
     print(f"\n  Source: {summary_path}")
     return 0

@@ -322,6 +322,22 @@ def test_city_summary_gap_counts() -> None:
     assert gaps["groceries"] == 1
 
 
+def test_city_summary_centre_periphery() -> None:
+    """city_summary includes inner/outer mean scores when n_nodes present."""
+    df = pd.DataFrame(
+        [
+            {"score": 7, "n_nodes": 50, "weight_residential": 1.0},
+            {"score": 7, "n_nodes": 40, "weight_residential": 1.0},
+            {"score": 3, "n_nodes": 5, "weight_residential": 0.5},
+            {"score": 2, "n_nodes": 3, "weight_residential": 0.3},
+        ]
+    )
+    result = city_summary(df, ["groceries"], 4.8, 15.0)
+    assert "inner_mean_score" in result
+    assert "outer_mean_score" in result
+    assert result["inner_mean_score"] > result["outer_mean_score"]
+
+
 def test_cmd_validate_passes(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
     """cmd_validate returns 0 when all checks pass."""
     from fifteen.analysis import cmd_validate
