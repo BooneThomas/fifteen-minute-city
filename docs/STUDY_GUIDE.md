@@ -162,20 +162,22 @@ van een bestemming ligt, trekt dat het gemiddelde omhoog maar de mediaan nauweli
 "Dat je vanuit die hexagoon bij 5 van de 7 categorieën binnen 15 minuten kunt komen. Twee
 categorieën zijn niet bereikbaar binnen de drempel."
 
-### Resultaten (fixture)
+### Resultaten
 
 **12. Wat is het hoofdresultaat?**
-"Op fixture-data: gemiddelde score 7,0 voor alle drie steden, 100% van de hexagonen bereikt alle
-7 categorieën. Maar dit is een test-graaf van 8 nodes — niet betekenisvol voor een stads-
-vergelijking. Bron: `results/summary.csv`."
+"Voor Gent op echte OSM-data: gemiddelde score 4,85 van 7. 42,9% van de 1.400 hexagonen
+bereikt alle 7 categorieën binnen 15 minuten. Eindhoven en Leuven draaien nog op fixture-data.
+Bron: `results/summary.csv`."
 
 **13. Welke categorie is het moeilijkst bereikbaar?**
-"Op fixture-data: education, met een mediaan van 9,0 minuten. De dichtstbijzijnde school staat
-op node 6, via een omweg. Bron: `results/category_access.csv`."
+"In Gent is cultuur het moeilijkst: slechts 50,9% van de hexagonen bereikt een culturele
+bestemming binnen 15 minuten, met een mediaan looptijd van 10,8 minuten.
+Bron: `results/category_access.csv`."
 
 **14. Wat toont de gevoeligheidsanalyse?**
-"Bij 4,0 km/h en 10 minuten daalt de gemiddelde score naar 6,4 en slechts 40% bereikt alle 7
-categorieën. Bij alle andere combinaties is het 7,0 en 100%. Bron: `results/sensitivity.csv`."
+"Bij 4,0 km/h en 10 minuten bereikt slechts 20,7% van de hexagonen alle categorieën. Bij
+5,0 km/h en 20 minuten is dat 58,1%. De tijdsdrempel heeft meer effect dan de loopsnelheid.
+Bron: `results/sensitivity.csv`."
 
 **15. Welke vergelijking zou je niet vertrouwen?**
 "Een directe vergelijking van een specifieke categorie tussen Gent en Eindhoven, als de
@@ -213,7 +215,7 @@ er slecht zijn."
 
 | Zwak punt | Hoe het te zeggen |
 |---|---|
-| Alleen fixture-data | "De pipeline is volledig gebouwd en getest, maar de Overpass API was onbereikbaar. Alle resultaten zijn van een test-graaf. De eigenaar kan echte data genereren met één commando." |
+| Gent op echte data, rest fixture | "Gent draait op echte OSM-data (38.691 nodes, 4.968 bestemmingen). Eindhoven en Leuven zijn nog fixture omdat de downloads laat zijn gestart (Overpass was 4+ uur onbereikbaar). De eigenaar kan met één commando de rest genereren." |
 | Beperkte bevolkingsdata | "Voor Eindhoven heb ik CBS-data (100 m-raster, 322.000 inwoners). Voor Gent en Leuven gebruik ik het aantal knooppunten als proxy omdat Statbel handmatig gedownload moet worden." |
 | OSM-volledigheid | "OpenStreetMap is niet compleet. Een missende bestemming ziet eruit als een echt gat. Ik benoem dit expliciet op de kaart en in de analyse." |
 | Eén loopsnelheid | "4,8 km/h is een gemiddelde. Ouderen, kinderen en mensen met een beperking lopen langzamer. De gevoeligheidsanalyse test 4,0 en 5,0 km/h." |
@@ -231,13 +233,13 @@ er slecht zijn."
 | H3-resolutie | 9 (~0,1 km²) | `config/parameters.yaml` |
 | Dijkstra-cutoff | 2000 m | `config/parameters.yaml` |
 | Buffer | 1500 m | `config/cities.yaml` |
-| Hexagonen (fixture) | 5 per stad | `results/summary.csv` |
-| Nodes (fixture) | 8 | `tests/fixture/conftest.py` |
-| Mean score (fixture) | 7,0 | `results/summary.csv` |
-| Share full score (fixture) | 100% | `results/summary.csv` |
-| Gevoeligheid: 4,0 km/h × 10 min | mean 6,4, full 40% | `results/sensitivity.csv` |
-| Mediaan education (fixture) | 9,0 min | `results/category_access.csv` |
-| Mediaan public_transport (fixture) | 2,5 min | `results/category_access.csv` |
+| Hexagonen Gent (echt) | 1.400 | `results/summary.csv` |
+| Nodes Gent (echt) | 38.691 | `results/snapshot.json` |
+| Mean score Gent (echt) | 4,85 | `results/summary.csv` |
+| Share full score Gent (echt) | 42,9% | `results/summary.csv` |
+| Gevoeligheid: 4,0 km/h × 10 min | mean 3,57, full 20,7% | `results/sensitivity.csv` |
+| Mediaan cultuur Gent (echt) | 10,8 min | `results/category_access.csv` |
+| Mediaan public_transport Gent (echt) | 3,8 min | `results/category_access.csv` |
 | Tests | 187 (99% coverage) | `pytest -q` |
 
 ---

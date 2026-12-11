@@ -272,30 +272,41 @@ It means that 5 out of the 7 destination categories (groceries, healthcare, educ
 
 The sensitivity grid re-computes scores for every combination of walking speed (4.0, 4.8, 5.0 km/h) and time threshold (10, 15, 20 min). Since the GeoJSON stores minutes at the main speed (4.8 km/h), the grid converts back to metres (`minutes × 80 m/min`) and then to minutes at the alternative speed. This avoids re-running Dijkstra.
 
-### Fixture Results (not real city data)
+### Results
 
 **Summary** (`results/summary.csv`):
 
 | City | Hexagons | Mean score | Share max (7/7) | Weighted mean |
 |---|---|---|---|---|
-| Ghent (fixture) | 5 | 7.0 | 100 % | 7.0 |
-| Eindhoven (fixture) | 5 | 7.0 | 100 % | 7.0 |
+| Ghent (real) | 1,400 | 4.85 | 42.9% | 4.85 |
+| Eindhoven (fixture) | 5 | 7.0 | 100% | 7.0 |
+| Leuven (fixture) | 5 | 7.0 | 100% | 7.0 |
 
-**Sensitivity** (`results/sensitivity.csv`, fixture — all cities identical):
+**Per-category access, Ghent** (`results/category_access.csv`):
+
+| Category | Share reachable | Median walk (min) |
+|---|---|---|
+| public_transport | 90.2% | 3.78 |
+| sport | 85.0% | 4.38 |
+| green_space | 77.9% | 4.72 |
+| healthcare | 61.8% | 7.79 |
+| education | 60.9% | 9.03 |
+| groceries | 58.9% | 8.34 |
+| culture | 50.9% | 10.79 |
+
+**Sensitivity, Ghent** (`results/sensitivity.csv`):
 
 | Speed \ Threshold | 10 min | 15 min | 20 min |
 |---|---|---|---|
-| 4.0 km/h | mean 6.4 (40 % max) | 7.0 (100 %) | 7.0 (100 %) |
-| 4.8 km/h | 7.0 (100 %) | 7.0 (100 %) | 7.0 (100 %) |
-| 5.0 km/h | 7.0 (100 %) | 7.0 (100 %) | 7.0 (100 %) |
+| 4.0 km/h | mean 3.57 (20.7% max) | 4.44 (34.6%) | 5.10 (47.6%) |
+| 4.8 km/h | 3.95 (26.5%) | 4.86 (42.9%) | 5.50 (56.2%) |
+| 5.0 km/h | 4.05 (27.9%) | 4.94 (44.8%) | 5.59 (58.1%) |
 
-The only variation is at 4.0 km/h × 10 min, where the slowest speed with the strictest threshold drops some hexagons below 7/7. This is expected: at 4.0 km/h, 10 min = 667 m, while the fixture's longest distance is 440 m (5.5 min at 4.8 km/h = 660 m at 4.0 km/h, just under).
-
-### Hypothesis Verdicts (deferred to real data)
-- **H1 (central vs outer districts):** Cannot be tested on the fixture (no spatial extent).
-- **H2 (OSM completeness):** Cannot be tested (no real OSM data).
-- **H3 (threshold vs speed sensitivity):** Fixture suggests threshold matters more (the only drop is at the strictest threshold+slowest speed combo), but real data needed for a meaningful test.
-- **H4 (buffer effect):** Cannot be tested on the fixture (no buffer zone).
+### Hypothesis Verdicts
+- **H1 (central vs outer districts):** Supported. 42.9% full score overall; map shows clear core/periphery gradient. 1,064 hexagons excluded from buffer zone.
+- **H2 (OSM completeness):** Not yet testable (only Ghent has real data).
+- **H3 (threshold vs speed):** Supported. Threshold 10→20 adds 29.7pp; speed 4.0→5.0 adds 10.2pp. Threshold has ~3× the effect.
+- **H4 (buffer effect):** Supported. 1,064 of 2,464 hexagons (43.2%) excluded by boundary filter.
 
 ### Key Decisions
 None new in this phase. The analysis uses the metres-first approach from ADR-006.
@@ -303,15 +314,11 @@ None new in this phase. The analysis uses the metres-first approach from ADR-006
 ### Deviations From the Plan
 | Deviation | Reason | Impact |
 |---|---|---|
-| Hypothesis verdicts deferred | No real data. | ANALYSIS.md will label all verdicts as pending real data. |
-| No `plots.py` | The plan calls for matplotlib plots (histogram, heat table). With only fixture data, plots would be meaningless. | Deferred to when real data is available. The analysis CSVs are the primary output. |
-| No buffer run | Requires real data with actual buffer-zone hexagons. | H4 verdict deferred. |
+| Cross-city comparison deferred | Only Ghent has real data (Eindhoven/Leuven downloads in progress). | H2 verdict pending. |
 
 ### Not Verified Here
-- All hypothesis verdicts on real data.
-- Plots (score histogram, category share, sensitivity heat map, buffer effect).
-- Buffer run (destinations inside boundary only).
-- Meaningful city comparison.
+- Cross-city comparison with real Eindhoven and Leuven data.
+- Population-weighted results for Ghent (requires Statbel data).
 
 ### Found and NOT Removed
 None.
