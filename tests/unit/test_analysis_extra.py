@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from fifteen.analysis import city_summary, gini, load_hex_df, sensitivity_grid
+from fifteen.analysis import city_summary, gini, load_hex_df, priority_areas, sensitivity_grid
 
 
 def test_gini_perfect_equality() -> None:
@@ -333,8 +333,13 @@ def test_city_summary_walkability_index() -> None:
         ]
     )
     cats = [
-        "groceries", "healthcare", "education", "green_space",
-        "public_transport", "culture", "sport",
+        "groceries",
+        "healthcare",
+        "education",
+        "green_space",
+        "public_transport",
+        "culture",
+        "sport",
     ]
     result = city_summary(df, cats, 4.8, 15.0)
     wi = result["walkability_index"]
@@ -452,6 +457,89 @@ def test_cmd_validate_failures(tmp_path: Path, capsys) -> None:  # type: ignore[
     out = capsys.readouterr().out
     assert "FAIL" in out
     assert "score 10 out of range" in out
+
+
+def test_priority_areas(tmp_path: Path, monkeypatch: object) -> None:
+    """priority_areas returns underserved hexagons sorted by score ascending."""
+    import fifteen.analysis as mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": "hex_full",
+                    "score": 2,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 5.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
+            },
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": "hex_desert",
+                    "score": 0,
+                    "min_groceries": 25.0,
+                    "min_healthcare": None,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.73, 51.06]},
+            },
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": "hex_mid",
+                    "score": 1,
+                    "min_groceries": 10.0,
+                    "min_healthcare": 20.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.74, 51.07]},
+            },
+        ],
+    }
+    (results / "test_hex.geojson").write_text(json.dumps(geojson))
+
+    areas = priority_areas("test", ["groceries", "healthcare"], threshold_min=15.0, top_n=5)
+    assert len(areas) == 2
+    assert areas[0]["h3"] == "hex_desert"
+    assert areas[0]["score"] == 0
+    assert areas[0]["missing_count"] == 2
+    assert areas[1]["h3"] == "hex_mid"
+    assert areas[1]["score"] == 1
+
+
+def test_priority_areas_excludes_full_score(tmp_path: Path, monkeypatch: object) -> None:
+    """priority_areas excludes hexagons with full score."""
+    import fifteen.analysis as mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": "hex_full",
+                    "score": 2,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 5.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
+            },
+        ],
+    }
+    (results / "test_hex.geojson").write_text(json.dumps(geojson))
+
+    areas = priority_areas("test", ["groceries", "healthcare"], threshold_min=15.0)
+    assert len(areas) == 0
 
 
 def test_cmd_stats_no_results(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]

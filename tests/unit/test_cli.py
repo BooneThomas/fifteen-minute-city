@@ -97,6 +97,15 @@ def test_validate_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-de
     mock.assert_called_once()
 
 
+def test_priorities_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=[{"h3": "abc", "score": 1}])
+    monkeypatch.setattr("fifteen.analysis.priority_areas", mock)
+    assert main(["priorities", "--city", "gent", "--top", "5"]) == 0
+    mock.assert_called_once()
+
+
 def test_whatif_dispatches_fixture(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     from unittest.mock import MagicMock
 

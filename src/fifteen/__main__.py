@@ -49,6 +49,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("stats", help="Print a quick summary of the latest results")
     sub.add_parser("validate", help="Validate result integrity")
 
+    pri = sub.add_parser("priorities", help="Show most underserved hexagons")
+    pri.add_argument("--city", choices=cities, default="gent", help="City to analyse")
+    pri.add_argument("--top", type=int, default=10, help="Number of areas to show")
+
     wi = sub.add_parser("what-if", help="What-if: add a hypothetical destination")
     wi.add_argument("--category", required=True, help="Category (e.g. education)")
     wi.add_argument("--lat", required=True, type=float, help="Latitude (WGS84)")
@@ -104,6 +108,18 @@ def main(argv: list[str] | None = None) -> int:
         from fifteen.analysis import cmd_validate
 
         return cmd_validate()
+    elif args.command == "priorities":
+        import json
+
+        from fifteen.analysis import priority_areas
+        from fifteen.config import load_config
+
+        config = load_config()
+        areas = priority_areas(
+            args.city, config.category_order, float(config.parameters.time_threshold_min), args.top
+        )
+        print(json.dumps(areas, indent=2))
+        return 0
     elif args.command == "what-if":
         import json
 

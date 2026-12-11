@@ -439,3 +439,43 @@ def cmd_validate() -> int:
     print(f"\n{'=' * 50}")
     print(f"  {checks_passed} passed, {checks_failed} failed")
     return 1 if checks_failed > 0 else 0
+
+
+def priority_areas(
+    city_key: str,
+    category_order: list[str],
+    threshold_min: float = 15.0,
+    top_n: int = 10,
+) -> list[dict[str, Any]]:
+    """Identify the most underserved hexagons that would benefit most from new facilities.
+
+    Returns up to *top_n* hexagons sorted by ascending score (worst first),
+    each with the list of missing categories and their current walking time.
+    """
+    df = load_hex_df(city_key)
+    if df.empty:
+        return []
+
+    results: list[dict[str, Any]] = []
+    for _, row in df.iterrows():
+        score = int(row.get("score", 0))
+        if score >= len(category_order):
+            continue
+        missing: list[dict[str, Any]] = []
+        for cat in category_order:
+            val = row.get(f"min_{cat}")
+            is_nan = isinstance(val, float) and math.isnan(val)
+            if val is None or is_nan or val > threshold_min:
+                mins = round(float(val), 1) if val is not None and not is_nan else None
+                missing.append({"category": cat, "min_minutes": mins})
+        results.append(
+            {
+                "h3": row.get("h3", ""),
+                "score": score,
+                "missing_count": len(missing),
+                "missing": missing,
+            }
+        )
+
+    results.sort(key=lambda r: (r["score"], -r["missing_count"]))
+    return results[:top_n]
