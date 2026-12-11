@@ -259,6 +259,65 @@ def plot_gap_heatmap(out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_walking_times_boxplot(out: Path) -> None:
+    """Boxplot of walking times per category for each city."""
+    cities = ["gent", "eindhoven", "leuven"]
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    categories = [
+        "groceries",
+        "healthcare",
+        "education",
+        "green_space",
+        "public_transport",
+        "culture",
+        "sport",
+    ]
+    cat_labels = [c.replace("_", " ").title() for c in categories]
+
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5), sharey=True)
+
+    for ax, city_key in zip(axes, cities, strict=False):
+        geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        if not geojson_path.exists():
+            ax.set_title(f"{names.get(city_key, city_key)} (no data)")
+            continue
+
+        with open(geojson_path) as f:
+            data = json.load(f)
+
+        box_data: list[list[float]] = []
+        for cat in categories:
+            col = f"min_{cat}"
+            vals = [
+                feat["properties"][col]
+                for feat in data["features"]
+                if feat["properties"].get(col) is not None
+            ]
+            box_data.append(vals)
+
+        bp = ax.boxplot(
+            box_data,
+            orientation="vertical",
+            patch_artist=True,
+            showfliers=False,
+            widths=0.6,
+        )
+        for patch in bp["boxes"]:
+            patch.set_facecolor("#0d6efd")
+            patch.set_alpha(0.5)
+
+        ax.axhline(y=15, color="red", linestyle="--", linewidth=0.8, alpha=0.7)
+        ax.set_xticklabels(cat_labels, rotation=45, ha="right", fontsize=8)
+        ax.set_title(names.get(city_key, city_key))
+
+    axes[0].set_ylabel("Walking time (minutes)")
+    fig.suptitle("Walking time distribution per category", fontsize=13)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -278,5 +337,6 @@ def generate_all_plots() -> int:
         PLOTS_DIR / "city_comparison.png",
     )
     plot_gap_heatmap(PLOTS_DIR / "gap_heatmap.png")
+    plot_walking_times_boxplot(PLOTS_DIR / "walking_times.png")
     logger.info("All plots generated")
     return 0

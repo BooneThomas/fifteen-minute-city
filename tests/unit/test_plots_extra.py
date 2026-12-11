@@ -146,6 +146,44 @@ def test_gap_heatmap_with_data(tmp_path: Path, monkeypatch: object) -> None:
     assert out.stat().st_size > 500
 
 
+def test_walking_times_boxplot(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "score": 5,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 12.0,
+                    "min_education": 8.0,
+                    "min_green_space": 2.0,
+                    "min_public_transport": 4.0,
+                    "min_culture": 15.0,
+                    "min_sport": 6.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [0, 0]},
+            }
+        ],
+    }
+    for city in ["gent", "eindhoven", "leuven"]:
+        (results / f"{city}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "boxplot.png"
+
+    from fifteen.plots import plot_walking_times_boxplot
+
+    plot_walking_times_boxplot(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 

@@ -181,6 +181,7 @@ class TestCSVConsistency:
             "sensitivity.png",
             "city_comparison.png",
             "gap_heatmap.png",
+            "walking_times.png",
         ]
         for name in expected:
             path = plots_dir / name
