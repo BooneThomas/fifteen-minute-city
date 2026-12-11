@@ -37,4 +37,6 @@ A retry script ran throughout the session (120s intervals), testing each endpoin
 
 A second download attempt (`--city all`) ran at 06:28–06:37 CET after the lock was released. The boundary for Gent was served from cache (already on disk), but the network download failed again: `overpass-api.de` connection refused (3 attempts), `kumi.systems` returned HTML error pages (3 attempts), `private.coffee` returned the same `open64` database error (3 attempts). Total: 9 attempts, all failed.
 
+A third download attempt started at ~06:38 CET. At ~06:49 CET, `overpass.kumi.systems` recovered and served the full Gent walking network (37,222 nodes, 96,490 edges) in 405 seconds. The download is now attempting destination queries. `overpass-api.de` remains connection-refused; kumi is intermittently serving data.
+
 The fallback order in `config/parameters.yaml` lists all three endpoints; the pipeline tries them in order with retries and backoff.
