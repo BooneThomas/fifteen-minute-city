@@ -42,3 +42,8 @@ A third download attempt started at ~06:38 CET. At ~06:49 CET, `overpass.kumi.sy
 At ~06:52 CET, a fourth endpoint was discovered: `maps.mail.ru/osm/tools/overpass/api` (8 slots available, data timestamp 2026-12-11T05:48:21Z). Test queries confirmed it serves both count and geometry data for the Gent study area. It was added as the first endpoint in `config/parameters.yaml` (ADR-011). A grocery destination test returned 473 features via osmnx's polygon query. Download of all cities queued behind the shared lock.
 
 The fallback order in `config/parameters.yaml` lists all four endpoints; the pipeline tries them in order with retries and backoff.
+
+**Final download status (07:30 CET):** All three cities successfully downloaded via the Mail.ru mirror:
+- Ghent: 38,691 nodes, 96,610 edges, 7 categories (06:05 UTC)
+- Eindhoven: 39,769 nodes, 109,430 edges, 7 categories (06:18 UTC)
+- Leuven: 16,369 nodes, 44,168 edges, 7 categories (06:26 UTC)
