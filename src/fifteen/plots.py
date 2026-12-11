@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import warnings
 from pathlib import Path
 from typing import Any
 
@@ -130,7 +131,9 @@ def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
     fig.suptitle("Sensitivity: mean score by speed × threshold", fontsize=13)
     if im is not None:
         fig.colorbar(im, ax=axes, label="Mean score", shrink=0.8)
-    fig.tight_layout()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        fig.tight_layout()
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     logger.info(kv(action="plot_saved", path=str(out)))
