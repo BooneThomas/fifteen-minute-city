@@ -69,7 +69,7 @@
 - [ ] Owner: Check the map on a laptop and a phone (all three cities, every layer, the 10/15/20 selector, the tooltip); take two screenshots for the README
 - [ ] Owner: Check CI on GitHub after first push
 - [ ] Owner: Run `python -m fifteen download --city all` when Overpass recovers, then `python -m fifteen run --city all && python -m fifteen analyse && python -m fifteen export-site` to generate real results
-- [ ] Owner: Review all 8 ADRs in `docs/OPEN_DECISIONS.md`
+- [ ] Owner: Review all 9 ADRs in `docs/OPEN_DECISIONS.md`
 
 ## Steps for real data
 
