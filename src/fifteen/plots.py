@@ -64,8 +64,9 @@ def plot_category_access(category_csv: Path, out: Path) -> None:
     categories = list(df["category"].unique())
     cities = list(df["city_key"].unique())
 
-    fig, ax = plt.subplots(figsize=(10, 5))
-    width = 0.35
+    fig, ax = plt.subplots(figsize=(12, 5))
+    n_cities = len(cities)
+    width = 0.8 / max(n_cities, 1)
     x = list(range(len(categories)))
 
     for i, city_key in enumerate(cities):
@@ -74,7 +75,7 @@ def plot_category_access(category_csv: Path, out: Path) -> None:
         for c in categories:
             match = city_data[city_data["category"] == c]
             shares.append(float(match["share_reachable"].iloc[0]) if len(match) > 0 else 0.0)
-        offset = (i - 0.5) * width
+        offset = (i - (n_cities - 1) / 2) * width
         bars = ax.bar([xi + offset for xi in x], shares, width, label=city_key.title())
         for bar, val in zip(bars, shares, strict=False):
             ax.text(
