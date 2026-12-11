@@ -203,14 +203,15 @@ matters ~3× more than walking speed in all three cities.
 
 Using `python -m fifteen what-if --city <city> --category <cat> --lat <lat> --lng <lng>`:
 
-| City | Bottleneck | Location tested | Hexagons improved | New access |
+| City | Category | Location tested | Hexagons improved | New access |
 |---|---|---|---|---|
 | Ghent | culture | (51.073, 3.632) — western Ghent | +23 | 713 → 736 / 1,400 |
 | Eindhoven | healthcare | (51.42, 5.47) — south Eindhoven | +3 | 521 → 524 / 907 |
-| Leuven | groceries | (50.877, 4.756) — east Leuven | +22 (culture) | 343 → 365 / 487 |
+| Leuven | groceries | (50.863, 4.655) — western Leuven | +21 | 328 → 349 / 487 |
+| Leuven | culture | (50.877, 4.756) — east Leuven | +22 | 343 → 365 / 487 |
 
-A single new culture venue in western Ghent would improve 23 hexagons (1.6% of the city).
-A new culture venue in eastern Leuven has a larger relative impact: 22 / 487 = 4.5%.
+A single new grocery store in western Leuven would improve 21 hexagons (4.3%).
+A culture venue in eastern Leuven has similar impact: +22 hexagons (4.5%).
 Eindhoven's healthcare gap is harder to close with a single facility — the gap is more dispersed.
 
 ---
