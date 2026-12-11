@@ -2,23 +2,24 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 06:50 CET
-- **What I just did:** Doc consistency fixes (test count 174→176, stale "both cities" comment in cities.yaml, outage timeline update), added snapshot export test for pipeline coverage.
-- **Next step:** Monitor Overpass. Continue polish. Finalize at 11:30 CET.
+- **Last update:** 2026-12-11 07:01 CET
+- **What I just did:** Added fixture export missing-column test (177 tests). Overpass kumi briefly returned valid data at 05:55 CET but went back to 500 by 06:00. Download queued (PID 179745) waiting for heavy-jobs lock held by vector-search sweep.
+- **Next step:** Monitor lock/Overpass. Continue polish. Finalize at 11:30 CET.
 - **Open problems:**
-  - Overpass API down on all endpoints since session start (02:39 CET). retry_v3.sh running (PID 158269, 22+ attempts).
+  - Overpass API intermittent — kumi worked briefly at 05:55 CET, back to 500 by 06:00
+  - Download PID 179745 waiting for /tmp/heavy-jobs.lock (held by vector-search sweep PID 162645, 40+ min)
   - PAT lacks workflow scope (owner task)
   - All results are fixture data (8-node hand-made graph, 5 hexagons, identical for all 3 cities)
-- **Background jobs:** retry_v3.sh (PID 158269, 120s intervals), monitor task bv4o5uaq4
+- **Background jobs:** download queue PID 179745 (waiting for lock), monitor bp1oe0q2f
 - **Git status:** Clean. Everything pushed.
-- **Test count:** 176 passed, 91% coverage
-- **Last push:** 70e8ebb at 06:50 CET
-- **Total commits:** 92
+- **Test count:** 177 passed, 91% coverage
+- **Last push:** ce46e11 at 07:00 CET
+- **Total commits:** 95
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
 - [x] Optional X1 (population), X2 (bike config), X3 (Leuven), X5 (what-if) done
-- [x] 176 tests, 91% coverage, ruff/mypy strict clean
+- [x] 177 tests, 91% coverage, ruff/mypy strict clean
 - [x] reproduce.sh --fixture passes
 - [x] All docs reference 3 cities consistently
 - [x] Glossary: 33 terms
