@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>15-Minute City: Ghent, Eindhoven and Leuven</title>
   <meta name="description" content="Interactive map showing 15-minute walking access to everyday destinations in Ghent, Eindhoven and Leuven, built from OpenStreetMap data.">
+  <meta name="theme-color" content="#f8f9fa">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,7 +30,7 @@
 
       <div class="control-group">
         <label for="layer-select">Layer</label>
-        <select id="layer-select">
+        <select id="layer-select" aria-label="Map layer">
           <option value="score">Score (0–7 categories)</option>
           <option value="groceries">Minutes to Groceries</option>
           <option value="healthcare">Minutes to Healthcare</option>
@@ -43,7 +44,7 @@
 
       <div class="control-group">
         <label for="threshold-select">Threshold: <span id="threshold-label">15</span> min</label>
-        <select id="threshold-select">
+        <select id="threshold-select" aria-label="Time threshold">
           <option value="10">10 min</option>
           <option value="15" selected>15 min</option>
           <option value="20">20 min</option>
@@ -52,7 +53,7 @@
 
       <div class="control-group">
         <label for="opacity-slider">Opacity: <span id="opacity-label">70</span>%</label>
-        <input type="range" id="opacity-slider" min="10" max="100" value="70">
+        <input type="range" id="opacity-slider" min="10" max="100" value="70" aria-label="Layer opacity">
       </div>
     </div>
 
