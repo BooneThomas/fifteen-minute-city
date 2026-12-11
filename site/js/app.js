@@ -69,6 +69,7 @@
       .then(function (json) {
         state.summary = json;
         updateSummaryTable();
+        updateCategoryTable();
       })
       .catch(function (err) { console.error('Failed to load summary:', err); });
   }
@@ -197,6 +198,29 @@
     var val = city.pop_weighted_mean_score;
     if (val === undefined || val === null) return '—';
     return val.toFixed(2);
+  }
+
+  function updateCategoryTable() {
+    var body = document.getElementById('category-body');
+    if (!state.summary || !state.summary.cities) { body.innerHTML = ''; return; }
+
+    var cats = [
+      ['groceries', 'Groceries'], ['healthcare', 'Healthcare'],
+      ['education', 'Education'], ['green_space', 'Green space'],
+      ['public_transport', 'Transit'], ['culture', 'Culture'],
+      ['sport', 'Sport'],
+    ];
+    var cities = ['gent', 'eindhoven', 'leuven'];
+
+    body.innerHTML = cats.map(function (cat) {
+      var cells = cities.map(function (ck) {
+        var city = state.summary.cities[ck] || {};
+        if (!city.categories || !city.categories[cat[0]]) return '<td>—</td>';
+        var share = city.categories[cat[0]].share_reachable;
+        return '<td>' + (share * 100).toFixed(0) + '%</td>';
+      }).join('');
+      return '<tr><td>' + cat[1] + '</td>' + cells + '</tr>';
+    }).join('');
   }
 
   function bottleneck(city) {
