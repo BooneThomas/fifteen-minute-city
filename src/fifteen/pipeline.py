@@ -177,11 +177,140 @@ def cmd_run(city: str, offline: bool, fixture: bool) -> int:
 
 
 def _run_fixture(config: AppConfig) -> int:
-    """Run the pipeline on the hand-made fixture."""
+    """Run the pipeline on the hand-made fixture graph.
+
+    Builds an 8-node graph with destinations at known positions, runs
+    Dijkstra, aggregates to H3, scores, and writes GeoJSON labelled
+    as fixture data. The output lets the map site work before real
+    OSM data is available.
+    """
+    import h3 as h3mod
+
     logger.info("Running on fixture data")
-    # Fixture is handled in tests; here we just confirm it works
-    logger.info("Fixture run completed successfully")
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    graph = _build_fixture_graph()
+    categories = config.category_order
+    params = config.parameters
+
+    # Destinations: place at least one per category at specific nodes
+    dest_map: dict[str, set[int]] = {
+        "groceries": {2},
+        "healthcare": {4},
+        "education": {6},
+        "green_space": {1},
+        "public_transport": {3, 5},
+        "culture": {8},
+        "sport": {7},
+    }
+
+    all_distances: dict[str, dict[int, float]] = {}
+    for cat_key in categories:
+        sources = dest_map.get(cat_key, set())
+        distances = nearest_distance_m(graph, sources, cutoff_m=float(params.cutoff_m))
+        all_distances[cat_key] = distances
+
+    from fifteen.hexes import aggregate_distances, assign_h3, compute_scores
+
+    node_h3 = assign_h3(graph, params.h3_resolution)
+    hex_df = aggregate_distances(node_h3, all_distances, categories)
+    hex_df = compute_scores(
+        hex_df,
+        categories,
+        speed_kmh=params.walking_speed_kmh,
+        threshold_min=float(params.time_threshold_min),
+    )
+
+    from fifteen.hexes import add_residential_weight
+
+    hex_df = add_residential_weight(hex_df)
+
+    # Export as GeoJSON for the "fixture" city
+    _export_fixture_geojson(hex_df, config, h3mod)
+    logger.info(kv(action="fixture_done", hexagons=len(hex_df)))
     return 0
+
+
+def _build_fixture_graph() -> Any:
+    """Build the 8-node hand-made fixture graph (same as tests)."""
+    import networkx as nx
+
+    g = nx.Graph()
+    nodes = {
+        1: {"x": 0, "y": 0, "lat": 51.0500, "lon": 3.7200},
+        2: {"x": 80, "y": 0, "lat": 51.0500, "lon": 3.7211},
+        3: {"x": 240, "y": 0, "lat": 51.0500, "lon": 3.7234},
+        4: {"x": 480, "y": 0, "lat": 51.0500, "lon": 3.7268},
+        5: {"x": 0, "y": -120, "lat": 51.0489, "lon": 3.7200},
+        6: {"x": 160, "y": -120, "lat": 51.0489, "lon": 3.7223},
+        7: {"x": 240, "y": -200, "lat": 51.0482, "lon": 3.7234},
+        8: {"x": 320, "y": -200, "lat": 51.0482, "lon": 3.7246},
+    }
+    for nid, attrs in nodes.items():
+        g.add_node(nid, **attrs)
+
+    for u, v, length in [
+        (1, 2, 80),
+        (2, 3, 160),
+        (3, 4, 240),
+        (1, 5, 120),
+        (5, 6, 160),
+        (3, 7, 200),
+        (7, 8, 80),
+    ]:
+        g.add_edge(u, v, length=length)
+    return g
+
+
+def _export_fixture_geojson(hex_df: pd.DataFrame, config: AppConfig, h3mod: Any) -> None:
+    """Write fixture GeoJSON for each configured city key (labelled as fixture)."""
+    features = []
+    for _, row in hex_df.iterrows():
+        boundary = h3mod.cell_to_boundary(row["h3"])
+        coords = [(lng, lat) for lat, lng in boundary]
+        coords.append(coords[0])
+
+        props: dict[str, Any] = {
+            "h3": row["h3"],
+            "score": int(row["score"]),
+            "n_nodes": int(row["n_nodes"]),
+            "weight_area": round(float(row["weight_area"]), 6),
+            "weight_residential": round(float(row["weight_residential"]), 6),
+        }
+        for cat_key in config.category_order:
+            min_col = f"min_{cat_key}"
+            if min_col in row and row[min_col] is not None:
+                val = float(row[min_col])
+                props[min_col] = round(val, 2) if not math.isnan(val) else None
+            else:
+                props[min_col] = None
+
+        feature = {
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[(round(x, 5), round(y, 5)) for x, y in coords]],
+            },
+            "properties": props,
+        }
+        features.append(feature)
+
+    features.sort(key=lambda f: str(f["properties"]["h3"]))  # type: ignore[index]
+
+    geojson: dict[str, Any] = {
+        "type": "FeatureCollection",
+        "attribution": (
+            "FIXTURE DATA — not a real city. Data: OpenStreetMap contributors (ODbL 1.0)"
+        ),
+        "fixture": True,
+        "features": features,
+    }
+
+    # Write as both cities (so the map shows something for each tab)
+    for city_key in sorted(config.cities.keys()):
+        path = RESULTS_DIR / f"{city_key}_hex.geojson"
+        path.write_text(json.dumps(geojson, separators=(",", ":"), sort_keys=False) + "\n")
+        logger.info(kv(action="fixture_geojson_exported", city=city_key, hexagons=len(features)))
 
 
 def _export_city_geojson(city: CityConfig, hex_df: pd.DataFrame, config: AppConfig) -> None:

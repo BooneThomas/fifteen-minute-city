@@ -6,8 +6,6 @@ H3 assignment, aggregation, scoring, and boundary filtering.
 
 from __future__ import annotations
 
-import math
-
 from fifteen.access import nearest_distance_m
 from fifteen.hexes import aggregate_distances, assign_h3, compute_scores
 
@@ -57,7 +55,7 @@ def test_scoring_with_tight_threshold(fixture_graph) -> None:  # type: ignore[no
     scored = compute_scores(df, ["groceries"], speed_kmh=4.8, threshold_min=2)
 
     # Nodes 1 (80m=1min), 2 (0m), 3 (160m=2min) are within 2 min
-    # Nodes 4 (400m=5min), 5 (200m=2.5min), 6 (360m=4.5min), 7 (360m=4.5min), 8 (440m=5.5min) are not
+    # Nodes 4–8 are farther than 2 min
     # But H3 groups nodes together, so the result depends on grouping
     assert any(scored["score"] == 0)  # at least some hex is not reachable
 
