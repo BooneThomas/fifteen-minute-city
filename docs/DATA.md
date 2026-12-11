@@ -23,21 +23,20 @@ Leuven boundaries were not downloaded. The pipeline results use the fixture grap
 
 ## Walking network
 
-### Ghent (real, partially downloaded)
+### Ghent (real, with 1,500 m buffer)
 
 | Metric | Value |
 |---|---|
-| Nodes | 27,174 |
-| Edges (directed) | 71,300 |
-| Edges (undirected) | 35,650 |
-| Total network length | 1,891.3 km |
+| Nodes | 37,222 |
+| Edges (directed) | 96,490 |
+| Edges (undirected) | 48,513 |
+| Total network length | 2,973.3 km |
 | Largest component | 100% (1 component) |
-| H3 hexagons (res 9) | 1,344 |
-| Avg nodes per hexagon | 20.2 |
 | Network type | `walk` (osmnx) |
 
-Source: `data/gent_network.graphml` (downloaded before the Overpass outage).
-Destinations were not downloaded, so the full pipeline could not run on real data.
+Source: `data/gent_network.graphml` (downloaded via `overpass.kumi.systems` at ~06:49 CET,
+405 s download time). Includes 1,500 m buffer around city boundary.
+Destination downloads in progress.
 
 ### Fixture graph (used for pipeline results)
 
