@@ -106,7 +106,7 @@ def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
 
     df = pd.read_csv(sensitivity_csv)
 
-    fig, axes = plt.subplots(1, 3, figsize=(16, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(18, 4))
     cities = list(df["city_key"].unique())
     names: dict[str, str] = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
 
@@ -130,11 +130,12 @@ def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
                 ax.text(j, i, f"{pivot.values[i, j]:.1f}", ha="center", va="center", fontsize=9)
 
     fig.suptitle("Sensitivity: mean score by speed × threshold", fontsize=13)
-    if im is not None:
-        fig.colorbar(im, ax=axes, label="Mean score", shrink=0.8)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UserWarning)
-        fig.tight_layout()
+        fig.tight_layout(rect=[0, 0, 0.92, 0.95])
+    if im is not None:
+        cbar_ax = fig.add_axes([0.93, 0.15, 0.015, 0.65])
+        fig.colorbar(im, cax=cbar_ax, label="Mean score")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     logger.info(kv(action="plot_saved", path=str(out)))
