@@ -186,3 +186,31 @@ def test_dedupe_single_item() -> None:
     )
     result = dedupe_destinations(gdf, dedupe_m=30.0, crs="EPSG:32631")
     assert len(result) == 1
+
+
+def test_dedupe_removes_close_points() -> None:
+    """Points within dedupe_m of each other are removed; skip already-removed."""
+    from fifteen.osm import dedupe_destinations
+
+    gdf = gpd.GeoDataFrame(
+        {"category": ["pt"] * 4},
+        geometry=[
+            Point(3.72, 51.05),
+            Point(3.72001, 51.05),
+            Point(3.75, 51.08),
+            Point(3.72002, 51.05),
+        ],
+        crs="EPSG:4326",
+    )
+    result = dedupe_destinations(gdf, dedupe_m=30.0, crs="EPSG:32631")
+    assert len(result) == 2
+
+
+def test_process_destinations_all_unsupported_geometry() -> None:
+    """GeoDataFrame with only unsupported geometry types returns empty."""
+    from shapely.geometry import MultiPoint
+
+    mp = MultiPoint([(3.72, 51.05), (3.73, 51.06)])
+    gdf = gpd.GeoDataFrame(geometry=[mp], crs="EPSG:4326")
+    result = process_destinations(gdf, "sport", GEOM_CONFIG)
+    assert len(result) == 0
