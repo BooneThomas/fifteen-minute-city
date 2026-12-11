@@ -9,6 +9,7 @@
   var CITIES = {
     gent: { lat: 51.054, lng: 3.7174, zoom: 13, name: 'Ghent' },
     eindhoven: { lat: 51.4416, lng: 5.4697, zoom: 13, name: 'Eindhoven' },
+    leuven: { lat: 50.8798, lng: 4.7005, zoom: 13, name: 'Leuven' },
   };
 
   // Base path for data files (works under /fifteen-minute-city/ on GitHub Pages)
@@ -167,15 +168,16 @@
 
     var gent = state.summary.cities.gent || {};
     var eindhoven = state.summary.cities.eindhoven || {};
+    var leuven = state.summary.cities.leuven || {};
 
     var rows = [
-      ['Hexagons', gent.n_hex || '—', eindhoven.n_hex || '—'],
-      ['Mean score', gent.mean_score || '—', eindhoven.mean_score || '—'],
-      ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score)],
+      ['Hexagons', gent.n_hex || '—', eindhoven.n_hex || '—', leuven.n_hex || '—'],
+      ['Mean score', gent.mean_score || '—', eindhoven.mean_score || '—', leuven.mean_score || '—'],
+      ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score), pct(leuven.share_max_score)],
     ];
 
     body.innerHTML = rows.map(function (r) {
-      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
     }).join('');
   }
 

@@ -15,3 +15,10 @@ cities:
     country: NL
     crs: "EPSG:32631"
     buffer_m: 1500
+
+  leuven:
+    name: Leuven
+    osm_query: "Leuven, Vlaams-Brabant, Belgium"
+    country: BE
+    crs: "EPSG:32631"
+    buffer_m: 1500

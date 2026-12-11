@@ -15,9 +15,10 @@ if TYPE_CHECKING:
 
 def test_load_config_succeeds(app_config):  # type: ignore[no-untyped-def]
     """The real config files load without errors."""
-    assert len(app_config.cities) == 2
+    assert len(app_config.cities) >= 2
     assert "gent" in app_config.cities
     assert "eindhoven" in app_config.cities
+    assert "leuven" in app_config.cities
 
 
 def test_config_cities_have_required_fields(app_config):  # type: ignore[no-untyped-def]

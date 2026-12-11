@@ -8,22 +8,34 @@ import sys
 from fifteen import __version__
 
 
+def _city_keys() -> list[str]:
+    """Get available city keys from config (lazy to avoid import overhead)."""
+    try:
+        from fifteen.config import load_config
+
+        return sorted(load_config().cities.keys())
+    except Exception:
+        return ["gent", "eindhoven", "leuven"]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="fifteen",
-        description="15-minute city walking access analysis for Ghent and Eindhoven.",
+        description="15-minute city walking access analysis.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command")
 
+    cities = _city_keys() + ["all"]
+
     dl = sub.add_parser("download", help="Download OSM data for a city")
-    dl.add_argument("--city", required=True, choices=["gent", "eindhoven", "all"])
+    dl.add_argument("--city", required=True, choices=cities)
 
     insp = sub.add_parser("inspect", help="Print data card numbers")
-    insp.add_argument("--city", required=True, choices=["gent", "eindhoven", "all"])
+    insp.add_argument("--city", required=True, choices=cities)
 
     run = sub.add_parser("run", help="Run the accessibility pipeline")
-    run.add_argument("--city", choices=["gent", "eindhoven", "all"], default="all")
+    run.add_argument("--city", choices=cities, default="all")
     run.add_argument("--offline", action="store_true", help="Refuse to download; use cache only")
     run.add_argument("--fixture", action="store_true", help="Run on the hand-made fixture")
 
