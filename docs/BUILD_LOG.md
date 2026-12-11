@@ -691,10 +691,13 @@ Implemented `whatif.py` (136 lines) for hypothetical destination analysis:
 
 2 fixture-based tests: `test_whatif_fixture_runs`, `test_whatif_fixture_nearest_node`. Plus 4 edge-case tests added later: empty features, no nearest node, sources not in graph, missing GeoJSON.
 
+### Real Data Results
+
+Adding a culture venue at (51.073, 3.632) in Ghent: 23 hexagons improved (713 → 736 with culture access, out of 1,400 total). This is a western area of Ghent where culture was the missing category.
+
 ### Not Verified Here
 
-- What-if on real city data (what-if uses fixture graph; real graph would need re-downloading with what-if destinations).
-- Impact magnitude on real hexagon counts
+- What-if for Eindhoven and Leuven (works technically; not demonstrated here).
 
 ### Owner Check — 5 Questions
 
