@@ -1,0 +1,34 @@
+# Environment
+
+Recorded during Phase 0 on 2026-12-11.
+
+## Hardware
+
+| Property | Value |
+|---|---|
+| CPU cores | 2 |
+| Architecture | aarch64 |
+| RAM | 7.6 GiB |
+| Disk total | 100 GB |
+| Disk available | ~92 GB |
+| Shared with | Another build on the same VM |
+
+## Software
+
+| Property | Value |
+|---|---|
+| OS | Amazon Linux 2023 |
+| Python | 3.12.16 (installed via uv) |
+| Package manager | uv (for venv and installs) |
+| Default Python | 3.9.25 (too old; not used) |
+
+## Endpoint Reachability (2026-12-11 03:12 CET)
+
+| Endpoint | Status | Response time |
+|---|---|---|
+| `https://overpass-api.de/api/status` | 200 | 0.38 s |
+| `https://overpass.kumi.systems/api/status` | 500 | 0.66 s |
+| `https://overpass.private.coffee/api/status` | 500 | 0.32 s |
+| `https://nominatim.openstreetmap.org/status` | 200 | 0.06 s |
+
+Only `overpass-api.de` is available. The fallback order in `config/parameters.yaml` lists all three; the pipeline tries them in order with retries and backoff. If all fail, the fixture fallback procedure from §4.4 of the plan applies.
