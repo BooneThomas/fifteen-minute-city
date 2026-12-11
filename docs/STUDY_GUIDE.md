@@ -438,7 +438,8 @@ kunnen worden naar:
 - **Groei-scenario's**: als er nieuwe wijken komen, waar moeten voorzieningen staan?
   (optionele fase X5: what-if analyse)
 - **Vergelijking met andere Brainport-steden**: Helmond, Tilburg, Veldhoven — via
-  `config/cities.yaml` zonder code te veranderen.
+  `config/cities.yaml` zonder code te veranderen. (Leuven is al toegevoegd als derde stad
+  met alleen 6 regels YAML — zie ADR-009.)
 
 ### Wat dit project laat zien aan een werkgever
 
