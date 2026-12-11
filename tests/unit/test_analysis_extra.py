@@ -8,7 +8,14 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from fifteen.analysis import city_summary, gini, load_hex_df, priority_areas, sensitivity_grid
+from fifteen.analysis import (
+    city_summary,
+    gini,
+    load_hex_df,
+    morans_i,
+    priority_areas,
+    sensitivity_grid,
+)
 
 
 def test_gini_perfect_equality() -> None:
@@ -557,3 +564,41 @@ def test_cmd_stats_no_results(tmp_path: Path, capsys) -> None:  # type: ignore[n
     assert ret == 1
     out = capsys.readouterr().out
     assert "No results" in out
+
+
+def test_morans_i_clustered() -> None:
+    """Moran's I should be positive for spatially clustered scores."""
+    import h3
+
+    centre = h3.latlng_to_cell(51.05, 3.72, 9)
+    ring1 = list(h3.grid_ring(centre, 1))
+    ring2 = list(h3.grid_ring(centre, 2))
+
+    rows = []
+    rows.append({"h3": centre, "score": 7})
+    for cell in ring1:
+        rows.append({"h3": cell, "score": 7})
+    for cell in ring2:
+        rows.append({"h3": cell, "score": 1})
+
+    df = pd.DataFrame(rows)
+    mi = morans_i(df)
+    assert mi is not None
+    assert mi > 0
+
+
+def test_morans_i_too_few() -> None:
+    """Moran's I returns None for fewer than 4 hexagons."""
+    df = pd.DataFrame(
+        [
+            {"h3": "abc", "score": 5},
+            {"h3": "def", "score": 3},
+        ]
+    )
+    assert morans_i(df) is None
+
+
+def test_morans_i_no_h3_column() -> None:
+    """Moran's I returns None when h3 column is missing."""
+    df = pd.DataFrame([{"score": 5}, {"score": 3}, {"score": 7}, {"score": 1}])
+    assert morans_i(df) is None

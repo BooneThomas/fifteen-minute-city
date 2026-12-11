@@ -772,6 +772,22 @@ New metric: split hexagons into inner (above-median node density) and outer halv
 - **Data snapshot table**: shows node count, destination count, and download timestamp per city.
 - **P10/P90 and inner/outer rows** in summary table.
 
-### Final test count
+### Score impact in what-if analysis
 
-293 tests (218 unit + 75 data), 99% coverage. pipeline.py and export.py at 100%. Only 22 uncovered lines across the entire codebase.
+What-if output now includes `old_mean_score`, `new_mean_score`, and `delta_mean_score` — shows how placing a hypothetical destination shifts the city's overall mean score.
+
+### Priority areas analysis
+
+New `priority_areas()` function and `python -m fifteen priorities --city gent` CLI command. Ranks the most underserved hexagons by ascending score and descending missing-category count — useful for urban planners to identify where new facilities would have the greatest impact.
+
+### Access profile
+
+New `access_profile()` function and `plot_access_profile()` plot showing how full-access share grows with increasing time threshold (5–30 min). Leuven reaches 89.1% at 25 min; curves flatten after 25 min (remaining hexagons lack a category entirely). Data also exported to site summary.json and rendered as a canvas chart in the map sidebar.
+
+### Score distribution chart
+
+Mini bar chart in the map sidebar shows hexagon count per score level (0–7). Updates dynamically when city or threshold changes.
+
+### Current test count
+
+208 unit + 75 data = 283 tests, 99.3% coverage. 9 plots, 41 glossary terms, 26 study guide questions.

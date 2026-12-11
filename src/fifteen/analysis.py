@@ -137,6 +137,11 @@ def city_summary(
             score_data["inner_mean_score"] = round(float(inner.mean()), 2)
             score_data["outer_mean_score"] = round(float(outer.mean()), 2)
 
+    # Spatial autocorrelation
+    mi = morans_i(df)
+    if mi is not None:
+        score_data["morans_i"] = mi
+
     # Gap analysis: for non-full-score hexagons, which categories are missing?
     gap_df = df[scores < n_cats]
     if len(gap_df) > 0:
@@ -349,6 +354,9 @@ def cmd_stats() -> int:
         outer = summary.get("outer_mean_score")
         if inner is not None and outer is not None:
             print(f"  Centre vs periphery ({city_key}): {inner:.2f} vs {outer:.2f}")
+        mi = summary.get("morans_i")
+        if mi is not None:
+            print(f"  Moran's I ({city_key}): {mi:.4f} (spatial clustering)")
 
     print(f"\n  Source: {summary_path}")
     return 0
@@ -520,3 +528,47 @@ def access_profile(
             }
         )
     return rows
+
+
+def morans_i(df: pd.DataFrame) -> float | None:
+    """Compute Moran's I spatial autocorrelation for hexagon scores.
+
+    Uses H3 grid_disk(1) neighbours as the spatial weight matrix.
+    Returns a value between -1 (dispersed) and +1 (clustered), with
+    0 indicating random spatial arrangement. Returns None if fewer
+    than 4 hexagons or no H3 column.
+    """
+    import h3
+
+    if "h3" not in df.columns or len(df) < 4:
+        return None
+
+    scores = df["score"].to_numpy(dtype=float)
+    h3_ids = df["h3"].tolist()
+    mean = float(scores.mean())
+    n = len(scores)
+
+    h3_to_idx: dict[str, int] = {h: i for i, h in enumerate(h3_ids)}
+
+    numerator = 0.0
+    denominator = 0.0
+    total_w = 0.0
+
+    for i in range(n):
+        denominator += (scores[i] - mean) ** 2
+        try:
+            neighbours = h3.grid_disk(h3_ids[i], 1)
+        except Exception:
+            continue
+        for nb in neighbours:
+            if nb == h3_ids[i]:
+                continue
+            j = h3_to_idx.get(nb)
+            if j is not None:
+                numerator += (scores[i] - mean) * (scores[j] - mean)
+                total_w += 1.0
+
+    if denominator == 0 or total_w == 0:
+        return None
+
+    return round(float(n / total_w * numerator / denominator), 4)

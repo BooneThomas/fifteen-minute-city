@@ -350,6 +350,28 @@ See `results/plots/access_profile.png`.
 
 Source: computed from `results/<city>_hex.geojson` using `analysis.access_profile()`.
 
+### 4.10 Spatial autocorrelation: Moran's I
+
+Moran's I measures whether scores are spatially clustered (+1 = clustered, 0 = random,
+−1 = dispersed). Values are computed using H3 ring-1 neighbours as the spatial weight
+matrix.
+
+| City | Moran's I |
+|------|-----------|
+| Ghent | 0.7403 |
+| Eindhoven | 0.7029 |
+| Leuven | 0.7203 |
+
+All three cities show strong positive spatial autocorrelation (I > 0.7): low-score
+hexagons cluster near other low-score hexagons. This means underserved areas form
+contiguous zones rather than being scattered — a finding that supports targeted
+investment in specific neighbourhoods rather than city-wide interventions.
+
+Ghent has the strongest clustering (0.7403), consistent with its steeper
+centre–periphery gradient (§4.6).
+
+Source: `results/summary.csv`, column `morans_i`.
+
 ---
 
 ## 5. Limitations
