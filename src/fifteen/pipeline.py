@@ -105,8 +105,7 @@ def run_city(
     # Save per-node distances
     _save_distances(city, all_distances, graph_prepared)
 
-    # Assign H3 cells — need WGS84 coordinates
-    # osmnx projected graphs still have lat/lon as node attributes
+    # Assign H3 cells (uses lat/lon stored by prepare_network)
     node_h3 = assign_h3(graph_prepared, params.h3_resolution)
 
     # Aggregate to hexagons
