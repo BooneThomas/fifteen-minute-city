@@ -101,8 +101,12 @@ sampled along their boundary every 50 m, increasing the count for categories
 with large geometries (education, green_space, sport). Public transport count
 decreases because duplicate stops at the same node are merged.
 
-**Density per km²** (Ghent, 157.64 km²): groceries 3.0, healthcare 2.0,
-education 1.5, green_space 4.2, public_transport 11.0, culture 1.1, sport 8.7.
+**Density per km²:**
+- Ghent (157.64 km²): groceries 3.0, healthcare 2.0, education 1.5, green_space 4.2, public_transport 11.0, culture 1.1, sport 8.7.
+- Eindhoven (89.36 km²): groceries 2.2, healthcare 1.0, education 1.9, green_space 7.2, public_transport 8.5, culture 1.4, sport 8.2.
+- Leuven (57.49 km²): groceries 3.0, healthcare 2.5, education 1.8, green_space 6.6, public_transport 12.1, culture 2.0, sport 16.7.
+
+Leuven's high sport density (16.7/km²) reflects its compact university-city layout. Eindhoven has notably low healthcare density (1.0/km²), consistent with its healthcare bottleneck (57.4% reachable).
 
 ### Tag values
 
