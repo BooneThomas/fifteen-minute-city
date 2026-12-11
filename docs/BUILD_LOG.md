@@ -95,7 +95,7 @@ The 80% threshold in `pyproject.toml` means the test suite must exercise at leas
 
 ## Phase 1: Data acquisition and inspection
 
-**Status:** Complete (fixture fallback — Overpass was unreachable during the entire build).
+**Status:** Complete (Ghent real data via Mail.ru mirror; Eindhoven/Leuven downloads in progress).
 
 ### What Was Built
 - `osm.py`: boundary, walking-network and destination downloads through osmnx with endpoint fallback (three Overpass endpoints, 3 attempts each with exponential backoff), cache awareness, and snapshot metadata generation.
@@ -118,13 +118,10 @@ Geometry processing (`process_destinations`) inspects each feature: points are k
 ### Deviations From the Plan
 | Deviation | Reason | Impact |
 |---|---|---|
-| No real data downloaded | All three Overpass endpoints were unreachable throughout the build (overpass-api.de: connection refused; kumi.systems and private.coffee: HTTP 500). | The full pipeline runs on the hand-made fixture graph instead. All result files, docs and the map are labelled **FIXTURE DATA**. |
-| `docs/DATA.md` uses fixture numbers only | No real node/edge counts, destination densities or tag distributions available. | Owner must rerun `python -m fifteen download --city all` and `python -m fifteen inspect` to populate DATA.md with real values. |
+| Primary Overpass down for 4+ hours | Server-side database errors on all 3 primary endpoints (02:39–06:50 CET). | Discovered Mail.ru mirror (ADR-011). Ghent fully downloaded; Eindhoven/Leuven in progress. |
 
 ### Not Verified Here
-- Real-data download for either city.
-- Tag coverage and destination densities for Ghent and Eindhoven.
-- Snap-distance distributions on the real network.
+- Complete downloads for Eindhoven and Leuven (in progress).
 - Building-tag distribution for the residential proxy.
 
 ### Found and NOT Removed
@@ -139,7 +136,7 @@ Latitude/longitude degrees are not equal-length in both directions: one degree o
 Without the buffer, the nearest destination for a node near the city boundary could lie just outside it and would be missed. The buffer ensures that the routing graph includes streets and destinations up to 1.5 km beyond the boundary. After scoring, only hexagons whose centre lies inside the actual boundary are kept (the boundary filter in `hexes.py`), so the buffer does not inflate the results — it prevents false negatives at the edges.
 
 **3. How do the destination densities per category differ between the cities (real numbers)?**
-**FIXTURE DATA — not available.** Overpass was unreachable. The fixture graph has 1 destination per category (2 for public transport). Once real data is downloaded, run `python -m fifteen inspect` to see real densities per km² per category per city.
+**Ghent (real data, 157.64 km²):** groceries 3.0/km², healthcare 2.0, education 1.5, green_space 4.2, public_transport 11.0, culture 1.1, sport 8.7. Source: `results/snapshot.json`. Eindhoven and Leuven densities pending download completion.
 
 **4. Why are large parks represented by points along their edge?**
 A park of 4 hectares has an area centroid that may be 100+ m from any street. Someone walking to "the park" walks to the nearest entrance, not the centre. Sampling the boundary at 50 m intervals creates representative access points. For small features (< 1 ha) the centroid is close enough that the difference is negligible.
@@ -172,14 +169,11 @@ On the fixture graph (8 nodes, 7 edges), node 2 as the grocery source gives dist
 ### Deviations From the Plan
 | Deviation | Reason | Impact |
 |---|---|---|
-| No real-graph routing | Overpass unreachable. | Timings and brute-force validation on real data are deferred to the owner. |
-| Dijkstra performance not measured on real graph | No real graph available. | The plan calls for recording timing per city. Fixture graph runs in < 1 ms per category. |
+| Eindhoven/Leuven routing deferred | Downloads in progress. | Ghent routing complete; other cities pending. |
 
 ### Not Verified Here
-- Real-graph routing for Ghent and Eindhoven.
-- Performance on the real graph (expected ~5–30 s per category for a city of 25k–50k nodes).
+- Real-graph routing for Eindhoven and Leuven (downloads in progress).
 - Brute-force validation on a sample of 50 real nodes (multi-source = minimum of single-source).
-- Hypothesis property test on random graphs.
 
 ### Found and NOT Removed
 None.
@@ -199,13 +193,13 @@ The cutoff tells Dijkstra to stop exploring once a path exceeds 2,000 m. Any nod
 **Not yet verified** (Overpass was unreachable). The plan calls for a brute-force check on 50 random nodes: for each node, compute single-source Dijkstra from every destination of that category, take the minimum, and confirm it equals the multi-source result. This is a `data`-marked test that runs only when real data is available.
 
 **5. How long did the routing take per city (real numbers), and where is the time spent?**
-**FIXTURE DATA — no real timings available.** On the 8-node fixture graph, Dijkstra completes in under 1 ms per category. On a real city graph (expect 25,000–50,000 nodes), the time is dominated by the priority-queue operations in Dijkstra's algorithm, estimated at 5–30 seconds per category. Timing will be recorded when real data is available.
+**Ghent (real data, 38,691 nodes):** Network prep 11.2 s, each Dijkstra category 0.1–0.2 s, total pipeline ~13 s. At 38k nodes, the multi-source Dijkstra is dominated by the initial priority-queue setup; the graph is sparse enough that propagation completes quickly. Groceries: 436 sources, 34,285 reachable, 0.2 s. Eindhoven and Leuven timings pending.
 
 ---
 
 ## Phase 3: Hexagons and scores
 
-**Status:** Complete (tested on fixture graph; 5 hexagons produced).
+**Status:** Complete (Ghent: 1,400 hexagons from real data; fixture: 5 hexagons).
 
 ### What Was Built
 - `hexes.py`: H3 cell assignment from node lat/lon, per-hexagon median aggregation, minute conversion, score computation, boundary filtering, and dual weighting (area + residential proxy).
@@ -252,7 +246,7 @@ A hexagon may contain one node at a dead-end street far from any destination, in
 The proxy uses the number of network nodes per hexagon as an indicator of how built-up an area is. Official population grids require downloading external datasets (Statbel for Belgium, CBS for the Netherlands) with their own licences. The node-count proxy is available from the data we already have. It correlates with street density, which correlates with residential density — but it is not population. Optional phase X1 adds real population weighting.
 
 **4. How many hexagons does each city have, and how many were excluded (real numbers)?**
-**FIXTURE DATA:** 5 hexagons produced, 0 excluded (the fixture has no boundary to filter against). With real data for Ghent, expect roughly 2,000–4,000 hexagons inside the municipal boundary, with some tens excluded from the buffer zone.
+**Ghent (real data):** 1,400 hexagons kept, 1,064 excluded (43.2% in the 1.5 km buffer zone). **Fixture:** 5 hexagons, 0 excluded. Eindhoven and Leuven pending.
 
 **5. What does a score of 5 mean for one hexagon, concretely?**
 It means that 5 out of the 7 destination categories (groceries, healthcare, education, green space, public transport, culture, sport) have at least one destination reachable within 15 minutes of walking from the median node in that hexagon. The two missing categories are listed in the tooltip on the map. A hexagon with score 5 is a "near miss" — it may gain the last two categories with a slightly longer threshold or by adding one missing facility.
@@ -261,7 +255,7 @@ It means that 5 out of the 7 destination categories (groceries, healthcare, educ
 
 ## Phase 4: Comparison and sensitivity analysis
 
-**Status:** Complete (fixture data — results are illustrative only).
+**Status:** Complete (Ghent real data; Eindhoven/Leuven fixture).
 
 ### What Was Built
 - `analysis.py`: loads GeoJSON result files, computes per-city summaries (mean score, share at max score, weighted versions), per-category access shares and median minutes, and the full sensitivity grid.
