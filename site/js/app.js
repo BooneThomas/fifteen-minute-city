@@ -72,6 +72,7 @@
         state.summary = json;
         updateSummaryTable();
         updateCategoryTable();
+        updateSnapshotTable();
       })
       .catch(function (err) { console.error('Failed to load summary:', err); });
   }
@@ -287,6 +288,24 @@
     }
     if (!worst) return '—';
     return labels[worst] + ' ' + (worstShare * 100).toFixed(0) + '%';
+  }
+
+  function updateSnapshotTable() {
+    var body = document.getElementById('snapshot-body');
+    if (!body || !state.summary || !state.summary.snapshot) { return; }
+
+    var snapshots = state.summary.snapshot.snapshots || [];
+    var names = { gent: 'Ghent', eindhoven: 'Eindhoven', leuven: 'Leuven' };
+    body.innerHTML = snapshots.map(function (s) {
+      var dests = s.dest_counts || {};
+      var totalDests = 0;
+      for (var k in dests) totalDests += dests[k];
+      var time = (s.download_time_utc || '').substring(0, 16).replace('T', ' ');
+      return '<tr><td>' + (names[s.city] || s.city) + '</td>' +
+        '<td>' + (s.node_count || '—') + '</td>' +
+        '<td>' + totalDests + '</td>' +
+        '<td>' + time + '</td></tr>';
+    }).join('');
   }
 
   // --- Controls ---
