@@ -327,6 +327,29 @@ are not empirically derived — but it provides a single number for quick compar
 
 Source: `results/summary.csv`, column `walkability_index`.
 
+### 4.9 Access profile: how full access grows with distance
+
+The access profile shows what share of hexagons achieve full access (score 7/7) at
+each time threshold from 5 to 30 minutes.
+
+| Threshold | Ghent | Eindhoven | Leuven |
+|-----------|-------|-----------|--------|
+| 5 min | 6.7% | 1.8% | 8.0% |
+| 10 min | 26.5% | 25.2% | 30.0% |
+| 15 min | 42.9% | 47.7% | 49.3% |
+| 20 min | 56.2% | 66.1% | 69.8% |
+| 25 min | 70.1% | 79.0% | 89.1% |
+| 30 min | 70.1% | 79.0% | 89.1% |
+
+The curves flatten between 25 and 30 minutes — the remaining hexagons lack a category
+entirely (the nearest destination is beyond any walkable distance). Leuven gains the
+most: 89.1% of hexagons reach all 7 categories within 25 minutes. Ghent's curve is
+flatter, reflecting its larger desert share and wider spatial spread.
+
+See `results/plots/access_profile.png`.
+
+Source: computed from `results/<city>_hex.geojson` using `analysis.access_profile()`.
+
 ---
 
 ## 5. Limitations
