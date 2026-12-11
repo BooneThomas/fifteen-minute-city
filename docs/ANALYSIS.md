@@ -214,6 +214,21 @@ A single new grocery store in western Leuven would improve 21 hexagons (4.3%).
 A culture venue in eastern Leuven has similar impact: +22 hexagons (4.5%).
 Eindhoven's healthcare gap is harder to close with a single facility — the gap is more dispersed.
 
+### 4.3 Exploratory: destination density and access (r = 0.86)
+
+Across all three cities and 7 categories, the Pearson correlation between OSM
+destination density (features/km²) and the share of hexagons with 15-minute access
+is r = 0.86. The two lowest-access city-category pairs — Ghent culture (1.1/km²,
+50.9%) and Eindhoven healthcare (1.0/km², 57.4%) — are also the least dense. The
+two highest — Leuven public transport (12.1/km², 96.9%) and Leuven sport (16.7/km²,
+93.2%) — are the densest.
+
+This does not prove causation: density reflects both real supply and OSM mapping
+effort (H2). But it suggests that the bottleneck categories are categories with
+genuinely fewer facilities, not just routing artefacts.
+
+Source: `results/category_access.csv`, `docs/DATA.md` density table.
+
 ---
 
 ## 5. Limitations
