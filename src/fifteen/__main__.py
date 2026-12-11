@@ -46,6 +46,8 @@ def build_parser() -> argparse.ArgumentParser:
     pop = sub.add_parser("download-population", help="Download population grid (CBS for NL)")
     pop.add_argument("--city", choices=cities, default="all")
 
+    sub.add_parser("stats", help="Print a quick summary of the latest results")
+
     wi = sub.add_parser("what-if", help="What-if: add a hypothetical destination")
     wi.add_argument("--category", required=True, help="Category (e.g. education)")
     wi.add_argument("--lat", required=True, type=float, help="Latitude (WGS84)")
@@ -93,6 +95,10 @@ def main(argv: list[str] | None = None) -> int:
         from fifteen.population import cmd_download_population
 
         return cmd_download_population(args.city)
+    elif args.command == "stats":
+        from fifteen.analysis import cmd_stats
+
+        return cmd_stats()
     elif args.command == "what-if":
         import json
 

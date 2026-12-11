@@ -34,6 +34,15 @@ def test_analyse_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def
     mock.assert_called_once()
 
 
+def test_stats_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value=0)
+    monkeypatch.setattr("fifteen.analysis.cmd_stats", mock)
+    assert main(["stats"]) == 0
+    mock.assert_called_once()
+
+
 def test_export_site_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     from unittest.mock import MagicMock
 

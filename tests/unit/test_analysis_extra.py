@@ -119,3 +119,49 @@ def test_sensitivity_grid_known_values() -> None:
     # hex2: groceries at 12.0 → 14.4 (≤15) → 1, healthcare at 8.0 → 9.6 (≤15) → 1 → score 2
     r = next(r for r in results if r["speed_kmh"] == 4.0 and r["threshold_min"] == 15)
     assert r["mean_score"] == 1.5
+
+
+def test_cmd_stats_prints_summary(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    """cmd_stats should print city summaries when results exist."""
+    from fifteen.analysis import cmd_stats
+
+    summary = tmp_path / "results" / "summary.csv"
+    summary.parent.mkdir(parents=True, exist_ok=True)
+    summary.write_text(
+        "n_hex,speed_kmh,threshold_min,share_max_score,"
+        "share_score_gte_6,mean_score,weighted_mean_score,"
+        "weighted_share_max_score,pop_weighted_mean_score,"
+        "pop_weighted_share_max_score,total_population,city,city_key\n"
+        "100,4.8,15.0,0.5,0.6,5.0,5.0,0.5,,,,"
+        "TestCity,test\n"
+    )
+    import fifteen.analysis as mod
+
+    orig = mod.RESULTS_DIR
+    mod.RESULTS_DIR = tmp_path / "results"
+    try:
+        ret = cmd_stats()
+    finally:
+        mod.RESULTS_DIR = orig
+
+    assert ret == 0
+    out = capsys.readouterr().out
+    assert "TestCity" in out
+    assert "50.0%" in out
+
+
+def test_cmd_stats_no_results(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    """cmd_stats should return 1 when no results exist."""
+    import fifteen.analysis as mod
+    from fifteen.analysis import cmd_stats
+
+    orig = mod.RESULTS_DIR
+    mod.RESULTS_DIR = tmp_path / "empty"
+    try:
+        ret = cmd_stats()
+    finally:
+        mod.RESULTS_DIR = orig
+
+    assert ret == 1
+    out = capsys.readouterr().out
+    assert "No results" in out

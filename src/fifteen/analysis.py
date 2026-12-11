@@ -231,3 +231,39 @@ def run_analysis(config: AppConfig) -> int:
 
     logger.info("Analysis complete")
     return 0
+
+
+def cmd_stats() -> int:
+    """Print a quick summary of the latest results."""
+    summary_path = RESULTS_DIR / "summary.csv"
+    category_path = RESULTS_DIR / "category_access.csv"
+
+    if not summary_path.exists():
+        print("No results found. Run the pipeline first.")
+        return 1
+
+    df = pd.read_csv(summary_path)
+    print("=== 15-Minute City Results ===\n")
+
+    for _, row in df.iterrows():
+        city = row["city"]
+        print(
+            f"  {city}: {row['n_hex']} hexagons, mean {row['mean_score']:.2f}/7, "
+            f"{row['share_max_score']:.1%} full score"
+        )
+        pop = row.get("pop_weighted_mean_score")
+        if pop is not None and not (isinstance(pop, float) and pop != pop):
+            print(
+                f"    Pop-weighted: {pop:.2f} mean, {row['pop_weighted_share_max_score']:.1%} full"
+            )
+
+    if category_path.exists():
+        cat_df = pd.read_csv(category_path)
+        print("\n  Bottlenecks:")
+        for city_key in df["city_key"]:
+            cc = cat_df[cat_df["city_key"] == city_key]
+            worst = cc.loc[cc["share_reachable"].idxmin()]
+            print(f"    {city_key}: {worst['category']} ({worst['share_reachable']:.1%})")
+
+    print(f"\n  Source: {summary_path}")
+    return 0
