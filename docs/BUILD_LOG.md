@@ -790,4 +790,8 @@ Mini bar chart in the map sidebar shows hexagon count per score level (0–7). U
 
 ### Current test count
 
-208 unit + 75 data = 283 tests, 99.3% coverage. 9 plots, 41 glossary terms, 26 study guide questions.
+214 unit + 75 data + 13 JS = 302 tests, 99% coverage. 10 plots, 43 glossary terms, 27 study guide questions.
+
+### Near-miss export and doc sync
+
+Near-miss counts (total and share) added to `site/data/summary.json` via `export.py`. All doc test counts synchronised to 302 (214 unit + 75 data + 13 JS) across PROGRESS.md, STUDY_GUIDE.md, README.md, BUILD_LOG.md, SESSION_NOTES.md.

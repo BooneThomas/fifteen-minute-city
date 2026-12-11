@@ -2,17 +2,17 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 09:36 CET
-- **What I just did:** Added walkability index, density correlation plot, category radar, centre-periphery analysis, validate command, score filter, CSV export, URL routing, dark mode, mobile toggle, accessibility improvements.
+- **Last update:** 2026-12-11 10:00 CET
+- **What I just did:** Added near-miss analysis, Moran's I spatial autocorrelation, priority areas CLI, access profile, equity curve, gap layer, tooltip overshoot, score distribution chart, near-miss export to site JSON. Synced test counts across all docs.
 - **Next step:** Continue improvements until 11:30 CET wrap-up.
 - **Open problems:**
   - PAT lacks workflow scope (owner task)
   - Belgian population data (Statbel manual only)
 - **Background jobs:** None active
-- **Git status:** Clean, all pushed
-- **Test count:** 295 (220 unit + 75 data), 99.5% coverage
-- **Last push:** 1e37586
-- **Total commits:** ~235
+- **Git status:** Uncommitted changes (near-miss export, doc sync)
+- **Test count:** 302 (214 unit + 75 data + 13 JS), 99% coverage
+- **Last push:** 7d58cb0
+- **Total commits:** ~255
 
 ## Real Data Results
 
@@ -44,13 +44,22 @@
 - [x] Gini coefficient for equity analysis
 - [x] Desert share and percentile metrics
 - [x] Gap analysis (missing categories per city)
-- [x] 6 plots (score_histogram, category_access, sensitivity, city_comparison, gap_heatmap, walking_times)
-- [x] Stats CLI command with Gini, desert, bottleneck, and gap analysis
+- [x] 10 plots (score_histogram, category_access, sensitivity, city_comparison, gap_heatmap, walking_times, density_correlation, category_radar, access_profile, equity_curve)
+- [x] Stats CLI command with Gini, desert, bottleneck, gap, Moran's I, and near-miss analysis
+- [x] Priority areas CLI command
 - [x] Keyboard shortcuts (1/2/3) on map
 - [x] ARIA labels and favicon on site
 - [x] Preloaded city data for instant switching
 - [x] Density-access correlation (r=0.86)
 - [x] What-if demonstrated for all 3 cities with real data
+- [x] Moran's I spatial autocorrelation (all cities > 0.7)
+- [x] Near-miss analysis (Ghent 22.3%, Eindhoven 21.4%, Leuven 27.3%)
+- [x] Access profile (5-30 min thresholds)
+- [x] Gap layer on map with colour legend
+- [x] Score distribution chart in sidebar
+- [x] Tooltip overshoot for unreachable categories
+- [x] Near-miss data exported to site summary.json
+- [x] 43 glossary terms, 27 study guide questions
 
 ## Remaining for Wrap-up (11:30 CET)
 - [ ] Final reproduce.sh --fixture run
