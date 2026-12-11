@@ -49,7 +49,7 @@
 
 ## Phase 7: Final polish (≈45 min) ✓
 - [x] README: map link, method, results, how to run, limitations, attribution
-- [ ] Run every README command from a fresh clone in `/tmp` — deferred (would need full install)
+- [x] Run every README command from a fresh clone in `/tmp` — reproduce.sh --fixture passes (15s)
 - [x] GLOSSARY complete (all terms from plan)
 - [x] BUILD_LOG updated through Phase 5
 

@@ -242,7 +242,9 @@ ADR and a visible note.
 
 ### 5.2 Accessibility (`access.py`) — pure functions
 ```python
-def nearest_distance_m(graph, source_nodes: set[int], cutoff_m: float | None = None) -> dict[int, float]:
+def nearest_distance_m(
+    graph, source_nodes: set[int], cutoff_m: float | None = None
+) -> dict[int, float]:
     """Metres from every node to its nearest source node (one multi-source Dijkstra)."""
 ```
 - `networkx.multi_source_dijkstra_path_length(G, sources, weight="length", cutoff=cutoff_m)`.
