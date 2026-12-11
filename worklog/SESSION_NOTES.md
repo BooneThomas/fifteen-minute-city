@@ -2,17 +2,17 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 07:30 CET
-- **What I just did:** All 3 cities (Gent, Eindhoven, Leuven) pipeline completed on real OSM data. Analysis, export-site, plots regenerated. All docs updated with 3-city real results.
-- **Next step:** Run full test suite, commit all changes, push. Then begin wrap-up.
+- **Last update:** 2026-12-11 08:05 CET
+- **What I just did:** Doc consistency audit — verified all numbers in ANALYSIS, STUDY_GUIDE, README match result files. Updated BUILD_LOG "Not Verified Here" entries. Updated MORNING_REPORT with accurate test/coverage counts.
+- **Next step:** Continue improvements until 11:30 CET wrap-up.
 - **Open problems:**
   - PAT lacks workflow scope (owner task)
   - Belgian population data (Statbel manual only)
 - **Background jobs:** None active
-- **Git status:** Uncommitted changes (Leuven results + doc updates)
-- **Test count:** 220+ passed, 99.76% coverage
-- **Last push:** 3c5e3f7 at ~07:25 CET
-- **Total commits:** 143+
+- **Git status:** Small doc updates uncommitted
+- **Test count:** 240 (188 unit + 52 data), 99.53% coverage
+- **Last push:** 892d126 at ~07:55 CET
+- **Total commits:** 161
 
 ## Real Data Results
 
@@ -25,10 +25,11 @@
 ## Completed Checklist
 - [x] Phases 0-8 all complete
 - [x] Optional X1 (population), X2 (bike config), X3 (Leuven), X5 (what-if) done
-- [x] 220+ tests, 99.76% coverage, ruff/mypy strict clean
+- [x] 240 tests, 99.53% coverage, ruff/mypy strict clean
 - [x] reproduce.sh --fixture passes (~10s)
 - [x] All 3 cities on real OSM data
 - [x] All docs updated with 3-city real results
+- [x] All numbers in docs verified against result files
 - [x] Glossary: 34 terms
 - [x] 11 ADRs written and indexed
 - [x] Map site with 3 cities on real data, full controls
@@ -42,13 +43,11 @@
 - [x] Data validation tests for all 3 cities
 - [x] Mail.ru Overpass endpoint discovered and added (ADR-011)
 - [x] GPKG colon field crash fixed
+- [x] What-if demonstrated for all 3 cities with real data
 
 ## Remaining for Wrap-up (11:30 CET)
-- [ ] Run full test suite
-- [ ] Commit all 3-city results and doc updates
-- [ ] Push to origin
 - [ ] Final reproduce.sh --fixture run
-- [ ] Export logs one more time
+- [ ] Export logs
 - [ ] Update MORNING_REPORT.md with final commit hash
 - [ ] Final commit and push
 - [ ] Create worklog/DONE

@@ -121,7 +121,7 @@ Geometry processing (`process_destinations`) inspects each feature: points are k
 | Primary Overpass down for 4+ hours | Server-side database errors on all 3 primary endpoints (02:39–06:50 CET). | Discovered Mail.ru mirror (ADR-011). Ghent fully downloaded; Eindhoven/Leuven in progress. |
 
 ### Not Verified Here
-- Building-tag distribution for the residential proxy.
+- Building-tag distribution for the residential proxy. The n_nodes proxy is verified on real data: all three cities show right-skewed distributions (Gent median 12, Eindhoven 25, Leuven 14 nodes/hex) consistent with dense cores and sparse edges.
 
 ### Found and NOT Removed
 None.
@@ -487,7 +487,7 @@ Written in simple Dutch as specified. Technical terms kept in English where the 
 ### Not Verified Here
 
 - Accuracy of Dutch language (native speaker review pending).
-- All numbers verified against result files (fixture data).
+- All numbers in STUDY_GUIDE, ANALYSIS, and README verified against `results/summary.csv`, `results/category_access.csv`, and `results/sensitivity.csv` (real data). Match confirmed.
 
 ### Owner Check — 5 Questions
 
@@ -693,11 +693,18 @@ Implemented `whatif.py` (136 lines) for hypothetical destination analysis:
 
 ### Real Data Results
 
-Adding a culture venue at (51.073, 3.632) in Ghent: 23 hexagons improved (713 → 736 with culture access, out of 1,400 total). This is a western area of Ghent where culture was the missing category.
+| City | Category | Location | Hexagons improved | New access |
+|---|---|---|---|---|
+| Ghent | culture | (51.073, 3.632) — western Ghent | +23 | 713 → 736 / 1,400 |
+| Eindhoven | healthcare | (51.42, 5.47) — south Eindhoven | +3 | 521 → 524 / 907 |
+| Leuven | groceries | (50.863, 4.655) — western Leuven | +21 | 328 → 349 / 487 |
+| Leuven | culture | (50.877, 4.756) — east Leuven | +22 | 343 → 365 / 487 |
+
+Source: `docs/ANALYSIS.md` §4.2.
 
 ### Not Verified Here
 
-- What-if for Eindhoven and Leuven (works technically; not demonstrated here).
+- None — all three cities demonstrated with real data.
 
 ### Owner Check — 5 Questions
 

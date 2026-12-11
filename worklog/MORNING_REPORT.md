@@ -13,7 +13,7 @@
   - Gent: 38.691 nodes, 1.400 hexagonen, gemiddelde 4,85/7, 42,9% volledig
   - Eindhoven: 39.769 nodes, 907 hexagonen, gemiddelde 5,28/7, 47,7% volledig, bevolkingsgewogen 6,74
   - Leuven: 16.369 nodes, 487 hexagonen, gemiddelde 5,56/7, 49,3% volledig
-- 220+ tests, 99,76% code-coverage, ruff en mypy strikt schoon
+- 240 tests (188 unit + 52 data), 99,53% code-coverage, ruff en mypy strikt schoon
 - Interactieve Leaflet-kaart met 3 steden op echte data, drempelselector, legenda, beperkingen-box
 - `reproduce.sh --fixture` draait in ~10 seconden en slaagt
 - 11 ADR's geschreven en geïndexeerd
@@ -40,7 +40,7 @@
 
 3. **Gevoeligheid: drempel > snelheid** — Bij 4,0 km/h en 10 min: 20,7% maximale score. Bij 5,0 km/h en 20 min: 58,1%. De tijdsdrempel heeft ~3× meer effect dan de loopsnelheid. (`results/sensitivity.csv`)
 
-4. **Testdekking 99,76%** — 220+ tests in 5 seconden. Alle modules 100% behalve `__main__.py` (96%).
+4. **Testdekking 99,53%** — 240 tests (188 unit + 52 data). Alle modules 100% behalve `__main__.py` (96%) en `whatif.py` (97%).
 
 5. **Mail.ru Overpass-mirror redde de dag** — Na 4+ uur storing op alle 3 primaire endpoints, ontdekte `maps.mail.ru/osm/tools/overpass/api`. Alle 3 steden volledig gedownload. (ADR-011)
 
