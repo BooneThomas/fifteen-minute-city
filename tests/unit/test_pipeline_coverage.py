@@ -105,6 +105,30 @@ class TestExportCityGeojson:
         assert props["min_green_space"] is None
 
 
+class TestBuildFixtureGraph:
+    def test_structure(self) -> None:
+        g = _build_fixture_graph()
+        assert g.number_of_nodes() == 8
+        assert g.number_of_edges() == 7
+        # All nodes have lat/lon
+        for _, data in g.nodes(data=True):
+            assert "lat" in data
+            assert "lon" in data
+            assert "x" in data
+            assert "y" in data
+        # All edges have length
+        for _, _, data in g.edges(data=True):
+            assert "length" in data
+            assert data["length"] > 0
+        # Total length matches documentation (1040 m)
+        total = sum(d["length"] for _, _, d in g.edges(data=True))
+        assert total == 1040
+
+    def test_connected(self) -> None:
+        g = _build_fixture_graph()
+        assert nx.is_connected(g)
+
+
 class TestCmdAnalyse:
     def test_cmd_analyse_runs(self) -> None:
         from fifteen.pipeline import cmd_analyse
