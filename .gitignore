@@ -18,6 +18,7 @@ build/
 .env.*
 
 # Caches
+cache/
 .cache/
 .pytest_cache/
 .mypy_cache/
