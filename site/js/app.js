@@ -154,6 +154,21 @@
       style: styleFeature,
       onEachFeature: onEachFeature,
     }).addTo(map);
+
+    var total = geojson.features.length;
+    var visible = 0;
+    for (var i = 0; i < geojson.features.length; i++) {
+      var s = recomputeScore(geojson.features[i].properties, state.threshold);
+      if (s >= state.filterMin && s <= state.filterMax) visible++;
+    }
+    var statsEl = document.getElementById('filter-stats');
+    if (statsEl) {
+      if (state.filterMin === 0 && state.filterMax === 7) {
+        statsEl.textContent = total + ' hexagons';
+      } else {
+        statsEl.textContent = visible + ' of ' + total + ' hexagons shown';
+      }
+    }
   }
 
   function updateLegend() {
