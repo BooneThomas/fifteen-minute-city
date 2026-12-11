@@ -531,7 +531,7 @@ Added test files:
 
 Continued coverage work after all phases were complete. Added integration tests with mini graphs (MultiDiGraph with osmnx structure), mock-based orchestration tests for `cmd_download` and `cmd_run`, and boundary/network file loading tests.
 
-**Result (final):** 183 tests, 99% coverage. All modules at 100% except `__main__.py` (96% — 3 unreachable lines: argparse else branch and `__name__ == "__main__"` guard). Coverage threshold raised from 90% to 95% in `pyproject.toml`.
+**Result (final):** 187 tests, 99% coverage. All modules at 100% except `__main__.py` (96% — 3 unreachable lines: argparse else branch and `__name__ == "__main__"` guard). Coverage threshold raised from 90% to 95% in `pyproject.toml`.
 
 ### Documentation Consistency
 
