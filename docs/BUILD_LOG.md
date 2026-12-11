@@ -506,36 +506,6 @@ Eindhoven is the centre of the Brainport region, which invests in smart-city and
 
 ---
 
-## Optional Phase X3: Third city through config only
-
-**Status:** Complete.
-
-### What Was Built
-
-Added Leuven as a third city by adding 6 lines to `config/cities.yaml`. No Python code was modified. The pipeline, map, and analysis all support it automatically.
-
-### Key Decision
-
-ADR-009: Leuven chosen over Utrecht because it is in the same CRS (EPSG:32631), close to the Brainport region, and relevant to the owner's academic context.
-
----
-
-## Optional Phase X5: What-if analysis
-
-**Status:** Complete (fixture only).
-
-### What Was Built
-
-- **`src/fifteen/whatif.py`**: given a category and coordinates, runs Dijkstra from the nearest node and checks which hexagons would gain access to that category.
-- CLI command: `python -m fifteen what-if --category education --lat 51.05 --lng 3.72 --fixture`
-- Tests in `tests/unit/test_whatif.py`.
-
-### Deviations
-
-On fixture data, all hexagons already have full access, so the what-if shows 0 improvements. With real data, this tool becomes meaningful for exploring where a new facility would have the most impact.
-
----
-
 ## Post-Phase Work: Test Coverage
 
 **Status:** Complete.
