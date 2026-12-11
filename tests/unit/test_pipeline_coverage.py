@@ -104,7 +104,6 @@ class TestExportCityGeojson:
         assert props["min_education"] is None
         assert props["min_green_space"] is None
 
-
     def test_includes_snapshot_when_present(self, tmp_path: Path) -> None:
         config = load_config()
         city = CityConfig(
