@@ -2,7 +2,7 @@
 
 Terms used in this project, with examples from the codebase.
 
-**15-minute city** — An urban-planning concept: everyday needs (groceries, healthcare, schools, parks, transit, culture, sport) should be reachable within a 15-minute walk from home. This project measures that for Ghent and Eindhoven.
+**15-minute city** — An urban-planning concept: everyday needs (groceries, healthcare, schools, parks, transit, culture, sport) should be reachable within a 15-minute walk from home. This project measures that for Ghent, Eindhoven and Leuven.
 
 **CRS (Coordinate Reference System)** — A system that maps coordinates to locations on Earth. This project uses EPSG:4326 (WGS84, latitude/longitude in degrees) for input/output and EPSG:32631 (UTM zone 31N, metres) for distance calculations.
 
@@ -14,7 +14,7 @@ Terms used in this project, with examples from the codebase.
 
 **Overpass API** — A read-only API to query OpenStreetMap data. Used via osmnx to download walking networks and destination features. Three endpoints are configured as fallbacks.
 
-**UTM (Universal Transverse Mercator)** — A map projection that divides the world into 60 zones. Zone 31N covers both Ghent and Eindhoven (0°–6° E). Working in UTM gives distances in metres, which is essential for routing and buffer calculations.
+**UTM (Universal Transverse Mercator)** — A map projection that divides the world into 60 zones. Zone 31N covers Ghent, Eindhoven and Leuven (0°–6° E). Working in UTM gives distances in metres, which is essential for routing and buffer calculations.
 
 **Connected component** — A set of nodes in a graph where every node can be reached from every other. The walking network may have disconnected islands; the pipeline keeps only the largest weakly connected component to avoid unreachable pockets.
 
@@ -47,3 +47,13 @@ Terms used in this project, with examples from the codebase.
 **Way** — An ordered list of nodes in OpenStreetMap, used to represent streets, paths, and building outlines. The walking network is built from ways tagged as walkable.
 
 **Relation** — A grouping of nodes and ways in OpenStreetMap. Used for complex features like multipolygon buildings or public transport routes.
+
+**GeoJSON** — A JSON-based format for encoding geographic features. The project exports hexagon results as GeoJSON files (`results/<city>_hex.geojson`) for use in the Leaflet map.
+
+**Fixture** — A hand-made test dataset (8 nodes, 7 edges) used when real OSM data is unavailable. All fixture results are labelled prominently throughout the project.
+
+**What-if analysis** — A scenario tool: add a hypothetical destination at given coordinates and measure how many hexagons would gain access to that category. Implemented in `whatif.py`.
+
+**Leaflet** — An open-source JavaScript library for interactive maps. The project vendors Leaflet 1.9.4 (BSD-2-Clause) in `site/vendor/leaflet/` to avoid CDN dependencies.
+
+**ADR (Architecture Decision Record)** — A short document recording a design decision, its context, alternatives considered, and the rationale for the choice. This project has 9 ADRs in `docs/decisions/`.

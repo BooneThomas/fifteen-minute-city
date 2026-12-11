@@ -33,7 +33,7 @@
 ## Phase 4: Comparison and sensitivity analysis (≈60 min) ✓ (fixture only)
 - [x] Write the protocol section of `docs/ANALYSIS.md` first
 - [x] `analysis.py`: tables for main parameters and sensitivity grid
-- [ ] `plots.py`: score histogram, per-category share, sensitivity heat table — deferred (no meaningful variation in fixture data)
+- [x] `plots.py`: score histogram, per-category share, sensitivity heat table (implemented, generates from fixture data)
 - [x] `docs/ANALYSIS.md`: results tables, H1–H4 verdicts (all "not testable" on fixture), interpretation, limitations, conclusion
 
 ## Phase 5: Map site for GitHub Pages (≈90 min) ✓

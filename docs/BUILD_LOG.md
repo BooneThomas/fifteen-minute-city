@@ -533,3 +533,30 @@ ADR-009: Leuven chosen over Utrecht because it is in the same CRS (EPSG:32631), 
 ### Deviations
 
 On fixture data, all hexagons already have full access, so the what-if shows 0 improvements. With real data, this tool becomes meaningful for exploring where a new facility would have the most impact.
+
+---
+
+## Post-Phase Work: Test Coverage
+
+**Status:** Complete.
+
+### Coverage Improvement
+
+After completing all phases and optional extensions, the test suite had 62 tests at 57.5% coverage — below the 80% threshold set in `pyproject.toml`.
+
+Added test files:
+- `tests/unit/test_destinations.py` — snap_to_network, get_source_nodes
+- `tests/unit/test_network.py` — prepare_network (projection, components, length fill)
+- `tests/unit/test_analysis_extra.py` — run_analysis with fixture data
+- `tests/unit/test_export_extra.py` — category_access.csv export path
+- `tests/unit/test_hexes_extra.py` — filter_boundary, add_residential_weight
+- `tests/unit/test_logs.py` — kv, setup, timed
+- `tests/unit/test_osm_extra.py` — _sha256, _try_endpoints, _configure_osmnx, save_snapshot
+- `tests/unit/test_pipeline_extra.py` — _resolve_cities, cmd_run with fixture
+- `tests/unit/test_plots_extra.py` — all three plot functions with actual data
+
+**Result:** 112 tests, 80.8% coverage. Modules at 100%: analysis, destinations, export, hexes, logs, network, plots. Remaining gaps are in `osm.py` (55%) and `pipeline.py` (52%) — integration-heavy functions that require Overpass or full cached data.
+
+### Documentation Consistency
+
+Updated all docs (STUDY_GUIDE, ANALYSIS, DATA, README) to reference three cities (Ghent, Eindhoven, Leuven) consistently after the X3 addition.
