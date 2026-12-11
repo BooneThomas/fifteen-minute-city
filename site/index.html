@@ -57,6 +57,15 @@
         <label for="opacity-slider">Opacity: <span id="opacity-label">70</span>%</label>
         <input type="range" id="opacity-slider" min="10" max="100" value="70" aria-label="Layer opacity">
       </div>
+
+      <div class="control-group">
+        <label>Score filter: <span id="filter-label">0–7</span></label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input type="range" id="filter-min" min="0" max="7" value="0" style="flex:1" aria-label="Minimum score filter">
+          <span style="font-size:0.8rem">to</span>
+          <input type="range" id="filter-max" min="0" max="7" value="7" style="flex:1" aria-label="Maximum score filter">
+        </div>
+      </div>
     </div>
 
     <h2>Legend</h2>

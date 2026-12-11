@@ -26,6 +26,8 @@
     layer: 'score',
     threshold: 15,
     opacity: 0.7,
+    filterMin: 0,
+    filterMax: 7,
     data: {},       // { gent: geojson, eindhoven: geojson }
     summary: null,  // summary.json content
   };
@@ -79,24 +81,25 @@
   function styleFeature(feature) {
     var props = feature.properties;
     var colour;
+    var score = recomputeScore(props, state.threshold);
 
     if (state.layer === 'score') {
-      var score = recomputeScore(props, state.threshold);
       colour = scoreColour(score);
     } else if (state.layer === 'desert') {
-      var dscore = recomputeScore(props, state.threshold);
-      colour = dscore <= 2 ? '#dc3545' : '#28a745';
+      colour = score <= 2 ? '#dc3545' : '#28a745';
     } else {
       var minCol = 'min_' + state.layer;
       colour = minutesColour(props[minCol]);
     }
 
+    var visible = score >= state.filterMin && score <= state.filterMax;
+
     return {
       fillColor: colour,
-      fillOpacity: state.opacity,
-      weight: 0.5,
+      fillOpacity: visible ? state.opacity : 0,
+      weight: visible ? 0.5 : 0,
       color: '#666',
-      opacity: 0.3,
+      opacity: visible ? 0.3 : 0,
     };
   }
 
@@ -295,6 +298,30 @@
   document.getElementById('opacity-slider').addEventListener('input', function (e) {
     state.opacity = parseInt(e.target.value, 10) / 100;
     document.getElementById('opacity-label').textContent = e.target.value;
+    updateHexLayer();
+  });
+
+  function updateFilterLabel() {
+    document.getElementById('filter-label').textContent = state.filterMin + '–' + state.filterMax;
+  }
+
+  document.getElementById('filter-min').addEventListener('input', function (e) {
+    state.filterMin = parseInt(e.target.value, 10);
+    if (state.filterMin > state.filterMax) {
+      state.filterMax = state.filterMin;
+      document.getElementById('filter-max').value = state.filterMax;
+    }
+    updateFilterLabel();
+    updateHexLayer();
+  });
+
+  document.getElementById('filter-max').addEventListener('input', function (e) {
+    state.filterMax = parseInt(e.target.value, 10);
+    if (state.filterMax < state.filterMin) {
+      state.filterMin = state.filterMax;
+      document.getElementById('filter-min').value = state.filterMin;
+    }
+    updateFilterLabel();
     updateHexLayer();
   });
 
