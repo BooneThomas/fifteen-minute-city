@@ -627,3 +627,103 @@ def test_near_miss_empty() -> None:
     df = pd.DataFrame(columns=["score", "min_groceries"])
     result = near_miss_analysis(df, ["groceries"], threshold_min=15.0)
     assert result["total_near_miss"] == 0
+
+
+def test_near_miss_missing_column() -> None:
+    """near_miss_analysis skips categories with no min_ column."""
+    df = pd.DataFrame([{"score": 1}])
+    result = near_miss_analysis(df, ["groceries"], threshold_min=15.0)
+    assert result["total_near_miss"] == 0
+
+
+def test_access_profile_empty() -> None:
+    """access_profile returns empty list for empty DataFrame."""
+    from fifteen.analysis import access_profile
+
+    df = pd.DataFrame(columns=["score", "min_groceries"])
+    result = access_profile(df, ["groceries"])
+    assert result == []
+
+
+def test_priority_areas_empty(tmp_path: Path, monkeypatch: object) -> None:
+    """priority_areas returns empty list for empty DataFrame."""
+    import fifteen.analysis as mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(mod, "RESULTS_DIR", results)
+
+    geojson = {"type": "FeatureCollection", "features": []}
+    (results / "test_hex.geojson").write_text(json.dumps(geojson))
+
+    areas = priority_areas("test", ["groceries"], threshold_min=15.0)
+    assert areas == []
+
+
+def test_cmd_stats_wi_morans_nearmiss(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    """cmd_stats displays walkability index, Moran's I, and near-miss counts."""
+    import h3
+
+    from fifteen.analysis import cmd_stats
+
+    results = tmp_path / "results"
+    results.mkdir(parents=True, exist_ok=True)
+
+    summary = results / "summary.csv"
+    summary.write_text(
+        "n_hex,mean_score,share_max_score,gini_score,share_desert,"
+        "walkability_index,city,city_key\n"
+        "20,4.85,0.429,0.262,0.197,72.9,Ghent,gent\n"
+    )
+
+    centre = h3.latlng_to_cell(51.05, 3.72, 9)
+    ring1 = list(h3.grid_ring(centre, 1))
+    ring2 = list(h3.grid_ring(centre, 2))
+
+    features = []
+    for cell in [centre] + ring1:
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": cell,
+                    "score": 1,
+                    "n_nodes": 10,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 16.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
+            }
+        )
+    for cell in ring2:
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "h3": cell,
+                    "score": 0,
+                    "n_nodes": 2,
+                    "min_groceries": 25.0,
+                    "min_healthcare": None,
+                },
+                "geometry": {"type": "Point", "coordinates": [3.73, 51.06]},
+            }
+        )
+    geojson = {"type": "FeatureCollection", "features": features}
+    (results / "gent_hex.geojson").write_text(json.dumps(geojson))
+
+    import fifteen.analysis as mod
+
+    orig = mod.RESULTS_DIR
+    mod.RESULTS_DIR = results
+    try:
+        ret = cmd_stats()
+    finally:
+        mod.RESULTS_DIR = orig
+
+    assert ret == 0
+    out = capsys.readouterr().out
+    assert "WI 72.9/100" in out
+    assert "Moran" in out
+    assert "Near misses" in out
+    assert "healthcare" in out

@@ -300,7 +300,7 @@ effectiever dan stedsbrede maatregelen."
 | Centrum-periferie Leuven | 6,46 vs 4,65 (verschil 1,81) | `results/summary.csv` |
 | Walkability index Gent / Eindhoven / Leuven | 72,9 / 78,3 / 82,9 | `results/summary.csv` |
 | Moran's I Gent / Eindhoven / Leuven | 0,740 / 0,703 / 0,720 | `results/summary.csv` |
-| Tests | 302 (214 unit + 75 data + 13 JS, 99% coverage) | `pytest -q` |
+| Tests | 306 (218 unit + 75 data + 13 JS, 99% coverage) | `pytest -q` |
 
 ---
 
