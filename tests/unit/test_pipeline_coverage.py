@@ -10,8 +10,10 @@ from unittest.mock import patch
 import networkx as nx
 import pandas as pd
 
+import pytest
+
 from fifteen.config import CityConfig, load_config
-from fifteen.pipeline import _build_fixture_graph, _export_city_geojson, _save_distances
+from fifteen.pipeline import _build_fixture_graph, _export_city_geojson, _load_city_data, _save_distances
 
 
 def _make_fixture_graph() -> nx.Graph:
@@ -202,6 +204,17 @@ class TestBuildFixtureGraph:
     def test_connected(self) -> None:
         g = _build_fixture_graph()
         assert nx.is_connected(g)
+
+
+class TestLoadCityDataMissing:
+    def test_exits_when_data_missing(self, tmp_path: Path) -> None:
+        config = load_config()
+        city = CityConfig(
+            key="test", name="Test", osm_query="Test",
+            country="BE", crs="EPSG:32631", buffer_m=1500,
+        )
+        with patch("fifteen.pipeline.DATA_DIR", tmp_path), pytest.raises(SystemExit):
+            _load_city_data(city, config)
 
 
 class TestCmdAnalyse:
