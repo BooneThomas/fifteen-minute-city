@@ -179,6 +179,7 @@
       ['Hexagons', gent.n_hex || '—', eindhoven.n_hex || '—', leuven.n_hex || '—'],
       ['Mean score', gent.mean_score || '—', eindhoven.mean_score || '—', leuven.mean_score || '—'],
       ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score), pct(leuven.share_max_score)],
+      ['Pop-weighted', popScore(gent), popScore(eindhoven), popScore(leuven)],
     ];
 
     body.innerHTML = rows.map(function (r) {
@@ -189,6 +190,12 @@
   function pct(val) {
     if (val === undefined || val === null) return '—';
     return (val * 100).toFixed(1) + '%';
+  }
+
+  function popScore(city) {
+    var val = city.pop_weighted_mean_score;
+    if (val === undefined || val === null) return '—';
+    return val.toFixed(2);
   }
 
   // --- Controls ---
