@@ -264,6 +264,7 @@
       ["Moran's I", moranStr(gent), moranStr(eindhoven), moranStr(leuven)],
       ['Near miss', nearMissStr(gent), nearMissStr(eindhoven), nearMissStr(leuven)],
       ['Desert clusters', clusterStr(gent), clusterStr(eindhoven), clusterStr(leuven)],
+      ['Score stability', stabilityStr(gent), stabilityStr(eindhoven), stabilityStr(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -320,6 +321,12 @@
     var big = city.desert_largest_cluster;
     if (n === undefined || n === null) return '—';
     return n + ' (max ' + big + ')';
+  }
+
+  function stabilityStr(city) {
+    var val = city.score_stability;
+    if (val === undefined || val === null) return '—';
+    return (val * 100).toFixed(1) + '%';
   }
 
   function p10p90(city) {

@@ -40,6 +40,7 @@ flowchart LR
 | Moran's I (clustering) | 0.740 | 0.703 | 0.720 |
 | Near miss (≤ 2 min) | 312 (22.3%) | 194 (21.4%) | 133 (27.3%) |
 | Desert clusters | 50 (max 47) | 24 (max 78) | 10 (max 12) |
+| Score stability (±1 min) | 75.7% | 76.0% | 72.1% |
 | Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Groceries (67.4%) |
 
 *Source: `results/summary.csv`. All three cities use real OSM data.*

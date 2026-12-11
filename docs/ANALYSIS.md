@@ -465,6 +465,22 @@ neighbourhoods. Combined with the near-miss analysis (§4.11), which shows that 
 20% of hexagons in each city are within 2 minutes of gaining a new category, targeted
 neighbourhood-level interventions are both feasible and high-impact.
 
+### Score stability
+
+The score stability metric measures what fraction of hexagons keep the same score
+when the threshold shifts by ±1 minute (14–16 min instead of 15 min). A high share
+means results are robust to small changes in the walking-time assumption.
+
+| City | Stable share |
+|------|-------------|
+| Ghent | 75.7% |
+| Eindhoven | 76.0% |
+| Leuven | 72.1% |
+
+About three-quarters of hexagons have scores that are insensitive to a ±1 min change,
+indicating that the 15-minute threshold is not a knife-edge. The remaining ~25% have
+at least one category near the boundary, which aligns with the near-miss analysis.
+
 ### Policy matrix: top interventions per city
 
 | City | Priority 1 | Priority 2 | Priority 3 |

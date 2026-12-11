@@ -366,6 +366,9 @@ def cmd_stats() -> int:
         if dc:
             biggest = dc[0]["size"]
             print(f"  Desert clusters ({city_key}): {len(dc)}, largest {biggest} hex")
+        ss = score_stability(hex_df, config.category_order)
+        if ss["n_total"] > 0:
+            print(f"  Score stability ({city_key}): {ss['stable_share']:.1%} stable at ±1 min")
 
     print(f"\n  Source: {summary_path}")
     return 0
@@ -623,6 +626,42 @@ def near_miss_analysis(
         "share_near_miss": round(len(total_near_miss_hexagons) / n_hex, 4) if n_hex else 0,
         "margin_min": margin_min,
         "per_category": per_cat,
+    }
+
+
+def score_stability(
+    df: pd.DataFrame,
+    category_order: list[str],
+    threshold_min: float = 15.0,
+    delta_min: float = 1.0,
+) -> dict[str, Any]:
+    """Fraction of hexagons whose score stays the same at threshold ± delta.
+
+    Measures robustness: a high stability means results are not sensitive
+    to small changes in the walking-time threshold.
+    """
+    n_hex = len(df)
+    if n_hex == 0:
+        return {"stable_share": 0, "n_stable": 0, "n_total": 0}
+
+    stable = 0
+    for _, row in df.iterrows():
+        scores = []
+        for t in [threshold_min - delta_min, threshold_min, threshold_min + delta_min]:
+            s = 0
+            for cat in category_order:
+                val = row.get(f"min_{cat}")
+                is_valid = val is not None and not (isinstance(val, float) and math.isnan(val))
+                if is_valid and val <= t:
+                    s += 1
+            scores.append(s)
+        if scores[0] == scores[1] == scores[2]:
+            stable += 1
+
+    return {
+        "stable_share": round(stable / n_hex, 4) if n_hex else 0,
+        "n_stable": stable,
+        "n_total": n_hex,
     }
 
 

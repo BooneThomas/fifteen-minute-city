@@ -16,6 +16,7 @@ from fifteen.analysis import (
     morans_i,
     near_miss_analysis,
     priority_areas,
+    score_stability,
     sensitivity_grid,
 )
 
@@ -760,3 +761,36 @@ def test_desert_clusters_no_h3_column() -> None:
     """Missing h3 column returns empty list."""
     df = pd.DataFrame([{"score": 1}])
     assert desert_clusters(df) == []
+
+
+def test_score_stability_all_stable() -> None:
+    """All hexagons stable when scores are far from threshold."""
+    df = pd.DataFrame(
+        [
+            {"min_groceries": 5.0, "min_healthcare": 5.0},
+            {"min_groceries": 3.0, "min_healthcare": 3.0},
+        ]
+    )
+    result = score_stability(df, ["groceries", "healthcare"], threshold_min=15.0)
+    assert result["stable_share"] == 1.0
+    assert result["n_stable"] == 2
+
+
+def test_score_stability_some_unstable() -> None:
+    """Hexagon near threshold boundary is unstable."""
+    df = pd.DataFrame(
+        [
+            {"min_groceries": 5.0, "min_healthcare": 15.5},
+            {"min_groceries": 3.0, "min_healthcare": 3.0},
+        ]
+    )
+    result = score_stability(df, ["groceries", "healthcare"], threshold_min=15.0)
+    assert result["n_stable"] == 1
+    assert result["stable_share"] == 0.5
+
+
+def test_score_stability_empty() -> None:
+    """Empty DataFrame returns zero."""
+    df = pd.DataFrame(columns=["min_groceries"])
+    result = score_stability(df, ["groceries"], threshold_min=15.0)
+    assert result["n_total"] == 0

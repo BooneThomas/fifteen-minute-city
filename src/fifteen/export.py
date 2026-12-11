@@ -114,6 +114,7 @@ def cmd_export_site() -> int:
         desert_clusters,
         load_hex_df,
         near_miss_analysis,
+        score_stability,
     )
 
     for city_key in list(summary_data["cities"].keys()):
@@ -128,6 +129,8 @@ def cmd_export_site() -> int:
             dc = desert_clusters(hex_df)
             summary_data["cities"][city_key]["desert_cluster_count"] = len(dc)
             summary_data["cities"][city_key]["desert_largest_cluster"] = dc[0]["size"] if dc else 0
+            ss = score_stability(hex_df, config.category_order)
+            summary_data["cities"][city_key]["score_stability"] = ss["stable_share"]
         except FileNotFoundError:
             pass
 

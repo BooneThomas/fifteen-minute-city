@@ -88,4 +88,6 @@ Terms used in this project, with examples from the codebase.
 
 **Priority areas** — The most underserved hexagons ranked by ascending score and descending missing-category count. Useful for urban planners to identify where new facilities would have the greatest impact. See `python -m fifteen priorities --city gent`.
 
+**Score stability** — The fraction of hexagons whose score stays the same when the walking-time threshold changes by ±1 minute (e.g. 14–16 min instead of 15 min). About 75% of hexagons are stable across all three cities, confirming that results are robust to small threshold changes. See `analysis.score_stability()`.
+
 **Desert cluster** — A connected group of desert hexagons (score ≤ 2) found by graph traversal over H3 adjacency. Ghent has 50 clusters (largest 47 hex), Eindhoven 24 (largest 78 hex), Leuven 10 (largest 12 hex). Large clusters represent concentrated underserved areas where a single new facility could have outsized impact. See `analysis.desert_clusters()`.
