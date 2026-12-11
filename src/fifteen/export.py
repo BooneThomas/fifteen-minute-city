@@ -48,12 +48,16 @@ def cmd_export_site() -> int:
         df = pd.read_csv(summary_path)
         for _, row in df.iterrows():
             city_key = row["city_key"]
-            summary_data["cities"][city_key] = {
+            city_entry: dict[str, Any] = {
                 "name": row["city"],
                 "n_hex": int(row["n_hex"]),
                 "mean_score": float(row["mean_score"]),
                 "share_max_score": float(row["share_max_score"]),
             }
+            gini_val = row.get("gini_score")
+            if gini_val is not None and not (isinstance(gini_val, float) and gini_val != gini_val):
+                city_entry["gini_score"] = float(gini_val)
+            summary_data["cities"][city_key] = city_entry
             if "weighted_mean_score" in row and not (
                 isinstance(row.get("weighted_mean_score"), float)
                 and (row["weighted_mean_score"] != row["weighted_mean_score"])

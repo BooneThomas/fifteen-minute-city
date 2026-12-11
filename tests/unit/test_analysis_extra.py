@@ -8,7 +8,28 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from fifteen.analysis import city_summary, load_hex_df, sensitivity_grid
+from fifteen.analysis import city_summary, gini, load_hex_df, sensitivity_grid
+
+
+def test_gini_perfect_equality() -> None:
+    """All equal values → Gini = 0."""
+    import numpy as np
+
+    assert gini(np.array([5.0, 5.0, 5.0, 5.0])) == pytest.approx(0.0, abs=0.001)
+
+
+def test_gini_known_value() -> None:
+    """Known distribution: [1, 2, 3, 4] → Gini = 0.25."""
+    import numpy as np
+
+    assert gini(np.array([1.0, 2.0, 3.0, 4.0])) == pytest.approx(0.25, abs=0.001)
+
+
+def test_gini_empty() -> None:
+    """Empty array → Gini = 0."""
+    import numpy as np
+
+    assert gini(np.array([])) == 0.0
 
 
 def test_city_summary_empty_df() -> None:

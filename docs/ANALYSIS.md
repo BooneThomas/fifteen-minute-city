@@ -229,6 +229,25 @@ genuinely fewer facilities, not just routing artefacts.
 
 Source: `results/category_access.csv`, `docs/DATA.md` density table.
 
+### 4.4 Equity: Gini coefficient of score distribution
+
+The Gini coefficient measures inequality in how scores are distributed across hexagons
+(0 = perfectly equal, 1 = maximum inequality):
+
+| City | Gini | Interpretation |
+|---|---|---|
+| Leuven | 0.168 | Most equitable — compact city, scores tightly distributed |
+| Eindhoven | 0.214 | Moderate inequality — suburban fringe pulls scores down |
+| Ghent | 0.262 | Highest inequality — large area, sharper centre-periphery contrast |
+
+The ranking mirrors city compactness: Leuven's small area (57.5 km²) concentrates
+destinations, while Ghent's large area (157.6 km²) includes more peripheral hexagons
+with low scores. This suggests that simply expanding the municipal boundary of a
+15-minute city analysis dilutes the aggregate metrics — reporting area choice (ADR-004)
+matters as much as infrastructure.
+
+Source: `results/summary.csv`, column `gini_score`.
+
 ---
 
 ## 5. Limitations

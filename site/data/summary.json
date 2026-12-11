@@ -32,6 +32,7 @@
           "share_reachable": 0.8732
         }
       },
+      "gini_score": 0.2136,
       "mean_score": 5.28,
       "n_hex": 907,
       "name": "Eindhoven",
@@ -72,6 +73,7 @@
           "share_reachable": 0.85
         }
       },
+      "gini_score": 0.2623,
       "mean_score": 4.85,
       "n_hex": 1400,
       "name": "Ghent",
@@ -109,6 +111,7 @@
           "share_reachable": 0.9322
         }
       },
+      "gini_score": 0.1681,
       "mean_score": 5.56,
       "n_hex": 487,
       "name": "Leuven",

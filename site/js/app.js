@@ -181,6 +181,7 @@
       ['Mean score', gent.mean_score || '—', eindhoven.mean_score || '—', leuven.mean_score || '—'],
       ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score), pct(leuven.share_max_score)],
       ['Pop-weighted', popScore(gent), popScore(eindhoven), popScore(leuven)],
+      ['Gini (equity)', giniStr(gent), giniStr(eindhoven), giniStr(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -192,6 +193,12 @@
   function pct(val) {
     if (val === undefined || val === null) return '—';
     return (val * 100).toFixed(1) + '%';
+  }
+
+  function giniStr(city) {
+    var val = city.gini_score;
+    if (val === undefined || val === null) return '—';
+    return val.toFixed(3);
   }
 
   function popScore(city) {

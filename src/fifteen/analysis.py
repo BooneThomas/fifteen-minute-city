@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from fifteen.access import metres_to_minutes
@@ -40,6 +41,16 @@ def load_hex_df(city_key: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def gini(values: np.ndarray) -> float:
+    """Gini coefficient for an array of non-negative values (0 = perfect equality)."""
+    n = len(values)
+    if n == 0:
+        return 0.0
+    sorted_vals = np.sort(values)
+    index = np.arange(1, n + 1)
+    return float((2 * np.sum(index * sorted_vals) / (n * np.sum(sorted_vals))) - (n + 1) / n)
+
+
 def city_summary(
     df: pd.DataFrame,
     category_order: list[str],
@@ -64,6 +75,7 @@ def city_summary(
     score_data["share_max_score"] = round(float((scores == n_cats).mean()), 4)
     score_data["share_score_gte_6"] = round(float((scores >= min(6, n_cats)).mean()), 4)
     score_data["mean_score"] = round(float(scores.mean()), 2)
+    score_data["gini_score"] = round(gini(scores.to_numpy(dtype=float)), 4)
 
     # Proxy-weighted versions
     if "weight_residential" in df.columns:
@@ -247,9 +259,13 @@ def cmd_stats() -> int:
 
     for _, row in df.iterrows():
         city = row["city"]
+        gini_str = ""
+        gini_val = row.get("gini_score")
+        if gini_val is not None and not (isinstance(gini_val, float) and gini_val != gini_val):
+            gini_str = f", Gini {gini_val:.3f}"
         print(
             f"  {city}: {row['n_hex']} hexagons, mean {row['mean_score']:.2f}/7, "
-            f"{row['share_max_score']:.1%} full score"
+            f"{row['share_max_score']:.1%} full score{gini_str}"
         )
         pop = row.get("pop_weighted_mean_score")
         if pop is not None and not (isinstance(pop, float) and pop != pop):
