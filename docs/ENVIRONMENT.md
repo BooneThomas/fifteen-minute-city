@@ -33,6 +33,6 @@ Recorded during Phase 0 on 2026-12-11.
 
 At session start, `overpass-api.de` returned HTTP 200 for status checks but all three endpoints failed on actual Overpass queries (connection refused or HTTP 500). The outage persisted throughout the entire build session (02:39–05:00+ CET). At 04:34, `overpass.kumi.systems` status check returned 200 briefly, but actual queries continued to fail on all endpoints — kumi and private.coffee returned HTML error pages with "open64: 2 No such file or directory" (server-side database errors), and overpass-api.de timed out completely.
 
-A retry script ran throughout the session (120s intervals), testing each endpoint with actual queries before attempting downloads. No endpoint was able to serve data during the entire build.
+A retry script ran throughout the session (120s intervals), testing each endpoint with actual queries before attempting downloads. As of 05:19 CET, no endpoint was able to serve data during the entire build.
 
 The fallback order in `config/parameters.yaml` lists all three endpoints; the pipeline tries them in order with retries and backoff.
