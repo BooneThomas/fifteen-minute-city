@@ -2,19 +2,19 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 07:26 CET
-- **What I just did:** Download failed at 06:25 (all 9 endpoint attempts exhausted). Queued new --city all download (PID 192970) waiting for lock (synapse build holds it). Added data validation tests for Gent, partial real data note to ANALYSIS.md.
-- **Next step:** Monitor lock/Overpass. If download succeeds, run full pipeline. Finalize at 11:30 CET.
+- **Last update:** 2026-12-11 06:40 CET
+- **What I just did:** Two download attempts failed (06:25 and 06:37). All consistency fixes done: BUILD_LOG test count, ANALYSIS.md network length, DATA.md boundary note, .gitignore. All docs verified against result files.
+- **Next step:** Monitor Overpass recovery. Download PID 197549 running. Finalize at 11:30 CET.
 - **Open problems:**
-  - Overpass: all endpoints returning HTML error pages (server-side DB files missing)
-  - Download PID 192970 waiting for /tmp/heavy-jobs.lock (held by synapse build PID 191473)
+  - Overpass: all 3 endpoints returning database errors (server-side outage since 02:39 CET)
+  - Download PID 197549 retrying endpoints
   - PAT lacks workflow scope (owner task)
   - All results still fixture data until download completes
-- **Background jobs:** download queue PID 192970 (waiting for lock), monitor bp1oe0q2f
+- **Background jobs:** download PID 197549 (retrying all endpoints)
 - **Git status:** Clean. Everything pushed.
 - **Test count:** 187 passed, 99% coverage
-- **Last push:** 6af7aa9 at 07:26 CET
-- **Total commits:** 119
+- **Last push:** 0cf8c61 at 06:40 CET
+- **Total commits:** 124
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
