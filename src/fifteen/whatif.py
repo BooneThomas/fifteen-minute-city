@@ -103,11 +103,30 @@ def what_if(
         if new_reachable and not old_reachable:
             improved += 1
 
+    old_scores = [feat["properties"].get("score", 0) for feat in features]
+    old_mean = sum(old_scores) / len(old_scores) if old_scores else 0.0
+
+    new_scores = []
+    for feat in features:
+        props = feat["properties"]
+        h3_id = props.get("h3", "")
+        old_min = props.get(min_col)
+        old_reachable = old_min is not None and old_min <= threshold_min
+        new_min = cell_new_min.get(h3_id)
+        gained = (not old_reachable) and (
+            new_min is not None and new_min <= threshold_min
+        )
+        new_scores.append(props.get("score", 0) + (1 if gained else 0))
+    new_mean = sum(new_scores) / len(new_scores) if new_scores else 0.0
+
     result = {
         "improved_hexagons": improved,
         "total_hexagons": len(features),
         "old_category_access": old_access,
         "new_category_access": new_access,
+        "old_mean_score": round(old_mean, 2),
+        "new_mean_score": round(new_mean, 2),
+        "delta_mean_score": round(new_mean - old_mean, 3),
         "category": category,
         "location": {"lat": lat, "lng": lng},
         "nearest_node": nearest_node,
