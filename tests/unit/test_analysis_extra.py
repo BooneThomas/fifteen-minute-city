@@ -322,6 +322,26 @@ def test_city_summary_gap_counts() -> None:
     assert gaps["groceries"] == 1
 
 
+def test_city_summary_walkability_index() -> None:
+    """city_summary computes a walkability index between 0 and 100."""
+    df = pd.DataFrame(
+        [
+            {"score": 7, "weight_residential": 1.0},
+            {"score": 7, "weight_residential": 1.0},
+            {"score": 5, "weight_residential": 0.5},
+            {"score": 3, "weight_residential": 0.3},
+        ]
+    )
+    cats = [
+        "groceries", "healthcare", "education", "green_space",
+        "public_transport", "culture", "sport",
+    ]
+    result = city_summary(df, cats, 4.8, 15.0)
+    wi = result["walkability_index"]
+    assert 0 <= wi <= 100
+    assert isinstance(wi, float)
+
+
 def test_city_summary_centre_periphery() -> None:
     """city_summary includes inner/outer mean scores when n_nodes present."""
     df = pd.DataFrame(

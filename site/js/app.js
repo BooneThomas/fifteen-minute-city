@@ -213,6 +213,7 @@
       ['Gini (equity)', giniStr(gent), giniStr(eindhoven), giniStr(leuven)],
       ['Desert (score ≤ 2)', pct(gent.share_desert), pct(eindhoven.share_desert), pct(leuven.share_desert)],
       ['P10 / P90', p10p90(gent), p10p90(eindhoven), p10p90(leuven)],
+      ['Walkability index', wiStr(gent), wiStr(eindhoven), wiStr(leuven)],
       ['Inner / Outer', innerOuter(gent), innerOuter(eindhoven), innerOuter(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
@@ -237,6 +238,12 @@
     var val = city.pop_weighted_mean_score;
     if (val === undefined || val === null) return '—';
     return val.toFixed(2);
+  }
+
+  function wiStr(city) {
+    var val = city.walkability_index;
+    if (val === undefined || val === null) return '—';
+    return val.toFixed(1) + ' / 100';
   }
 
   function innerOuter(city) {

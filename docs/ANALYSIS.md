@@ -308,6 +308,25 @@ improve scores for up to 386 hexagons.
 
 Source: computed from GeoJSON hex files via `city_summary()` gap_counts.
 
+### 4.8 Composite walkability index
+
+A single 0–100 score combining coverage (50%), equity (30%), and inclusion (20%):
+
+- **Coverage** = mean score / 7 (how many categories the average hexagon reaches)
+- **Equity** = 1 − Gini (how evenly distributed access is)
+- **Inclusion** = 1 − desert share (how few hexagons are severely underserved)
+
+| City | Coverage | Equity | Inclusion | **Walkability Index** |
+|---|---|---|---|---|
+| Leuven | 79.4% | 83.2% | 91.2% | **82.9** |
+| Eindhoven | 75.4% | 78.6% | 85.0% | **78.3** |
+| Ghent | 69.3% | 73.8% | 80.3% | **72.9** |
+
+Leuven leads on all three dimensions. The composite index is exploratory — the weights
+are not empirically derived — but it provides a single number for quick comparison.
+
+Source: `results/summary.csv`, column `walkability_index`.
+
 ---
 
 ## 5. Limitations

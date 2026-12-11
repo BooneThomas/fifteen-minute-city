@@ -81,6 +81,14 @@ def city_summary(
     for pct in (10, 25, 75, 90):
         score_data[f"p{pct}_score"] = round(float(np.percentile(scores, pct)), 1)
 
+    # Composite walkability index (0-100):
+    # 50% coverage (mean/max), 30% equity (1 - Gini), 20% inclusion (1 - desert)
+    coverage = float(scores.mean()) / n_cats
+    equity = 1.0 - score_data["gini_score"]
+    inclusion = 1.0 - score_data["share_desert"]
+    walkability_index = round(100 * (0.5 * coverage + 0.3 * equity + 0.2 * inclusion), 1)
+    score_data["walkability_index"] = walkability_index
+
     # Proxy-weighted versions
     if "weight_residential" in df.columns:
         w = df["weight_residential"]
@@ -295,9 +303,13 @@ def cmd_stats() -> int:
         is_nan = isinstance(desert_val, float) and desert_val != desert_val
         if desert_val is not None and not is_nan:
             desert_str = f", desert {desert_val:.1%}"
+        wi_str = ""
+        wi_val = row.get("walkability_index")
+        if wi_val is not None and not (isinstance(wi_val, float) and wi_val != wi_val):
+            wi_str = f", WI {wi_val:.1f}/100"
         print(
             f"  {city}: {row['n_hex']} hexagons, mean {row['mean_score']:.2f}/7, "
-            f"{row['share_max_score']:.1%} full score{gini_str}{desert_str}"
+            f"{row['share_max_score']:.1%} full score{gini_str}{desert_str}{wi_str}"
         )
         pop = row.get("pop_weighted_mean_score")
         if pop is not None and not (isinstance(pop, float) and pop != pop):

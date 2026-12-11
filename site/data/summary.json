@@ -48,6 +48,7 @@
       "share_desert": 0.1499,
       "share_max_score": 0.4774,
       "total_population": 235950.0,
+      "walkability_index": 78.3,
       "weighted_mean_score": 5.28
     },
     "gent": {
@@ -94,6 +95,7 @@
       "p90_score": 7.0,
       "share_desert": 0.1971,
       "share_max_score": 0.4286,
+      "walkability_index": 72.9,
       "weighted_mean_score": 4.85
     },
     "leuven": {
@@ -140,6 +142,7 @@
       "p90_score": 7.0,
       "share_desert": 0.0883,
       "share_max_score": 0.4928,
+      "walkability_index": 82.9,
       "weighted_mean_score": 5.56
     }
   },

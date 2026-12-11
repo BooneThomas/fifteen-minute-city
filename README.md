@@ -36,6 +36,7 @@ flowchart LR
 | Pop-weighted mean | — | 6.74 | — |
 | Gini (equity) | 0.262 | 0.214 | 0.168 |
 | Desert (score ≤ 2) | 19.7% | 15.0% | 8.8% |
+| Walkability index | 72.9 | 78.3 | 82.9 |
 | Bottleneck | Culture (50.9%) | Healthcare (57.4%) | Groceries (67.4%) |
 
 *Source: `results/summary.csv`. All three cities use real OSM data.*
