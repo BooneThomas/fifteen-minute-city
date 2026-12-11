@@ -79,11 +79,21 @@ def test_inspect_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def
     mock.assert_called_once_with("gent")
 
 
-def test_whatif_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+def test_whatif_dispatches_fixture(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     from unittest.mock import MagicMock
 
     mock = MagicMock(return_value={"delta": 0.1})
     monkeypatch.setattr("fifteen.whatif.what_if_fixture", mock)
-    ret = main(["what-if", "--category", "education", "--lat", "51.05", "--lng", "3.72"])
+    ret = main(["what-if", "--category", "education", "--lat", "51.05", "--lng", "3.72", "--fixture"])
     assert ret == 0
     mock.assert_called_once_with(category="education", lat=51.05, lng=3.72)
+
+
+def test_whatif_dispatches_real(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    from unittest.mock import MagicMock
+
+    mock = MagicMock(return_value={"improved_hexagons": 5})
+    monkeypatch.setattr("fifteen.whatif.cmd_whatif", mock)
+    ret = main(["what-if", "--category", "culture", "--lat", "51.05", "--lng", "3.72", "--city", "gent"])
+    assert ret == 0
+    mock.assert_called_once_with(city_key="gent", category="culture", lat=51.05, lng=3.72)

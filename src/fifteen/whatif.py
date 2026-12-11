@@ -116,6 +116,40 @@ def what_if(
     return result
 
 
+def cmd_whatif(
+    city_key: str,
+    category: str,
+    lat: float,
+    lng: float,
+    speed_kmh: float = 4.8,
+    threshold_min: float = 15.0,
+) -> dict[str, Any]:
+    """Run what-if on real city data."""
+    import osmnx as ox
+
+    from fifteen.config import load_config
+
+    config = load_config()
+    if city_key not in config.cities:
+        return {"error": f"Unknown city: {city_key}"}
+
+    data_dir = PROJECT_ROOT / "data"
+    network_path = data_dir / f"{city_key}_network.graphml"
+    geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
+
+    if not network_path.exists():
+        logger.warning(f"No network data for {city_key}. Run download first.")
+        return {"error": f"No network data for {city_key}"}
+    if not geojson_path.exists():
+        logger.warning(f"No results for {city_key}. Run pipeline first.")
+        return {"error": f"No results for {city_key}"}
+
+    graph = ox.load_graphml(network_path)
+    graph_undir = graph.to_undirected()
+
+    return what_if(geojson_path, graph_undir, category, lat, lng, speed_kmh, threshold_min)
+
+
 def what_if_fixture(
     category: str = "education",
     lat: float = 51.0489,

@@ -50,6 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
     wi.add_argument("--category", required=True, help="Category (e.g. education)")
     wi.add_argument("--lat", required=True, type=float, help="Latitude (WGS84)")
     wi.add_argument("--lng", required=True, type=float, help="Longitude (WGS84)")
+    wi.add_argument("--city", choices=cities, default="gent", help="City to analyse")
     wi.add_argument("--fixture", action="store_true", help="Use fixture graph")
 
     return parser
@@ -95,13 +96,23 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "what-if":
         import json
 
-        from fifteen.whatif import what_if_fixture
+        if args.fixture:
+            from fifteen.whatif import what_if_fixture
 
-        result = what_if_fixture(
-            category=args.category,
-            lat=args.lat,
-            lng=args.lng,
-        )
+            result = what_if_fixture(
+                category=args.category,
+                lat=args.lat,
+                lng=args.lng,
+            )
+        else:
+            from fifteen.whatif import cmd_whatif
+
+            result = cmd_whatif(
+                city_key=args.city,
+                category=args.category,
+                lat=args.lat,
+                lng=args.lng,
+            )
         print(json.dumps(result, indent=2))
         return 0
     else:
