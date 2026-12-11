@@ -169,7 +169,7 @@ The boundary filter excluded hexagons falling outside each city's municipal boun
 |---|---|---|
 | H1 (central vs outer) | **Supported** (all three cities) | Ghent: 42.9% full score overall; Eindhoven: 47.7% area-weighted but 84.0% population-weighted; Leuven: 49.3% full. All three maps show clear core/periphery gradients. Buffer zone exclusions: Ghent 1,064 (43.2%), Eindhoven 691 (43.2%), Leuven 599 (55.1%). |
 | H2 (OSM completeness) | **Partially supported** | Eindhoven has fewer healthcare features (90 vs 323 Ghent, 141 Leuven) despite similar area. Healthcare reachability: Eindhoven 57.4% < Ghent 61.8% < Leuven 69.0%. This may reflect NL mapping practices for healthcare. Culture: Ghent 50.9% < Leuven 70.4% < Eindhoven 73.8%. Cross-country differences are visible but cannot be fully disentangled from real urban differences. |
-| H3 (threshold > speed) | **Supported** (all three cities) | Ghent: threshold 10→20 at 4.8: +29.7pp; speed 4.0→5.0 at 15: +10.2pp. Eindhoven: threshold +40.9pp; speed +12.2pp. Leuven: threshold +39.8pp; speed +10.6pp. Threshold has ~3× the effect in all three cities. |
+| H3 (threshold > speed) | **Supported** (all three cities) | Ghent: threshold 10→20 at 4.8: +29.7pp; speed 4.0→5.0 at 15: +10.2pp. Eindhoven: threshold +40.9pp; speed +12.2pp. Leuven: threshold +39.8pp; speed +11.7pp. Threshold has ~3× the effect in all three cities. |
 | H4 (buffer effect) | **Supported** (all three cities) | Ghent 1,064/2,464 (43.2%), Eindhoven 691/1,598 (43.2%), Leuven 599/1,086 (55.1%) hexagons excluded. Leuven's higher exclusion rate reflects its more compact boundary relative to the buffered network. |
 
 ---
