@@ -1,0 +1,167 @@
+/* Layout and colours for the 15-minute city map. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#sidebar {
+  width: 340px;
+  min-width: 280px;
+  overflow-y: auto;
+  padding: 16px;
+  background: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#map {
+  flex: 1;
+  min-width: 0;
+}
+
+h1 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+h2 {
+  font-size: 1rem;
+  color: #495057;
+  margin-top: 8px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.control-group select,
+.control-group input[type="range"] {
+  width: 100%;
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-group button {
+  flex: 1;
+  padding: 6px 12px;
+  border: 1px solid #adb5bd;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+
+.btn-group button.active {
+  background: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.summary-table th, .summary-table td {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.summary-table th {
+  background: #e9ecef;
+}
+
+.limitations {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 0.8rem;
+}
+
+.limitations strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+#legend {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 18px;
+  height: 14px;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.how-it-works {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.how-it-works ol {
+  padding-left: 18px;
+}
+
+.links {
+  font-size: 0.8rem;
+  margin-top: auto;
+}
+
+.links a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+#attribution {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+/* Mobile: sidebar collapses to top bar */
+@media (max-width: 720px) {
+  body { flex-direction: column; }
+  #sidebar {
+    width: 100%;
+    max-height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid #dee2e6;
+  }
+}

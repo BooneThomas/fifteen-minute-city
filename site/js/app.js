@@ -1,0 +1,228 @@
+/**
+ * Map application: data loading, controls, hex layer, tooltips.
+ * Depends on Leaflet (L) and scale.js (scoreColour, minutesColour, etc.)
+ */
+(function () {
+  'use strict';
+
+  // City centres (approximate)
+  var CITIES = {
+    gent: { lat: 51.054, lng: 3.7174, zoom: 13, name: 'Ghent' },
+    eindhoven: { lat: 51.4416, lng: 5.4697, zoom: 13, name: 'Eindhoven' },
+  };
+
+  // Base path for data files (works under /fifteen-minute-city/ on GitHub Pages)
+  var basePath = (function () {
+    var path = window.location.pathname;
+    // If served from a subdirectory, include it
+    var idx = path.lastIndexOf('/');
+    return idx > 0 ? path.substring(0, idx + 1) : '/';
+  })();
+
+  // State
+  var state = {
+    city: 'gent',
+    layer: 'score',
+    threshold: 15,
+    opacity: 0.7,
+    data: {},       // { gent: geojson, eindhoven: geojson }
+    summary: null,  // summary.json content
+  };
+
+  // Map
+  var map = L.map('map', { zoomControl: true }).setView(
+    [CITIES.gent.lat, CITIES.gent.lng], CITIES.gent.zoom
+  );
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 18,
+  }).addTo(map);
+
+  var hexLayer = null;
+
+  // --- Data loading ---
+
+  function loadData(city, callback) {
+    if (state.data[city]) { callback(); return; }
+    var url = basePath + 'data/' + city + '_hex.geojson';
+    fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (json) {
+        state.data[city] = json;
+        callback();
+      })
+      .catch(function (err) {
+        console.error('Failed to load ' + city + ' data:', err);
+      });
+  }
+
+  function loadSummary() {
+    fetch(basePath + 'data/summary.json')
+      .then(function (r) { return r.json(); })
+      .then(function (json) {
+        state.summary = json;
+        updateSummaryTable();
+      })
+      .catch(function (err) { console.error('Failed to load summary:', err); });
+  }
+
+  // --- Rendering ---
+
+  function styleFeature(feature) {
+    var props = feature.properties;
+    var colour;
+
+    if (state.layer === 'score') {
+      // Recompute score for the current threshold
+      var score = recomputeScore(props, state.threshold);
+      colour = scoreColour(score);
+    } else {
+      var minCol = 'min_' + state.layer;
+      colour = minutesColour(props[minCol]);
+    }
+
+    return {
+      fillColor: colour,
+      fillOpacity: state.opacity,
+      weight: 0.5,
+      color: '#666',
+      opacity: 0.3,
+    };
+  }
+
+  function recomputeScore(props, threshold) {
+    var categories = [
+      'groceries', 'healthcare', 'education', 'green_space',
+      'public_transport', 'culture', 'sport',
+    ];
+    var score = 0;
+    for (var i = 0; i < categories.length; i++) {
+      var val = props['min_' + categories[i]];
+      if (val !== null && val !== undefined && val <= threshold) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  function onEachFeature(feature, layer) {
+    layer.on('click', function () { showPopup(feature, layer); });
+    layer.on('mouseover', function () { showPopup(feature, layer); });
+  }
+
+  function showPopup(feature, layer) {
+    var p = feature.properties;
+    var score = recomputeScore(p, state.threshold);
+    var html = '<b>Score: ' + score + ' / 7</b><br>';
+    var categories = [
+      ['groceries', 'Groceries'], ['healthcare', 'Healthcare'],
+      ['education', 'Education'], ['green_space', 'Green space'],
+      ['public_transport', 'Public transport'], ['culture', 'Culture'],
+      ['sport', 'Sport'],
+    ];
+    for (var i = 0; i < categories.length; i++) {
+      var key = categories[i][0];
+      var name = categories[i][1];
+      var val = p['min_' + key];
+      var reachable = val !== null && val !== undefined && val <= state.threshold;
+      var icon = reachable ? '✓' : '✗';
+      html += icon + ' ' + name + ': ' + formatMinutes(val) + '<br>';
+    }
+    layer.bindPopup(html, { maxWidth: 250 }).openPopup();
+  }
+
+  function updateHexLayer() {
+    var geojson = state.data[state.city];
+    if (!geojson) return;
+
+    if (hexLayer) { map.removeLayer(hexLayer); }
+
+    hexLayer = L.geoJSON(geojson, {
+      style: styleFeature,
+      onEachFeature: onEachFeature,
+    }).addTo(map);
+  }
+
+  function updateLegend() {
+    var legendEl = document.getElementById('legend');
+    var items;
+
+    if (state.layer === 'score') {
+      items = scoreLegend();
+    } else {
+      items = minutesLegend();
+    }
+
+    legendEl.innerHTML = items.map(function (item) {
+      return '<div class="legend-item">' +
+        '<div class="legend-swatch" style="background:' + item.colour + '"></div>' +
+        '<span>' + item.label + '</span></div>';
+    }).join('');
+  }
+
+  function updateSummaryTable() {
+    var body = document.getElementById('summary-body');
+    if (!state.summary || !state.summary.cities) { body.innerHTML = ''; return; }
+
+    var gent = state.summary.cities.gent || {};
+    var eindhoven = state.summary.cities.eindhoven || {};
+
+    var rows = [
+      ['Hexagons', gent.n_hex || '—', eindhoven.n_hex || '—'],
+      ['Mean score', gent.mean_score || '—', eindhoven.mean_score || '—'],
+      ['Full score (%)', pct(gent.share_max_score), pct(eindhoven.share_max_score)],
+    ];
+
+    body.innerHTML = rows.map(function (r) {
+      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+    }).join('');
+  }
+
+  function pct(val) {
+    if (val === undefined || val === null) return '—';
+    return (val * 100).toFixed(1) + '%';
+  }
+
+  // --- Controls ---
+
+  document.getElementById('city-buttons').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn || !btn.dataset.city) return;
+    state.city = btn.dataset.city;
+    // Update button styles
+    var buttons = document.querySelectorAll('#city-buttons button');
+    for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+    btn.classList.add('active');
+    // Pan map
+    var c = CITIES[state.city];
+    map.setView([c.lat, c.lng], c.zoom);
+    // Load and render
+    loadData(state.city, function () { updateHexLayer(); });
+  });
+
+  document.getElementById('layer-select').addEventListener('change', function (e) {
+    state.layer = e.target.value;
+    updateHexLayer();
+    updateLegend();
+  });
+
+  document.getElementById('threshold-select').addEventListener('change', function (e) {
+    state.threshold = parseInt(e.target.value, 10);
+    document.getElementById('threshold-label').textContent = state.threshold;
+    updateHexLayer();
+  });
+
+  document.getElementById('opacity-slider').addEventListener('input', function (e) {
+    state.opacity = parseInt(e.target.value, 10) / 100;
+    document.getElementById('opacity-label').textContent = e.target.value;
+    updateHexLayer();
+  });
+
+  // --- Init ---
+
+  loadSummary();
+  updateLegend();
+  loadData('gent', function () { updateHexLayer(); });
+
+})();

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15-Minute City: Ghent vs Eindhoven</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sidebar">
+    <h1>15-Minute City</h1>
+    <p style="font-size:0.85rem;color:#495057">Walking access in Ghent and Eindhoven</p>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>City</label>
+        <div class="btn-group" id="city-buttons">
+          <button data-city="gent" class="active">Ghent</button>
+          <button data-city="eindhoven">Eindhoven</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Layer</label>
+        <select id="layer-select">
+          <option value="score">Score (0–7 categories)</option>
+          <option value="groceries">Minutes to Groceries</option>
+          <option value="healthcare">Minutes to Healthcare</option>
+          <option value="education">Minutes to Education</option>
+          <option value="green_space">Minutes to Green space</option>
+          <option value="public_transport">Minutes to Public transport</option>
+          <option value="culture">Minutes to Culture</option>
+          <option value="sport">Minutes to Sport</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Threshold: <span id="threshold-label">15</span> min</label>
+        <select id="threshold-select">
+          <option value="10">10 min</option>
+          <option value="15" selected>15 min</option>
+          <option value="20">20 min</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Opacity: <span id="opacity-label">70</span>%</label>
+        <input type="range" id="opacity-slider" min="10" max="100" value="70">
+      </div>
+    </div>
+
+    <h2>Legend</h2>
+    <div id="legend"></div>
+
+    <h2>Summary</h2>
+    <table class="summary-table" id="summary-table">
+      <thead><tr><th></th><th>Ghent</th><th>Eindhoven</th></tr></thead>
+      <tbody id="summary-body"></tbody>
+    </table>
+
+    <div class="limitations">
+      <strong>Limitations</strong>
+      <ul style="padding-left:16px;margin:0">
+        <li>Data from OpenStreetMap — missing destinations look like real gaps.</li>
+        <li>Walking speed is a single number (4.8 km/h); not everyone walks the same.</li>
+        <li>Nearest destination only — quality, capacity and opening hours are not measured.</li>
+        <li>Results belong to a single data snapshot; OSM changes daily.</li>
+      </ul>
+    </div>
+
+    <div class="how-it-works">
+      <h2>How it works</h2>
+      <ol>
+        <li>Download the walking network and destinations from OpenStreetMap.</li>
+        <li>Compute shortest walking distance from every street node to the nearest destination of each category.</li>
+        <li>Assign nodes to H3 hexagons; take the median distance per hexagon.</li>
+        <li>Convert metres to minutes at 4.8 km/h; count how many categories are within the threshold.</li>
+        <li>Compare the two cities and test sensitivity to speed and threshold.</li>
+      </ol>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/BooneThomas/fifteen-minute-city">Repository</a>
+      <span id="attribution">
+        Data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL 1.0).
+        Tiles: © OpenStreetMap contributors.
+      </span>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/scale.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
