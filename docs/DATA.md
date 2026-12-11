@@ -1,26 +1,41 @@
 # Data Description
 
-**FIXTURE DATA** — Overpass was unreachable during the build. All numbers below
-are from the hand-made fixture graph (8 nodes, 7 edges, Ghent-area coordinates).
-Replace with real data by running `python -m fifteen download --city all` when
-Overpass recovers.
+**PARTIAL DATA** — Overpass became unreachable during the build. The Gent boundary
+and walking network were downloaded before the outage; destination files and data
+for Eindhoven and Leuven are missing. The pipeline results use the fixture graph
+(8 nodes, 7 edges). Replace with real data by running `python -m fifteen download
+--city all` when Overpass recovers.
 
 ---
 
 ## Study areas
 
-| Field | Ghent (fixture) | Eindhoven (fixture) | Leuven (fixture) |
+| Field | Ghent (real) | Eindhoven (not downloaded) | Leuven (not downloaded) |
 |---|---|---|---|
-| Boundary area (km²) | N/A | N/A | N/A |
+| Boundary area (km²) | 157.64 | — | — |
 | OSM boundary query | `Gent, Oost-Vlaanderen, Belgium` | `Eindhoven, Noord-Brabant, Netherlands` | `Leuven, Vlaams-Brabant, Belgium` |
 | CRS | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) | EPSG:32631 (UTM 31N) |
 | Buffer | 1,500 m | 1,500 m | 1,500 m |
 
-Boundary data was not downloaded because all three Overpass endpoints were
-unreachable. The fixture graph uses coordinates near Ghent (lat ≈ 51.05,
-lon ≈ 3.72) for all three cities.
+The Gent boundary was downloaded before the Overpass outage. Eindhoven and
+Leuven boundaries were not downloaded. The pipeline results use the fixture graph
+(coordinates near Ghent, lat ≈ 51.05, lon ≈ 3.72) for all three cities.
 
 ## Walking network
+
+### Ghent (real, partially downloaded)
+
+| Metric | Value |
+|---|---|
+| Nodes | 27,174 |
+| Edges | 71,300 |
+| Total network length | 3,782.6 km |
+| Network type | `walk` (osmnx) |
+
+Source: `data/gent_network.graphml` (downloaded before the Overpass outage).
+Destinations were not downloaded, so the full pipeline could not run on real data.
+
+### Fixture graph (used for pipeline results)
 
 | Metric | Fixture value |
 |---|---|
