@@ -405,12 +405,14 @@ SCORE
   Per hexagoon: 0–7 = aantal categorieën bereikbaar binnen de drempel
   Mean score: Gent 4,85 · Eindhoven 5,28 · Leuven 5,56
   Share full: Gent 42,9% · Eindhoven 47,7% · Leuven 49,3%
+  Gini:       Gent 0,262 · Eindhoven 0,214 · Leuven 0,168
 
 COMMANDO'S
   python -m fifteen download --city all
   python -m fifteen run --city all [--offline] [--fixture]
   python -m fifteen analyse
   python -m fifteen export-site
+  python -m fifteen stats           # snel overzicht in terminal
   bash scripts/reproduce.sh [--fixture]
 
 BEPERKINGEN
@@ -420,12 +422,13 @@ BEPERKINGEN
   ✗ Snapshot, geen realtime
   ✗ Bevolkingsdata alleen voor Eindhoven (CBS), BE = proxy
 
-BESLISSINGEN (ADR 1–10)
-  1 Stack: Python 3.12          6 Afstanden: meters, later minuten
-  2 Tests: 4 lagen              7 Proxy: n_nodes per hexagoon
-  3 CRS: UTM 31N + WGS84       8 Site: vendored Leaflet, geen CDN
-  4 Gebied: hele gemeente       9 Derde stad: Leuven
-  5 Categorieën: 7 + regels    10 Bevolking: CBS 100m (NL) via WFS
+BESLISSINGEN (ADR 1–11)
+  1 Stack: Python 3.12          7 Proxy: n_nodes per hexagoon
+  2 Tests: 4 lagen              8 Site: vendored Leaflet, geen CDN
+  3 CRS: UTM 31N + WGS84       9 Derde stad: Leuven
+  4 Gebied: hele gemeente      10 Bevolking: CBS 100m (NL) via WFS
+  5 Categorieën: 7 + regels   11 Mail.ru Overpass endpoint
+  6 Afstanden: meters, later minuten
 ```
 
 ---
