@@ -143,3 +143,13 @@ class TestCSVConsistency:
         cat = pd.read_csv(RESULTS_DIR / "category_access.csv")
         assert (cat["share_reachable"] >= 0).all()
         assert (cat["share_reachable"] <= 1).all()
+
+    def test_gini_scores_plausible(self) -> None:
+        import pandas as pd
+
+        summary = pd.read_csv(RESULTS_DIR / "summary.csv")
+        assert "gini_score" in summary.columns
+        for _, row in summary.iterrows():
+            g = row["gini_score"]
+            assert 0 <= g <= 1, f"{row['city_key']}: Gini {g} out of [0, 1]"
+            assert g < 0.5, f"{row['city_key']}: Gini {g} unexpectedly high for city scores"
