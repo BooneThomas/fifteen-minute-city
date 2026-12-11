@@ -1,0 +1,15 @@
+city,city_key,category,share_reachable,median_min
+Eindhoven,eindhoven,groceries,1.0,4.5
+Eindhoven,eindhoven,healthcare,1.0,5.5
+Eindhoven,eindhoven,education,1.0,9.0
+Eindhoven,eindhoven,green_space,1.0,5.5
+Eindhoven,eindhoven,public_transport,1.0,2.5
+Eindhoven,eindhoven,culture,1.0,5.5
+Eindhoven,eindhoven,sport,1.0,4.5
+Ghent,gent,groceries,1.0,4.5
+Ghent,gent,healthcare,1.0,5.5
+Ghent,gent,education,1.0,9.0
+Ghent,gent,green_space,1.0,5.5
+Ghent,gent,public_transport,1.0,2.5
+Ghent,gent,culture,1.0,5.5
+Ghent,gent,sport,1.0,4.5

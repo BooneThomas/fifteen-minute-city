@@ -1,0 +1,79 @@
+{
+  "attribution": "Data: OpenStreetMap contributors (ODbL 1.0)",
+  "cities": {
+    "eindhoven": {
+      "categories": {
+        "culture": {
+          "median_min": 5.5,
+          "share_reachable": 1.0
+        },
+        "education": {
+          "median_min": 9.0,
+          "share_reachable": 1.0
+        },
+        "green_space": {
+          "median_min": 5.5,
+          "share_reachable": 1.0
+        },
+        "groceries": {
+          "median_min": 4.5,
+          "share_reachable": 1.0
+        },
+        "healthcare": {
+          "median_min": 5.5,
+          "share_reachable": 1.0
+        },
+        "public_transport": {
+          "median_min": 2.5,
+          "share_reachable": 1.0
+        },
+        "sport": {
+          "median_min": 4.5,
+          "share_reachable": 1.0
+        }
+      },
+      "mean_score": 7.0,
+      "n_hex": 5,
+      "name": "Eindhoven",
+      "share_max_score": 1.0,
+      "weighted_mean_score": 7.0
+    },
+    "gent": {
+      "categories": {
+        "culture": {
+          "median_min": 5.5,
+          "share_reachable": 1.0
+        },
+        "education": {
+          "median_min": 9.0,
+          "share_reachable": 1.0
+        },
+        "green_space": {
+          "median_min": 5.5,
+          "share_reachable": 1.0
+        },
+        "groceries": {
+          "median_min": 4.5,
+          "share_reachable": 1.0
+        },
+        "healthcare": {
+          "median_min": 5.5,
+          "share_reachable": 1.0
+        },
+        "public_transport": {
+          "median_min": 2.5,
+          "share_reachable": 1.0
+        },
+        "sport": {
+          "median_min": 4.5,
+          "share_reachable": 1.0
+        }
+      },
+      "mean_score": 7.0,
+      "n_hex": 5,
+      "name": "Ghent",
+      "share_max_score": 1.0,
+      "weighted_mean_score": 7.0
+    }
+  }
+}
