@@ -100,8 +100,10 @@ Bron: `results/summary.csv` → mean_score = 7,0 voor alle 5 hexagonen.
 | 6 | Afstanden in meters | Meters opslaan, snelheid later toepassen | Minuten opslaan bij één snelheid | ...er maar één scenario was (geen gevoeligheidsanalyse) |
 | 7 | Residentiële proxy | n_nodes per hexagoon | Bevolkingsrasters downloaden | ...er een open, gratis, uniforme bron voor BE en NL was |
 | 8 | Statische site | Vendored Leaflet, geen framework | React + Mapbox GL | ...de kaart interactieve filtering nodig had |
+| 9 | Derde stad: Leuven | Config-only toevoeging | Utrecht (tweede NL-stad) | ...ik meer diversiteit in landentypes wilde |
+| 10 | Bevolkingsdata | CBS 100 m via PDOK WFS (NL); Statbel handmatig (BE) | Eurostat GEOSTAT 1 km | ...Statbel programmatisch bereikbaar was |
 
-Bron: `docs/decisions/ADR-001` t/m `ADR-008`.
+Bron: `docs/decisions/ADR-001` t/m `ADR-010`.
 
 ---
 
@@ -202,7 +204,7 @@ of openingstijden. Een hexagoon met score 7 kan een slechte buurt zijn als de vo
 er slecht zijn."
 
 **20. Wat zou je anders doen met meer tijd?**
-"Echte bevolkingsdata gebruiken in plaats van de n_nodes-proxy. Een fietsnetwerk toevoegen
+"De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
 ---
@@ -212,7 +214,7 @@ er slecht zijn."
 | Zwak punt | Hoe het te zeggen |
 |---|---|
 | Alleen fixture-data | "De pipeline is volledig gebouwd en getest, maar de Overpass API was onbereikbaar. Alle resultaten zijn van een test-graaf. De eigenaar kan echte data genereren met één commando." |
-| Geen bevolkingsdata | "Ik gebruik het aantal knooppunten per hexagoon als proxy. Dat is ruw. Met meer tijd zou ik CBS/Statbel-rasters gebruiken." |
+| Beperkte bevolkingsdata | "Voor Eindhoven heb ik CBS-data (100 m-raster, 322.000 inwoners). Voor Gent en Leuven gebruik ik het aantal knooppunten als proxy omdat Statbel handmatig gedownload moet worden." |
 | OSM-volledigheid | "OpenStreetMap is niet compleet. Een missende bestemming ziet eruit als een echt gat. Ik benoem dit expliciet op de kaart en in de analyse." |
 | Eén loopsnelheid | "4,8 km/h is een gemiddelde. Ouderen, kinderen en mensen met een beperking lopen langzamer. De gevoeligheidsanalyse test 4,0 en 5,0 km/h." |
 | Geen hoogteverschil | "Het model neemt vlak terrein aan. In Gent en Leuven zijn er heuvels; in Eindhoven is het vlak. Dat beïnvloedt de werkelijke looptijd." |
@@ -398,13 +400,14 @@ BEPERKINGEN
   ✗ Eén loopsnelheid, geen hoogteverschil
   ✗ OSM kan onvolledig zijn
   ✗ Snapshot, geen realtime
-  ✗ Proxy voor bewoning, geen bevolkingsdata
+  ✗ Bevolkingsdata alleen voor Eindhoven (CBS), BE = proxy
 
-BESLISSINGEN (ADR 1–8)
-  1 Stack: Python 3.12          5 Categorieën: 7 + geometrieregels
-  2 Tests: 4 lagen              6 Afstanden: meters, later minuten
-  3 CRS: UTM 31N + WGS84       7 Proxy: n_nodes per hexagoon
-  4 Gebied: hele gemeente       8 Site: vendored Leaflet, geen CDN
+BESLISSINGEN (ADR 1–10)
+  1 Stack: Python 3.12          6 Afstanden: meters, later minuten
+  2 Tests: 4 lagen              7 Proxy: n_nodes per hexagoon
+  3 CRS: UTM 31N + WGS84       8 Site: vendored Leaflet, geen CDN
+  4 Gebied: hele gemeente       9 Derde stad: Leuven
+  5 Categorieën: 7 + regels    10 Bevolking: CBS 100m (NL) via WFS
 ```
 
 ---
