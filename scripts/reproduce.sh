@@ -33,7 +33,14 @@ else
 fi
 
 echo "=== Step 4: Run pipeline ==="
+BACKED_UP=0
 if [ "$FIXTURE" -eq 1 ]; then
+  # Back up real results so the fixture run does not overwrite them
+  if [ -f results/gent_hex.geojson ] && ! grep -q '"fixture"' results/gent_hex.geojson 2>/dev/null; then
+    cp -r results results.bak
+    cp -r site/data site/data.bak 2>/dev/null || true
+    BACKED_UP=1
+  fi
   .venv/bin/python -m fifteen run --fixture
 else
   if [ -f data/gent_network.graphml ] && [ -f data/eindhoven_network.graphml ] && [ -f data/leuven_network.graphml ]; then
@@ -53,6 +60,17 @@ echo "=== Step 6: Export site data ==="
 
 echo "=== Step 7: Generate plots ==="
 .venv/bin/python -m fifteen plots
+
+# Restore real results if we backed them up
+if [ "$BACKED_UP" -eq 1 ]; then
+  echo "=== Restoring real data results ==="
+  rm -rf results
+  mv results.bak results
+  if [ -d site/data.bak ]; then
+    rm -rf site/data
+    mv site/data.bak site/data
+  fi
+fi
 
 echo "=== Step 8: Node.js scale tests ==="
 if command -v node &> /dev/null; then

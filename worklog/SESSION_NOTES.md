@@ -2,18 +2,17 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 07:11 CET
-- **What I just did:** Gent pipeline completed on real data: 1,400 hexagons, mean score 4.85/7, 42.9% full score. Updated DATA.md, ANALYSIS.md, README with real numbers. Committed and pushed.
-- **Next step:** Wait for Eindhoven download (education category in progress), then run Eindhoven pipeline. Leuven queued behind lock.
+- **Last update:** 2026-12-11 07:25 CET
+- **What I just did:** Eindhoven pipeline completed on real data: 907 hexagons, mean 5.28/7, pop-weighted 6.74. Updated all docs. Leuven downloading (last category: sport).
+- **Next step:** Wait for Leuven sport download to finish, run Leuven pipeline, update all docs with 3-city results.
 - **Open problems:**
-  - Eindhoven downloading via Mail.ru (network done, groceries + healthcare done, education in progress)
-  - Leuven queued behind Eindhoven's flock
+  - Leuven: sport category downloading (last one)
   - PAT lacks workflow scope (owner task)
-- **Background jobs:** PID 211272 (Eindhoven download), PID 211168 (Leuven download, waiting for lock)
+- **Background jobs:** PID 211168 (Leuven download, sport category)
 - **Git status:** Clean. Everything pushed.
-- **Test count:** 187 passed, 99% coverage
-- **Last push:** abccce5 at 07:11 CET
-- **Total commits:** 133
+- **Test count:** 202 passed (+ 35 data tests), 99.76% coverage
+- **Last push:** b7830be at 07:24 CET
+- **Total commits:** 141
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
