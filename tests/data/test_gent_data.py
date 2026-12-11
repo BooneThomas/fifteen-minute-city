@@ -48,3 +48,42 @@ class TestGentBoundary:
         bp = b.to_crs("EPSG:32631")
         area_km2 = float(bp.geometry.area.sum()) / 1e6
         assert 100 < area_km2 < 250
+
+
+CATEGORIES = [
+    "groceries",
+    "healthcare",
+    "education",
+    "green_space",
+    "public_transport",
+    "culture",
+    "sport",
+]
+
+_all_dests_exist = all(
+    (DATA_DIR / f"gent_dest_{c}.gpkg").exists() for c in CATEGORIES
+)
+
+
+@pytest.mark.skipif(not _all_dests_exist, reason="Gent destination data not downloaded")
+class TestGentDestinations:
+    @pytest.mark.parametrize("category", CATEGORIES)
+    def test_destination_count(self, category: str) -> None:
+        import geopandas as gpd
+
+        gdf = gpd.read_file(DATA_DIR / f"gent_dest_{category}.gpkg")
+        assert len(gdf) > 0, f"No features for {category}"
+
+    @pytest.mark.parametrize("category", CATEGORIES)
+    def test_destination_crs(self, category: str) -> None:
+        import geopandas as gpd
+
+        gdf = gpd.read_file(DATA_DIR / f"gent_dest_{category}.gpkg")
+        assert gdf.crs is not None
+        assert gdf.crs.to_epsg() == 4326
+
+    def test_groceries_minimum(self) -> None:
+        import geopandas as gpd
+
+        gdf = gpd.read_file(DATA_DIR / "gent_dest_groceries.gpkg")
+        assert len(gdf) > 100
