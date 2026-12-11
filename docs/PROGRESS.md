@@ -87,6 +87,7 @@ python -m fifteen download --city all
 python -m fifteen run --city all
 python -m fifteen analyse
 python -m fifteen export-site
+python -m fifteen plots
 
 # Verify
 python -m pytest -q
