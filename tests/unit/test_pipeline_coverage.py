@@ -267,6 +267,54 @@ class TestLoadCityDataSuccess:
         assert len(dests["healthcare"]) == 0
 
 
+class TestRunCity:
+    def test_run_city_with_mini_graph(self, tmp_path: Path) -> None:
+        import geopandas as gpd
+        from shapely.geometry import Point
+
+        from fifteen.pipeline import run_city
+
+        config = load_config()
+        city = CityConfig(
+            key="test",
+            name="Test",
+            osm_query="Test",
+            country="BE",
+            crs="EPSG:32631",
+            buffer_m=1500,
+        )
+
+        g = nx.MultiDiGraph(crs="EPSG:4326")
+        g.add_node(1, x=3.720, y=51.050)
+        g.add_node(2, x=3.721, y=51.051)
+        g.add_node(3, x=3.722, y=51.052)
+        g.add_edge(1, 2, length=120.0)
+        g.add_edge(2, 1, length=120.0)
+        g.add_edge(2, 3, length=150.0)
+        g.add_edge(3, 2, length=150.0)
+
+        boundary = gpd.GeoDataFrame(
+            geometry=[Point(3.721, 51.051).buffer(0.01)],
+            crs="EPSG:4326",
+        )
+
+        raw_dests: dict[str, gpd.GeoDataFrame] = {}
+        for cat_key in config.category_order:
+            raw_dests[cat_key] = gpd.GeoDataFrame(
+                geometry=[Point(3.720, 51.050)],
+                crs="EPSG:4326",
+            )
+
+        with (
+            patch("fifteen.pipeline.RESULTS_DIR", tmp_path),
+            patch("fifteen.pipeline._save_distances"),
+        ):
+            hex_df = run_city(city, config, g, boundary, raw_dests)
+
+        assert len(hex_df) > 0
+        assert "score" in hex_df.columns
+
+
 class TestCmdAnalyse:
     def test_cmd_analyse_runs(self) -> None:
         from fifteen.pipeline import cmd_analyse

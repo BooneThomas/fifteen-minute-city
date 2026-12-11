@@ -48,7 +48,7 @@
 ## Phase 6: Hardening and reproducibility (≈30 min) ✓
 - [x] Error-path tests (missing files, zero sources, unknown commands)
 - [x] `scripts/reproduce.sh [--fixture]` — runs in 5s on fixture
-- [x] Quality checks pass: 180 tests (94% coverage), ruff clean, mypy clean
+- [x] Quality checks pass: 181 tests (96% coverage), ruff clean, mypy clean
 
 ## Phase 7: Final polish (≈45 min) ✓
 - [x] README: map link, method, results, how to run, limitations, attribution
