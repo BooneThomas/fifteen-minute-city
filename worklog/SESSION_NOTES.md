@@ -2,18 +2,18 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X2, X3, X5 done. X1 and X4 deferred.
-- **Last update:** 2026-12-11 04:10 CET
-- **What I just did:** Final polish — updated all docs for Leuven, expanded glossary, validated fresh clone, verified site HTTP serving. Restarted retry script with longer intervals (300s, 60 attempts).
+- **Last update:** 2026-12-11 04:22 CET
+- **What I just did:** Fixed plots.py to show all 3 cities (was hardcoded for 2). Updated ADR-003 references. Regenerated plots.
 - **Next step:** Monitor Overpass via background retry (PID 137993). If it recovers, the script auto-runs the full pipeline. Start wrap-up at 11:30 CET.
 - **Open problems:**
-  - Overpass API down on all endpoints since session start (02:39 CET). Two retry scripts running.
+  - Overpass API down on all endpoints since session start (02:39 CET). retry_v2.sh running.
   - PAT lacks workflow scope (owner task)
   - All results are fixture data (8-node hand-made graph, 5 hexagons, identical for all 3 cities)
-- **Background jobs:** retry_download.sh (PID 125861, old, may have exhausted attempts), retry_v2.sh (PID 137993, 300s intervals, 60 attempts)
+- **Background jobs:** retry_v2.sh (PID 137993, 300s intervals, 60 attempts)
 - **Git status:** Clean. Everything pushed.
 - **Test count:** 112 passed, 80.8% coverage
-- **Last push:** e81571f at 04:09 CET
-- **Total commits:** 28
+- **Last push:** ad5328a at 04:22 CET
+- **Total commits:** 35
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
