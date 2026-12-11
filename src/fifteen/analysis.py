@@ -65,7 +65,7 @@ def city_summary(
     score_data["share_score_gte_6"] = round(float((scores >= min(6, n_cats)).mean()), 4)
     score_data["mean_score"] = round(float(scores.mean()), 2)
 
-    # Weighted versions
+    # Proxy-weighted versions
     if "weight_residential" in df.columns:
         w = df["weight_residential"]
         w_total = w.sum()
@@ -74,6 +74,19 @@ def city_summary(
             score_data["weighted_share_max_score"] = round(
                 float(((scores == n_cats) * w).sum() / w_total), 4
             )
+
+    # Population-weighted versions
+    if "weight_population" in df.columns:
+        wp = df["weight_population"]
+        wp_total = wp.sum()
+        if wp_total > 0:
+            score_data["pop_weighted_mean_score"] = round(
+                float((scores * wp).sum() / wp_total), 2
+            )
+            score_data["pop_weighted_share_max_score"] = round(
+                float(((scores == n_cats) * wp).sum() / wp_total), 4
+            )
+            score_data["total_population"] = int(df["population"].sum())
 
     # Per-category access
     cat_access: dict[str, dict[str, Any]] = {}
@@ -152,12 +165,28 @@ def run_analysis(config: AppConfig) -> int:
     all_category_access = []
     all_sensitivity = []
 
+    from fifteen.population import (
+        add_population_weight,
+        assign_population_to_h3,
+        load_population_grid,
+    )
+
+    pop_dir = PROJECT_ROOT / "data" / "population"
+
     for city_key, city in sorted(config.cities.items()):
         try:
             df = load_hex_df(city_key)
         except FileNotFoundError as e:
             logger.warning(str(e))
             continue
+
+        # Try to add population weighting
+        pop_path = pop_dir / f"{city_key}_population.json"
+        pop_grid = load_population_grid(pop_path)
+        if pop_grid:
+            h3_pop = assign_population_to_h3(pop_grid, params.h3_resolution)
+            df = add_population_weight(df, h3_pop)
+            logger.info(kv(action="population_loaded", city=city_key, cells=len(pop_grid)))
 
         # Main summary
         summary = city_summary(

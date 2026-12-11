@@ -43,6 +43,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("export-site", help="Export results to site/data/")
     sub.add_parser("plots", help="Generate result plots")
 
+    pop = sub.add_parser("download-population", help="Download population grid (CBS for NL)")
+    pop.add_argument("--city", choices=cities, default="all")
+
     wi = sub.add_parser("what-if", help="What-if: add a hypothetical destination")
     wi.add_argument("--category", required=True, help="Category (e.g. education)")
     wi.add_argument("--lat", required=True, type=float, help="Latitude (WGS84)")
@@ -85,6 +88,10 @@ def main(argv: list[str] | None = None) -> int:
         from fifteen.plots import generate_all_plots
 
         return generate_all_plots()
+    elif args.command == "download-population":
+        from fifteen.population import cmd_download_population
+
+        return cmd_download_population(args.city)
     elif args.command == "what-if":
         import json
 

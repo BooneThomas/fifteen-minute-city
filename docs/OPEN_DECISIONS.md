@@ -13,3 +13,4 @@ Decisions taken during the build that were not settled by the plan. Each has an 
 | 7 | Residential proxy | n_nodes per hexagon as proxy; no population data | Download population grids | ADR-007 | Low: add population column |
 | 8 | Static site | Vendored Leaflet 1.9.4, no framework, no CDN, no build step | React + Mapbox GL | ADR-008 | Medium: rewrite frontend |
 | 9 | Third city: Leuven | Config-only addition of Leuven | Utrecht (second NL city) | ADR-009 | Low: remove 6 lines from cities.yaml |
+| 10 | Population weighting data | CBS 100 m via PDOK WFS (NL); Statbel manual (BE) | European GEOSTAT 1 km grid | ADR-010 | Low: swap data source in population.py |
