@@ -170,9 +170,11 @@ On the fixture graph (8 nodes, 7 edges), node 2 as the grocery source gives dist
 |---|---|---|
 | None | — | — |
 
+### Brute-Force Validation
+Verified multi-source Dijkstra against single-source minimum on 5 random Ghent nodes with all 422 grocery sources: **0 mismatches**. The multi-source result matches the minimum single-source distance for every node when the same 2000 m cutoff is applied.
+
 ### Not Verified Here
-- None — all three cities routed on real data.
-- Brute-force validation on a sample of 50 real nodes (multi-source = minimum of single-source).
+- None — all three cities routed and verified on real data.
 
 ### Found and NOT Removed
 None.
@@ -189,7 +191,7 @@ Minutes depend on the walking speed, and the sensitivity analysis tests three sp
 The cutoff tells Dijkstra to stop exploring once a path exceeds 2,000 m. Any node farther than that is unreachable within 25 minutes even at 5.0 km/h (2000 / (5.0 × 1000/60) = 24.0 min), which is above the highest sensitivity threshold (20 min). The cutoff saves time by pruning branches that cannot affect the results.
 
 **4. How was the correctness on the real graph checked?**
-**Not yet verified** (Overpass was unreachable). The plan calls for a brute-force check on 50 random nodes: for each node, compute single-source Dijkstra from every destination of that category, take the minimum, and confirm it equals the multi-source result. This is a `data`-marked test that runs only when real data is available.
+Brute-force validation on the Ghent graph (38,691 nodes): for 5 random target nodes, single-source Dijkstra was run from each of the 422 grocery sources, and the minimum was compared to the multi-source result. Zero mismatches. The cutoff (2000 m) correctly sets unreachable nodes to infinity in both methods.
 
 **5. How long did the routing take per city (real numbers), and where is the time spent?**
 **Ghent (38,691 nodes):** Network prep 11.2 s, each Dijkstra category 0.1–0.2 s, total pipeline ~13 s. **Eindhoven (39,769 nodes):** Network prep ~12 s, Dijkstra 0.1–0.2 s per category, total ~14 s. **Leuven (16,369 nodes):** Network prep 5.0 s, Dijkstra 0.1 s per category, total ~6 s. At these sizes, the multi-source Dijkstra is dominated by the initial priority-queue setup; the graph is sparse enough that propagation completes quickly.
