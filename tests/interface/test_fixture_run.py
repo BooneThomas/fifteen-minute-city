@@ -16,7 +16,7 @@ def test_fixture_run_produces_geojson(tmp_path: Path, monkeypatch: object) -> No
     result = cmd_run(city="all", offline=False, fixture=True)
     assert result == 0
 
-    for city_key in ("gent", "eindhoven"):
+    for city_key in ("gent", "eindhoven", "leuven"):
         path = tmp_path / f"{city_key}_hex.geojson"
         assert path.exists(), f"Missing {city_key}_hex.geojson"
         data = json.loads(path.read_text())
@@ -48,7 +48,7 @@ def test_fixture_run_deterministic(tmp_path: Path, monkeypatch: object) -> None:
     monkeypatch.setattr(pipeline, "RESULTS_DIR", dir2)  # type: ignore[attr-defined]
     cmd_run(city="all", offline=False, fixture=True)
 
-    for name in ("gent_hex.geojson", "eindhoven_hex.geojson"):
+    for name in ("gent_hex.geojson", "eindhoven_hex.geojson", "leuven_hex.geojson"):
         assert (dir1 / name).read_text() == (dir2 / name).read_text()
 
 
@@ -57,7 +57,7 @@ def test_fixture_scores_all_seven() -> None:
     result = cmd_run(city="all", offline=False, fixture=True)
     assert result == 0
 
-    for city_key in ("gent", "eindhoven"):
+    for city_key in ("gent", "eindhoven", "leuven"):
         path = RESULTS_DIR / f"{city_key}_hex.geojson"
         if path.exists():
             data = json.loads(path.read_text())
