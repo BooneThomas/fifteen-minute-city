@@ -150,6 +150,50 @@ def test_cmd_stats_prints_summary(tmp_path: Path, capsys) -> None:  # type: igno
     assert "50.0%" in out
 
 
+def test_cmd_stats_population_and_bottleneck(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    """cmd_stats should print pop-weighted scores and bottleneck categories."""
+    from fifteen.analysis import cmd_stats
+
+    results = tmp_path / "results"
+    results.mkdir(parents=True, exist_ok=True)
+
+    summary = results / "summary.csv"
+    summary.write_text(
+        "n_hex,speed_kmh,threshold_min,share_max_score,"
+        "share_score_gte_6,mean_score,weighted_mean_score,"
+        "weighted_share_max_score,pop_weighted_mean_score,"
+        "pop_weighted_share_max_score,total_population,city,city_key\n"
+        "100,4.8,15.0,0.5,0.6,5.0,5.0,0.5,6.74,0.84,50000,"
+        "TestCity,test\n"
+    )
+
+    cat_csv = results / "category_access.csv"
+    cat_csv.write_text(
+        "city,city_key,category,share_reachable,median_min\n"
+        "TestCity,test,groceries,0.90,8.5\n"
+        "TestCity,test,healthcare,0.57,12.3\n"
+        "TestCity,test,education,0.80,9.1\n"
+    )
+
+    import fifteen.analysis as mod
+
+    orig = mod.RESULTS_DIR
+    mod.RESULTS_DIR = results
+    try:
+        ret = cmd_stats()
+    finally:
+        mod.RESULTS_DIR = orig
+
+    assert ret == 0
+    out = capsys.readouterr().out
+    assert "Pop-weighted" in out
+    assert "6.74" in out
+    assert "84.0%" in out
+    assert "Bottleneck" in out
+    assert "healthcare" in out
+    assert "57.0%" in out
+
+
 def test_cmd_stats_no_results(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
     """cmd_stats should return 1 when no results exist."""
     import fifteen.analysis as mod
