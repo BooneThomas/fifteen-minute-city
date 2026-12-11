@@ -2,18 +2,18 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 06:00 CET
-- **What I just did:** Added fixture graph structure tests, sensitivity grid validation, full pipeline consistency test. 174 tests, 91% coverage. All docs updated.
-- **Next step:** Monitor Overpass via retry script. Continue polish. Finalize at 11:30 CET.
+- **Last update:** 2026-12-11 06:10 CET
+- **What I just did:** Found and fixed critical bug: projected graphs lost WGS84 lat/lon, causing H3 assignment to use UTM coordinates. Fix: preserve lat/lon before projection. Added test. Updated DATA.md with real Gent stats (1,344 hexagons, 27,174 nodes).
+- **Next step:** Monitor Overpass. Continue looking for issues. Finalize at 11:30 CET.
 - **Open problems:**
   - Overpass API down on all endpoints since session start (02:39 CET). retry_v3.sh running (PID 158269).
   - PAT lacks workflow scope (owner task)
   - All results are fixture data (8-node hand-made graph, 5 hexagons, identical for all 3 cities)
 - **Background jobs:** retry_v3.sh (PID 158269, 120s intervals), monitor task buzi3vz69
 - **Git status:** Clean. Everything pushed.
-- **Test count:** 174 passed, 91% coverage
-- **Last push:** 6d89dd6 at 05:58 CET
-- **Total commits:** 85
+- **Test count:** 175 passed, 91% coverage
+- **Last push:** 228a665 at 06:08 CET
+- **Total commits:** 89
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
