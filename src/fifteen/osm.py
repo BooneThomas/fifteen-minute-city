@@ -367,6 +367,9 @@ def cmd_download(city_arg: str) -> int:
         for cat_key, gdf in raw_dests.items():
             path = DATA_DIR / f"{city.key}_dest_{cat_key}.gpkg"
             if len(gdf) > 0:
+                bad_cols = [c for c in gdf.columns if ":" in c and c != "geometry"]
+                if bad_cols:
+                    gdf = gdf.drop(columns=bad_cols)
                 gdf.to_file(path, driver="GPKG")
             dest_paths[cat_key] = path
             dest_counts[cat_key] = len(gdf)
