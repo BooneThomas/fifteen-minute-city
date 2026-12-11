@@ -429,7 +429,7 @@ The pipeline tries three endpoints with retries and backoff. If all fail, it use
 Unknown city keys are rejected by argparse (CLI) and by `_resolve_cities()` in `pipeline.py`. Missing config keys raise `KeyError` during YAML validation. Missing cached data prints a clear error and exits with code 1.
 
 **5. How long does a full run take on this VM (real number)?**
-The fixture pipeline takes 5 seconds total (including quality checks). Real data was not available due to the Overpass outage, but the routing on a city graph typically takes 1–5 seconds per category based on the graph size.
+The fixture pipeline takes 5 seconds total (including quality checks). On real data: Ghent (38,691 nodes) takes ~13 seconds total (11.2 s network prep, 7× 0.1–0.2 s per Dijkstra category). Eindhoven (39,769 nodes) is similar at ~14 seconds.
 
 ---
 
@@ -439,7 +439,7 @@ The fixture pipeline takes 5 seconds total (including quality checks). Real data
 
 ### What Was Built
 
-- **README.md**: map link, method description, main results table (fixture), how-to-run commands, project structure, test instructions, limitations, full attribution.
+- **README.md**: map link, method description, main results table (Ghent and Eindhoven real data), how-to-run commands, project structure, test instructions, limitations, full attribution.
 - **GLOSSARY.md**: expanded from 7 entries to 23, covering all terms from the plan (Dijkstra, multi-source shortest path, cutoff, connected component, edge effect, hexagon, median, snap distance, etc.).
 - **BUILD_LOG**: updated through Phase 5 (Phases 6-8 added in wrap-up).
 
