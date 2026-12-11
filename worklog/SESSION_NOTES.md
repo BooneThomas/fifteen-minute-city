@@ -2,23 +2,23 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 06:10 CET
-- **What I just did:** Found and fixed critical bug: projected graphs lost WGS84 lat/lon, causing H3 assignment to use UTM coordinates. Fix: preserve lat/lon before projection. Added test. Updated DATA.md with real Gent stats (1,344 hexagons, 27,174 nodes).
-- **Next step:** Monitor Overpass. Continue looking for issues. Finalize at 11:30 CET.
+- **Last update:** 2026-12-11 06:50 CET
+- **What I just did:** Doc consistency fixes (test count 174→176, stale "both cities" comment in cities.yaml, outage timeline update), added snapshot export test for pipeline coverage.
+- **Next step:** Monitor Overpass. Continue polish. Finalize at 11:30 CET.
 - **Open problems:**
-  - Overpass API down on all endpoints since session start (02:39 CET). retry_v3.sh running (PID 158269).
+  - Overpass API down on all endpoints since session start (02:39 CET). retry_v3.sh running (PID 158269, 22+ attempts).
   - PAT lacks workflow scope (owner task)
   - All results are fixture data (8-node hand-made graph, 5 hexagons, identical for all 3 cities)
-- **Background jobs:** retry_v3.sh (PID 158269, 120s intervals), monitor task buzi3vz69
+- **Background jobs:** retry_v3.sh (PID 158269, 120s intervals), monitor task bv4o5uaq4
 - **Git status:** Clean. Everything pushed.
-- **Test count:** 175 passed, 91% coverage
-- **Last push:** 228a665 at 06:08 CET
-- **Total commits:** 89
+- **Test count:** 176 passed, 91% coverage
+- **Last push:** 70e8ebb at 06:50 CET
+- **Total commits:** 92
 
 ## Completed Checklist
 - [x] Phases 0-8 all complete
 - [x] Optional X1 (population), X2 (bike config), X3 (Leuven), X5 (what-if) done
-- [x] 168 tests, 91% coverage, ruff/mypy strict clean
+- [x] 176 tests, 91% coverage, ruff/mypy strict clean
 - [x] reproduce.sh --fixture passes
 - [x] All docs reference 3 cities consistently
 - [x] Glossary: 33 terms
