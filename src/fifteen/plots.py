@@ -132,9 +132,9 @@ def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
     fig.suptitle("Sensitivity: mean score by speed × threshold", fontsize=13)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UserWarning)
-        fig.tight_layout(rect=[0, 0, 0.92, 0.95])
+        fig.tight_layout(rect=(0, 0, 0.92, 0.95))
     if im is not None:
-        cbar_ax = fig.add_axes([0.93, 0.15, 0.015, 0.65])
+        cbar_ax = fig.add_axes((0.93, 0.15, 0.015, 0.65))
         fig.colorbar(im, cax=cbar_ax, label="Mean score")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
