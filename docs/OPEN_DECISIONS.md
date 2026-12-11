@@ -14,3 +14,4 @@ Decisions taken during the build that were not settled by the plan. Each has an 
 | 8 | Static site | Vendored Leaflet 1.9.4, no framework, no CDN, no build step | React + Mapbox GL | ADR-008 | Medium: rewrite frontend |
 | 9 | Third city: Leuven | Config-only addition of Leuven | Utrecht (second NL city) | ADR-009 | Low: remove 6 lines from cities.yaml |
 | 10 | Population weighting data | CBS 100 m via PDOK WFS (NL); Statbel manual (BE) | European GEOSTAT 1 km grid | ADR-010 | Low: swap data source in population.py |
+| 11 | Add Mail.ru Overpass endpoint | First in fallback list during outage | Wait for primary endpoints | ADR-011 | Low: remove one line from parameters.yaml |
