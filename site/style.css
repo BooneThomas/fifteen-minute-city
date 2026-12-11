@@ -192,6 +192,7 @@ details summary {
   #attribution { color: #888; }
   select, input[type="range"] { background: #2a2a2a; color: #e0e0e0; border-color: #555; }
   #fixture-banner { background: #332b00; border-color: #665500; color: #e0e0e0; }
+  #city-insight { background: #1a2a35; color: #c0d8e8; }
 }
 
 /* Print: show sidebar only, no map */

@@ -412,6 +412,7 @@
     loadData(state.city, function () { updateHexLayer(); });
     drawAccessProfile();
     updateNearMissBreakdown();
+    updateCityInsight();
   });
 
   document.getElementById('layer-select').addEventListener('change', function (e) {
@@ -611,6 +612,22 @@
     }
   }
 
+  // --- City insight ---
+
+  var INSIGHTS = {
+    gent: 'Ghent has the most room for improvement: 50 desert clusters and 687 hexagons missing culture facilities. Adding cultural venues in peripheral areas would have the highest impact of any single intervention across all three cities.',
+    eindhoven: "Eindhoven's population-weighted score (6.74) far exceeds its area-weighted score (5.28), showing that most residents live in well-served areas. The largest desert cluster (78 hex) is in the southern suburbs — one new healthcare facility there could serve the most underserved residents.",
+    leuven: 'Leuven is closest to the 15-minute city ideal (walkability index 82.9). With only 10 small desert clusters and 27.3% near-miss hexagons, modest improvements to pedestrian routes or a few new grocery stores could bring the city very close to full coverage.'
+  };
+
+  function updateCityInsight() {
+    var el = document.getElementById('city-insight');
+    if (!el) return;
+    var text = INSIGHTS[state.city];
+    if (text) { el.textContent = text; el.style.display = 'block'; }
+    else { el.style.display = 'none'; }
+  }
+
   // --- Near-miss breakdown ---
 
   function updateNearMissBreakdown() {
@@ -637,6 +654,7 @@
   applyHash();
   loadSummary();
   updateLegend();
+  updateCityInsight();
   loadData(state.city, function () {
     updateHexLayer();
     var c = CITIES[state.city];
