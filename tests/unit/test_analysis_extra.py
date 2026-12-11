@@ -8,7 +8,45 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from fifteen.analysis import load_hex_df, sensitivity_grid
+from fifteen.analysis import city_summary, load_hex_df, sensitivity_grid
+
+
+def test_city_summary_empty_df() -> None:
+    """city_summary returns n_hex=0 for empty DataFrame."""
+    df = pd.DataFrame(columns=["score"])
+    result = city_summary(df, ["groceries"], 4.8, 15.0)
+    assert result == {"n_hex": 0}
+
+
+def test_city_summary_with_population() -> None:
+    """city_summary computes population-weighted stats when columns present."""
+    df = pd.DataFrame(
+        [
+            {
+                "score": 1,
+                "weight_residential": 0.5,
+                "weight_population": 0.8,
+                "population": 5000,
+                "min_groceries": 5.0,
+            },
+            {
+                "score": 0,
+                "weight_residential": 0.3,
+                "weight_population": 0.2,
+                "population": 1000,
+                "min_groceries": 20.0,
+            },
+        ]
+    )
+    result = city_summary(df, ["groceries"], 4.8, 15.0)
+    assert result["n_hex"] == 2
+    assert "pop_weighted_mean_score" in result
+    assert "pop_weighted_share_max_score" in result
+    assert result["total_population"] == 6000
+    # Pop-weighted mean: (1*0.8 + 0*0.2) / (0.8+0.2) = 0.8
+    assert result["pop_weighted_mean_score"] == 0.8
+    # Pop-weighted share_max (score==1): (1*0.8 + 0*0.2) / 1.0 = 0.8
+    assert result["pop_weighted_share_max_score"] == 0.8
 
 
 def test_load_hex_df_basic(tmp_path: Path, monkeypatch: object) -> None:
