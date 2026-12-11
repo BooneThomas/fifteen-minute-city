@@ -217,7 +217,14 @@ woestijnaandeel (8,8%), Eindhoven zit op 15,0% en Gent op 19,7%. In Gent en Eind
 kan de slechtst bediende 10% (P10) slechts 1 categorie bereiken. Dit is een
 beleidsrelevante maat: het identificeert waar prioritair geïnvesteerd moet worden."
 
-**22. Wat zou je anders doen met meer tijd?**
+**22. Wat zegt de gap-analyse? Welke beleidsaanbeveling zou je doen?**
+"De gap-analyse telt per stad hoeveel hexagonen een categorie missen. In Gent is cultuur
+het grootste gat (687 hexagonen), in Eindhoven gezondheidszorg (386), in Leuven
+boodschappen (159). Dit is beleidsrelevant: als je één faciliteit wilt toevoegen met
+maximaal effect, begin dan met de categorie met de hoogste gap-telling. Cultuur is een
+top-3-gat in alle drie de steden."
+
+**23. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
