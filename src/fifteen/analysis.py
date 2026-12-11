@@ -119,6 +119,20 @@ def city_summary(
         cat_access[cat_key] = cat_data
 
     score_data["category_access"] = cat_access
+
+    # Gap analysis: for non-full-score hexagons, which categories are missing?
+    gap_df = df[scores < n_cats]
+    if len(gap_df) > 0:
+        gap_counts: dict[str, int] = {}
+        for cat_key in category_order:
+            min_col = f"min_{cat_key}"
+            if min_col not in gap_df.columns:
+                continue
+            vals = gap_df[min_col]
+            n_missing = int((vals.isna() | (vals > threshold_min)).sum())
+            gap_counts[cat_key] = n_missing
+        score_data["gap_counts"] = gap_counts
+
     return score_data
 
 
@@ -289,6 +303,27 @@ def cmd_stats() -> int:
             cc = cat_df[cat_df["city_key"] == city_key]
             worst = cc.loc[cc["share_reachable"].idxmin()]
             print(f"    {city_key}: {worst['category']} ({worst['share_reachable']:.1%})")
+
+    # Gap analysis: which missing categories block the most hexagons from score 7?
+    from fifteen.config import load_config
+
+    config = load_config()
+    for city_key in df["city_key"]:
+        try:
+            hex_df = load_hex_df(city_key)
+        except FileNotFoundError:
+            continue
+        summary = city_summary(
+            hex_df,
+            config.category_order,
+            config.parameters.walking_speed_kmh,
+            float(config.parameters.time_threshold_min),
+        )
+        gaps = summary.get("gap_counts", {})
+        if gaps:
+            top3 = sorted(gaps.items(), key=lambda x: x[1], reverse=True)[:3]
+            gap_str = ", ".join(f"{c} ({n})" for c, n in top3)
+            print(f"\n  Gap analysis ({city_key}): {gap_str}")
 
     print(f"\n  Source: {summary_path}")
     return 0

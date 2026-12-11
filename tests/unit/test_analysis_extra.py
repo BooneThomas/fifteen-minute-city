@@ -253,6 +253,21 @@ def test_cmd_stats_population_and_bottleneck(tmp_path: Path, capsys) -> None:  #
     assert "57.0%" in out
 
 
+def test_city_summary_gap_counts() -> None:
+    """city_summary includes gap_counts for non-full-score hexagons."""
+    df = pd.DataFrame(
+        [
+            {"score": 1, "weight_residential": 1.0, "min_groceries": 5.0, "min_healthcare": 20.0},
+            {"score": 0, "weight_residential": 0.5, "min_groceries": 25.0, "min_healthcare": 25.0},
+            {"score": 2, "weight_residential": 1.0, "min_groceries": 3.0, "min_healthcare": 3.0},
+        ]
+    )
+    result = city_summary(df, ["groceries", "healthcare"], 4.8, 15.0)
+    gaps = result["gap_counts"]
+    assert gaps["healthcare"] == 2
+    assert gaps["groceries"] == 1
+
+
 def test_cmd_stats_no_results(tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
     """cmd_stats should return 1 when no results exist."""
     import fifteen.analysis as mod
