@@ -56,7 +56,7 @@ Terms used in this project, with examples from the codebase.
 
 **Leaflet** — An open-source JavaScript library for interactive maps. The project vendors Leaflet 1.9.4 (BSD-2-Clause) in `site/vendor/leaflet/` to avoid CDN dependencies.
 
-**ADR (Architecture Decision Record)** — A short document recording a design decision, its context, alternatives considered, and the rationale for the choice. This project has 10 ADRs in `docs/decisions/`.
+**ADR (Architecture Decision Record)** — A short document recording a design decision, its context, alternatives considered, and the rationale for the choice. This project has 11 ADRs in `docs/decisions/`.
 
 **CBS (Centraal Bureau voor de Statistiek)** — The national statistics office of the Netherlands. The project uses the CBS 100 m population grid (Vierkantstatistieken 2022, CC-BY 4.0) for population-weighted accessibility scores in Eindhoven.
 
