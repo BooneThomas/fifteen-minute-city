@@ -1,7 +1,7 @@
 # Ochtendrapport — Vijftienminutenstad
 
 **Datum:** 2026-12-11
-**Sessie:** 02:39 – 05:40+ CET (wordt bijgewerkt bij afsluiting)
+**Sessie:** 02:39 – 06:04+ CET (wordt bijgewerkt bij afsluiting)
 
 ---
 
@@ -11,7 +11,7 @@
 
 - Volledige pipeline: download → routing → H3-hexagonen → scores → vergelijking
 - 3 steden geconfigureerd: Gent, Eindhoven, Leuven
-- 170 tests, 91% code-coverage, ruff en mypy strikt schoon
+- 177 tests, 91% code-coverage, ruff en mypy strikt schoon
 - Interactieve Leaflet-kaart met 3 steden, drempelselector, legenda, beperkingen-box
 - `reproduce.sh --fixture` draait in 9 seconden en slaagt
 - 10 ADR's geschreven en geïndexeerd
@@ -39,9 +39,9 @@
 
 3. **CBS bevolkingsdata succesvol** — 5.810 cellen voor Eindhoven met 322.195 inwoners, gedownload via PDOK WFS. Klaar voor echte analyse zodra Overpass werkt. (`data/population/eindhoven_population.json`, niet gecommit)
 
-4. **Testdekking 91%** — Van 82% naar 91% gebracht met gerichte tests voor edge cases, mocked downloads, en configuratievalidatie. 170 tests in 6 seconden.
+4. **Testdekking 91%** — Van 82% naar 91% gebracht met gerichte tests voor edge cases, mocked downloads, en configuratievalidatie. 177 tests in 6 seconden.
 
-5. **Overpass was de hele sessie onbereikbaar** — Alle 3 endpoints faalden op echte queries (database-fouten op kumi/private.coffee, timeout op overpass-api.de). Een retry-script draaide continu zonder succes.
+5. **Overpass was de hele sessie onbereikbaar** — Alle 3 endpoints faalden op echte queries (database-fouten op kumi/private.coffee, timeout op overpass-api.de). Kumi en private.coffee geven inmiddels HTTP 200 maar retourneren HTML-foutpagina's i.p.v. JSON. Een retry-script draaide continu zonder succes.
 
 ---
 
@@ -133,9 +133,9 @@ bash scripts/reproduce.sh --fixture
 
 ## 7. Laatste commit en push-status
 
-- **Laatste commit:** ce31614 (wordt bijgewerkt bij afsluiting)
+- **Laatste commit:** cdcc8df (wordt bijgewerkt bij afsluiting)
 - **Alles gepusht:** ja
-- **Totaal commits:** 79
+- **Totaal commits:** 102
 - **Branch:** main
 - **Werkende boom:** schoon
 - **Overpass monitoring:** blijft draaien tot 11:30 CET; als Overpass herstelt wordt echte data gedownload
