@@ -44,6 +44,6 @@ At ~06:52 CET, a fourth endpoint was discovered: `maps.mail.ru/osm/tools/overpas
 The fallback order in `config/parameters.yaml` lists all four endpoints; the pipeline tries them in order with retries and backoff.
 
 **Final download status (07:30 CET):** All three cities successfully downloaded via the Mail.ru mirror:
-- Ghent: 38,691 nodes, 96,610 edges, 7 categories (06:05 UTC)
-- Eindhoven: 39,769 nodes, 109,430 edges, 7 categories (06:18 UTC)
+- Ghent: 38,691 nodes, 99,346 edges, 7 categories (06:05 UTC)
+- Eindhoven: 39,769 nodes, 110,850 edges, 7 categories (06:18 UTC)
 - Leuven: 16,369 nodes, 44,168 edges, 7 categories (06:26 UTC)

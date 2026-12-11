@@ -22,7 +22,7 @@ data (network + all 7 destination categories).
 |---|---|
 | Nodes | 38,691 |
 | Edges (directed) | 99,346 |
-| Edges (undirected) | 49,673 |
+| Edges (undirected) | 49,939 |
 | Total network length | 2,972.9 km |
 | Connected components | 1 (100%) |
 | Network type | `walk` (osmnx) |
@@ -36,7 +36,7 @@ at 06:05 CET, 43.3 s download time). Includes 1,500 m buffer around city boundar
 |---|---|
 | Nodes | 39,769 |
 | Edges (directed) | 110,850 |
-| Edges (undirected) | 55,425 |
+| Edges (undirected) | 55,545 |
 | Total network length | 2,881.9 km |
 | Connected components | 1 (100%) |
 | Network type | `walk` (osmnx) |
@@ -50,7 +50,7 @@ at 06:18 CET, 114.3 s download time). Includes 1,500 m buffer around city bounda
 |---|---|
 | Nodes | 16,369 |
 | Edges (directed) | 44,168 |
-| Edges (undirected) | 22,084 |
+| Edges (undirected) | 22,136 |
 | Total network length | 1,323.6 km |
 | Connected components | 1 (100%) |
 | Network type | `walk` (osmnx) |
