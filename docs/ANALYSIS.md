@@ -199,6 +199,20 @@ bring Ghent from 42.9% to 56.2%, Eindhoven from 47.7% to 66.2%, and Leuven from
 49.3% to 69.8% full score. The sensitivity analysis confirms the time threshold
 matters ~3× more than walking speed in all three cities.
 
+### 4.2 What-if: placing one new facility
+
+Using `python -m fifteen what-if --city <city> --category <cat> --lat <lat> --lng <lng>`:
+
+| City | Bottleneck | Location tested | Hexagons improved | New access |
+|---|---|---|---|---|
+| Ghent | culture | (51.073, 3.632) — western Ghent | +23 | 713 → 736 / 1,400 |
+| Eindhoven | healthcare | (51.42, 5.47) — south Eindhoven | +3 | 521 → 524 / 907 |
+| Leuven | groceries | (50.877, 4.756) — east Leuven | +22 (culture) | 343 → 365 / 487 |
+
+A single new culture venue in western Ghent would improve 23 hexagons (1.6% of the city).
+A new culture venue in eastern Leuven has a larger relative impact: 22 / 487 = 4.5%.
+Eindhoven's healthcare gap is harder to close with a single facility — the gap is more dispersed.
+
 ---
 
 ## 5. Limitations
