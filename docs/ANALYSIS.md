@@ -268,6 +268,25 @@ core and the periphery varies sharply.
 
 Source: `results/summary.csv`, columns `share_desert`, `p10_score`–`p90_score`.
 
+### 4.6 Gap analysis: highest-impact missing categories
+
+For hexagons that do not reach score 7, we count which categories are missing (unreachable
+within 15 minutes). The top 3 gaps per city indicate where new facilities would have the
+largest impact:
+
+| City | #1 gap | #2 gap | #3 gap |
+|---|---|---|---|
+| Ghent | Culture (687 hex) | Groceries (576) | Education (548) |
+| Eindhoven | Healthcare (386 hex) | Groceries (323) | Culture (238) |
+| Leuven | Groceries (159 hex) | Healthcare (151) | Culture (144) |
+
+Culture is a top-3 gap in all three cities. Groceries appears in all three. Healthcare
+is the biggest single gap in Eindhoven, confirming the bottleneck analysis. These numbers
+are directly policy-relevant: adding a healthcare facility in a gap area of Eindhoven could
+improve scores for up to 386 hexagons.
+
+Source: computed from GeoJSON hex files via `city_summary()` gap_counts.
+
 ---
 
 ## 5. Limitations
