@@ -10,7 +10,7 @@
   - Belgian population data (Statbel manual only)
 - **Background jobs:** None active
 - **Git status:** Uncommitted changes (near-miss export, doc sync)
-- **Test count:** 310 (222 unit + 75 data + 13 JS), 99% coverage
+- **Test count:** 313 (225 unit + 75 data + 13 JS), 99% coverage
 - **Last push:** 7d58cb0
 - **Total commits:** ~255
 
