@@ -266,29 +266,28 @@ def test_cmd_stats_gini_desert_gap(tmp_path: Path, capsys) -> None:  # type: ign
         "100,4.85,0.429,0.262,0.197,Ghent,gent\n"
     )
 
-    geojson = {
-        "type": "FeatureCollection",
-        "features": [
+    base_props = {
+        "weight_area": 0.5,
+        "weight_residential": 0.3,
+        "min_groceries": 5.0,
+        "min_healthcare": 20.0,
+        "min_education": 3.0,
+        "min_green_space": 2.0,
+        "min_public_transport": 4.0,
+        "min_culture": None,
+        "min_sport": 6.0,
+    }
+    features = []
+    for i, (s, n) in enumerate([(7, 50), (6, 40), (3, 5), (2, 3)]):
+        props = dict(base_props, h3=f"891f1d4817{i}ffff", score=s, n_nodes=n)
+        features.append(
             {
                 "type": "Feature",
-                "properties": {
-                    "h3": "891f1d48177ffff",
-                    "score": 5,
-                    "n_nodes": 3,
-                    "weight_area": 0.5,
-                    "weight_residential": 0.3,
-                    "min_groceries": 5.0,
-                    "min_healthcare": 20.0,
-                    "min_education": 3.0,
-                    "min_green_space": 2.0,
-                    "min_public_transport": 4.0,
-                    "min_culture": None,
-                    "min_sport": 6.0,
-                },
-                "geometry": {"type": "Point", "coordinates": [3.72, 51.05]},
-            },
-        ],
-    }
+                "properties": props,
+                "geometry": {"type": "Point", "coordinates": [3.72 + i * 0.01, 51.05]},
+            }
+        )
+    geojson = {"type": "FeatureCollection", "features": features}
     (results / "gent_hex.geojson").write_text(json.dumps(geojson))
 
     import fifteen.analysis as mod
@@ -305,6 +304,7 @@ def test_cmd_stats_gini_desert_gap(tmp_path: Path, capsys) -> None:  # type: ign
     assert "Gini 0.262" in out
     assert "desert 19.7%" in out
     assert "Gap analysis" in out
+    assert "Centre vs periphery" in out
 
 
 def test_city_summary_gap_counts() -> None:
