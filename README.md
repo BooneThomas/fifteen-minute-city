@@ -1,8 +1,8 @@
-# Fifteen-Minute City: Ghent vs Eindhoven
+# Fifteen-Minute City: Ghent, Eindhoven and Leuven
 
 > **Map:** [https://boonethomas.github.io/fifteen-minute-city/](https://boonethomas.github.io/fifteen-minute-city/) *(after Pages is enabled)*
 
-An open, reproducible analysis of "15-minute city" walking access in **Ghent (Belgium)** and **Eindhoven (Netherlands)**, built from OpenStreetMap data.
+An open, reproducible analysis of "15-minute city" walking access in **Ghent (Belgium)**, **Eindhoven (Netherlands)** and **Leuven (Belgium)**, built from OpenStreetMap data.
 
 For every small hexagon (H3 resolution 9, ~0.1 km²): which everyday destinations can be reached within 15 minutes on foot over the real street network?
 
@@ -22,11 +22,11 @@ OSM data  →  Walking network  →  Multi-source Dijkstra  →  H3 hexagons  �
 
 ### Main results (FIXTURE DATA)
 
-| Metric | Ghent | Eindhoven |
-|---|---|---|
-| Hexagons | 5 | 5 |
-| Mean score | 7.00 | 7.00 |
-| Share full score | 100.0% | 100.0% |
+| Metric | Ghent | Eindhoven | Leuven |
+|---|---|---|---|
+| Hexagons | 5 | 5 | 5 |
+| Mean score | 7.00 | 7.00 | 7.00 |
+| Share full score | 100.0% | 100.0% | 100.0% |
 
 *Source: `results/summary.csv`. Fixture data — not meaningful for city comparison.*
 
@@ -56,6 +56,12 @@ bash scripts/reproduce.sh --fixture
 # View the map locally
 python -m http.server -d site 8000
 # Open http://localhost:8000
+
+# What-if: test impact of adding a hypothetical destination
+.venv/bin/python -m fifteen what-if --category education --lat 51.05 --lng 3.72 --fixture
+
+# Generate plots
+.venv/bin/python -m fifteen plots
 ```
 
 ## Project structure
@@ -71,6 +77,8 @@ src/fifteen/      Python pipeline
   analysis.py     Summary tables and sensitivity analysis
   export.py       Export results to map site
   pipeline.py     CLI pipeline orchestration
+  whatif.py       What-if analysis (hypothetical destinations)
+  plots.py        Result visualizations
 results/          Generated result files (committed)
 site/             Static map site for GitHub Pages
   vendor/leaflet/ Vendored Leaflet 1.9.4 (BSD-2-Clause)

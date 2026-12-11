@@ -51,6 +51,11 @@
       .then(function (r) { return r.json(); })
       .then(function (json) {
         state.data[city] = json;
+        // Show fixture banner if data is from fixture
+        if (json.fixture) {
+          var banner = document.getElementById('fixture-banner');
+          if (banner) banner.style.display = 'block';
+        }
         callback();
       })
       .catch(function (err) {
