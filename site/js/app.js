@@ -275,6 +275,18 @@
     updateHexLayer();
   });
 
+  // --- Keyboard shortcuts ---
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    var cityKeys = { '1': 'gent', '2': 'eindhoven', '3': 'leuven' };
+    var city = cityKeys[e.key];
+    if (city) {
+      var btn = document.querySelector('#city-buttons button[data-city="' + city + '"]');
+      if (btn) btn.click();
+    }
+  });
+
   // --- Init ---
 
   loadSummary();
