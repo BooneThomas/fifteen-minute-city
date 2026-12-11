@@ -21,6 +21,13 @@ geometry:
   snap_flag_m: 200            # snap distances above this are flagged
   dedupe_m: 30                # deduplicate destinations within this distance (public transport)
 
+# Bike mode parameters (X2)
+bike:
+  speed_kmh: 15.0              # km/h
+  time_threshold_min: 15       # minutes
+  network_type: bike           # osmnx network type
+  cutoff_m: 5000               # Dijkstra cutoff (20 min at 15 km/h)
+
 # Overpass endpoints in order of preference
 overpass_endpoints:
   - "https://overpass-api.de/api"

@@ -41,6 +41,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("analyse", help="Compute summaries and sensitivity analysis")
     sub.add_parser("export-site", help="Export results to site/data/")
+    sub.add_parser("plots", help="Generate result plots")
+
+    wi = sub.add_parser("what-if", help="What-if: add a hypothetical destination")
+    wi.add_argument("--category", required=True, help="Category (e.g. education)")
+    wi.add_argument("--lat", required=True, type=float, help="Latitude (WGS84)")
+    wi.add_argument("--lng", required=True, type=float, help="Longitude (WGS84)")
+    wi.add_argument("--fixture", action="store_true", help="Use fixture graph")
 
     return parser
 
@@ -74,6 +81,22 @@ def main(argv: list[str] | None = None) -> int:
         from fifteen.export import cmd_export_site
 
         return cmd_export_site()
+    elif args.command == "plots":
+        from fifteen.plots import generate_all_plots
+
+        return generate_all_plots()
+    elif args.command == "what-if":
+        import json
+
+        from fifteen.whatif import what_if_fixture
+
+        result = what_if_fixture(
+            category=args.category,
+            lat=args.lat,
+            lng=args.lng,
+        )
+        print(json.dumps(result, indent=2))
+        return 0
     else:
         parser.print_help()
         return 1
