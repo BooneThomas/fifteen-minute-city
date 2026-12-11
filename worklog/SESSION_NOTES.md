@@ -2,17 +2,17 @@
 
 ## Current State
 - **Phase:** All phases 0-8 complete. Optional X1, X2, X3, X5 done. X4 deferred (missing system libs for headless Chrome).
-- **Last update:** 2026-12-11 09:10 CET
-- **What I just did:** Updated all stale test counts (280/284 → 287) across docs. All 287 tests pass.
+- **Last update:** 2026-12-11 09:36 CET
+- **What I just did:** Added walkability index, density correlation plot, category radar, centre-periphery analysis, validate command, score filter, CSV export, URL routing, dark mode, mobile toggle, accessibility improvements.
 - **Next step:** Continue improvements until 11:30 CET wrap-up.
 - **Open problems:**
   - PAT lacks workflow scope (owner task)
   - Belgian population data (Statbel manual only)
 - **Background jobs:** None active
 - **Git status:** Clean, all pushed
-- **Test count:** 287 (212 unit + 75 data), 99% coverage
-- **Last push:** 8450aed
-- **Total commits:** ~220
+- **Test count:** 295 (220 unit + 75 data), 99.5% coverage
+- **Last push:** 1e37586
+- **Total commits:** ~235
 
 ## Real Data Results
 
