@@ -1,10 +1,14 @@
-"""Extra CLI tests: download-population dispatch, what-if with --fixture."""
+"""Extra CLI tests: download-population dispatch, what-if with --fixture, edge cases."""
 
 from __future__ import annotations
 
 from unittest.mock import MagicMock
 
 from fifteen.__main__ import main
+
+
+def test_no_subcommand_prints_help() -> None:
+    assert main([]) == 0
 
 
 def test_download_population_dispatches(monkeypatch) -> None:  # type: ignore[no-untyped-def]

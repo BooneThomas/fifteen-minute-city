@@ -70,3 +70,39 @@ class TestWhatIfEdgeCases:
         with patch("fifteen.whatif.RESULTS_DIR", Path("/nonexistent")):
             result = what_if_fixture()
         assert "error" in result
+
+    def test_hexagon_improvement(self, tmp_path: Path) -> None:
+        """A hexagon with null min_education gains access from the new destination."""
+        geojson = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [
+                            [
+                                [3.72, 51.05],
+                                [3.721, 51.05],
+                                [3.721, 51.051],
+                                [3.72, 51.051],
+                                [3.72, 51.05],
+                            ]
+                        ],
+                    },
+                    "properties": {
+                        "h3": "abc123",
+                        "score": 6,
+                        "min_education": None,
+                    },
+                }
+            ],
+        }
+        path = tmp_path / "test.geojson"
+        path.write_text(json.dumps(geojson))
+        g = _fixture_graph()
+        with patch("fifteen.hexes.assign_h3", return_value={1: "abc123", 2: "abc123"}):
+            result = what_if(path, g, "education", 51.05, 3.72, 4.8, 15.0)
+        assert result["improved_hexagons"] == 1
+        assert result["new_category_access"] == 1
+        assert result["old_category_access"] == 0

@@ -118,3 +118,32 @@ def test_config_not_yaml_mapping(tmp_path: Path) -> None:
     (tmp_path / "parameters.yaml").write_text(yaml.dump(_base_params()))
     with pytest.raises(ValueError, match="YAML mapping"):
         load_config(tmp_path)
+
+
+def test_parameters_missing_keys(tmp_path: Path) -> None:
+    incomplete_params = {"walking_speed_kmh": 4.8}
+    _write_configs(tmp_path, parameters=incomplete_params)
+    with pytest.raises(ValueError, match="Parameters missing keys"):
+        load_config(tmp_path)
+
+
+def test_categories_yaml_missing_top_key(tmp_path: Path) -> None:
+    (tmp_path / "cities.yaml").write_text(
+        yaml.dump(
+            {
+                "cities": {
+                    "test": {
+                        "name": "Test",
+                        "osm_query": "Test",
+                        "country": "BE",
+                        "crs": "EPSG:32631",
+                        "buffer_m": 1500,
+                    }
+                }
+            }
+        )
+    )
+    (tmp_path / "categories.yaml").write_text(yaml.dump({"groceries": {"name": "Groceries"}}))
+    (tmp_path / "parameters.yaml").write_text(yaml.dump(_base_params()))
+    with pytest.raises(ValueError, match="'categories' key"):
+        load_config(tmp_path)

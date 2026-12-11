@@ -107,6 +107,16 @@ class TestPopulationWeightedMean:
         result = population_weighted_mean(df, "score")
         assert math.isnan(result)
 
+    def test_all_nan_weights(self) -> None:
+        df = pd.DataFrame(
+            {
+                "score": [5, 7],
+                "weight_population": [float("nan"), float("nan")],
+            }
+        )
+        result = population_weighted_mean(df, "score")
+        assert math.isnan(result)
+
 
 class TestPopulationWeightedShare:
     def test_basic(self) -> None:
