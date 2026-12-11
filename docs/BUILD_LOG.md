@@ -454,7 +454,7 @@ The fixture pipeline takes 5 seconds total (including quality checks). Real data
 ### Owner Check — 5 Questions
 
 **1. Give the 30-second pitch.**
-This project measures 15-minute walking access in Ghent and Eindhoven using OpenStreetMap data. For each small hexagon in the city, it counts how many of 7 everyday destination types (groceries, healthcare, education, green space, transit, culture, sport) can be reached within a 15-minute walk over the real street network. The results are shown on an interactive map with sensitivity analysis.
+This project measures 15-minute walking access in Ghent, Eindhoven and Leuven using OpenStreetMap data. For each small hexagon in the city, it counts how many of 7 everyday destination types (groceries, healthcare, education, green space, transit, culture, sport) can be reached within a 15-minute walk over the real street network. The results are shown on an interactive map with sensitivity analysis.
 
 **2. What is the single most important limitation?**
 OSM completeness: if a supermarket or school is missing from OpenStreetMap, the analysis treats that area as having no access. This is a data gap, not a real gap. The limitation is flagged everywhere: in the map sidebar, in ANALYSIS.md, in the README, and in every result file.

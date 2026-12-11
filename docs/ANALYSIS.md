@@ -71,15 +71,17 @@ Source: `results/summary.csv`
 
 Source: `results/category_access.csv`
 
-| Category | Ghent share reachable | Ghent median (min) | Eindhoven share reachable | Eindhoven median (min) |
-|---|---|---|---|---|
-| groceries | 100.0% | 4.50 | 100.0% | 4.50 |
-| healthcare | 100.0% | 5.50 | 100.0% | 5.50 |
-| education | 100.0% | 9.00 | 100.0% | 9.00 |
-| green_space | 100.0% | 5.50 | 100.0% | 5.50 |
-| public_transport | 100.0% | 2.50 | 100.0% | 2.50 |
-| culture | 100.0% | 5.50 | 100.0% | 5.50 |
-| sport | 100.0% | 4.50 | 100.0% | 4.50 |
+| Category | Share reachable (all cities) | Median walking time (min) |
+|---|---|---|
+| groceries | 100.0% | 4.50 |
+| healthcare | 100.0% | 5.50 |
+| education | 100.0% | 9.00 |
+| green_space | 100.0% | 5.50 |
+| public_transport | 100.0% | 2.50 |
+| culture | 100.0% | 5.50 |
+| sport | 100.0% | 4.50 |
+
+*Ghent, Eindhoven and Leuven are identical on fixture data (same graph).*
 
 The highest median walking time is for education (9.00 min), and the lowest for public_transport (2.50 min). All three cities show identical values because they use the same fixture graph.
 
@@ -95,9 +97,7 @@ Source: `results/sensitivity.csv`
 | 4.8 km/h | mean 7.00, full 100.0% | mean 7.00, full 100.0% | mean 7.00, full 100.0% |
 | 5.0 km/h | mean 7.00, full 100.0% | mean 7.00, full 100.0% | mean 7.00, full 100.0% |
 
-**Eindhoven (fixture):** identical to Ghent.
-
-**Leuven (fixture):** identical to Ghent.
+**Eindhoven and Leuven (fixture):** identical to Ghent (same fixture graph).
 
 The only cell where the score drops below 7/7 is speed 4.0 km/h x threshold 10 min: mean score 6.40 and only 40.0% of hexagons reach all 7 categories. This is because the education category (median 9.00 min at 4.8 km/h) becomes 10.80 min at 4.0 km/h, exceeding the 10-minute threshold for some hexagons.
 
