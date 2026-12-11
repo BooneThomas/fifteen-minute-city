@@ -1,0 +1,28 @@
+# Analysis parameters for the 15-minute city pipeline.
+
+# Main parameters
+walking_speed_kmh: 4.8       # km/h → 80 m/min
+time_threshold_min: 15       # minutes
+buffer_m: 1500               # metres around the city boundary
+h3_resolution: 9             # H3 hexagon resolution
+network_type: walk           # osmnx network type
+cutoff_m: 2000               # Dijkstra cutoff in metres (25 min at 4.8 km/h)
+
+# Sensitivity grid
+sensitivity:
+  speeds_kmh: [4.0, 4.8, 5.0]
+  thresholds_min: [10, 15, 20]
+  buffers_m: [0, 1500]
+
+# Geometry rules
+geometry:
+  large_polygon_ha: 1.0      # polygons >= this get boundary samples
+  boundary_sample_m: 50      # sample interval along exterior ring
+  snap_flag_m: 200            # snap distances above this are flagged
+  dedupe_m: 30                # deduplicate destinations within this distance (public transport)
+
+# Overpass endpoints in order of preference
+overpass_endpoints:
+  - "https://overpass-api.de/api"
+  - "https://overpass.kumi.systems/api"
+  - "https://overpass.private.coffee/api"

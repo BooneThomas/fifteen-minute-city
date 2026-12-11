@@ -1,0 +1,52 @@
+# Destination categories and their OSM tags.
+# Each category lists tag filters as {key: [values]} dicts.
+# A destination matches if any filter matches.
+
+categories:
+  groceries:
+    name: Groceries
+    tags:
+      - key: shop
+        values: [supermarket, convenience, greengrocer, bakery]
+
+  healthcare:
+    name: Healthcare
+    tags:
+      - key: amenity
+        values: [doctors, clinic, pharmacy]
+      - key: healthcare
+        values: [doctor, pharmacy, clinic]
+
+  education:
+    name: Education
+    tags:
+      - key: amenity
+        values: [kindergarten, school]
+
+  green_space:
+    name: Green space
+    tags:
+      - key: leisure
+        values: [park, playground]
+
+  public_transport:
+    name: Public transport
+    tags:
+      - key: highway
+        values: [bus_stop]
+      - key: railway
+        values: [tram_stop, station, halt]
+      - key: public_transport
+        values: [platform]
+
+  culture:
+    name: Culture and community
+    tags:
+      - key: amenity
+        values: [library, community_centre, arts_centre, theatre, cinema]
+
+  sport:
+    name: Sport
+    tags:
+      - key: leisure
+        values: [sports_centre, fitness_centre, pitch, swimming_pool]

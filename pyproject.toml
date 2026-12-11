@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=70.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fifteen"
+version = "0.1.0"
+description = "15-minute city walking access analysis for Ghent and Eindhoven"
+requires-python = ">=3.12"
+dependencies = [
+    "osmnx==2.2.0",
+    "networkx==3.7",
+    "geopandas==1.2.1",
+    "shapely==2.2.0",
+    "pyproj==3.8.0",
+    "scipy==1.18.1",
+    "h3==4.5.1",
+    "pandas==3.1.2",
+    "numpy==2.5.5",
+    "pyyaml==6.0.4",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.42",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+    "types-PyYAML==6.0.12.20261206",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "data: tests that require downloaded OSM data (skipped in CI)",
+    "slow: tests that take more than 10 seconds",
+]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["fifteen"]
+
+[tool.coverage.report]
+fail_under = 80
+
+[tool.ruff]
+target-version = "py312"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "TCH"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+packages = ["fifteen"]
+mypy_path = "src"

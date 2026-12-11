@@ -1,0 +1,17 @@
+# Study areas for the 15-minute city analysis.
+# Both cities use UTM 31N (EPSG:32631) because they lie between 0° and 6° E.
+
+cities:
+  gent:
+    name: Ghent
+    osm_query: "Gent, Oost-Vlaanderen, Belgium"
+    country: BE
+    crs: "EPSG:32631"
+    buffer_m: 1500
+
+  eindhoven:
+    name: Eindhoven
+    osm_query: "Eindhoven, Noord-Brabant, Netherlands"
+    country: NL
+    crs: "EPSG:32631"
+    buffer_m: 1500

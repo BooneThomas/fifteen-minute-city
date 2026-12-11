@@ -1,0 +1,71 @@
+"""CLI entry point: python -m fifteen."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from fifteen import __version__
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="fifteen",
+        description="15-minute city walking access analysis for Ghent and Eindhoven.",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command")
+
+    dl = sub.add_parser("download", help="Download OSM data for a city")
+    dl.add_argument("--city", required=True, choices=["gent", "eindhoven", "all"])
+
+    insp = sub.add_parser("inspect", help="Print data card numbers")
+    insp.add_argument("--city", required=True, choices=["gent", "eindhoven", "all"])
+
+    run = sub.add_parser("run", help="Run the accessibility pipeline")
+    run.add_argument("--city", choices=["gent", "eindhoven", "all"], default="all")
+    run.add_argument("--offline", action="store_true", help="Refuse to download; use cache only")
+    run.add_argument("--fixture", action="store_true", help="Run on the hand-made fixture")
+
+    sub.add_parser("analyse", help="Compute summaries and sensitivity analysis")
+    sub.add_parser("export-site", help="Export results to site/data/")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command is None:
+        parser.print_help()
+        return 0
+
+    # Lazy imports to keep --help fast
+    if args.command == "download":
+        from fifteen.osm import cmd_download
+
+        return cmd_download(args.city)
+    elif args.command == "inspect":
+        from fifteen.osm import cmd_inspect
+
+        return cmd_inspect(args.city)
+    elif args.command == "run":
+        from fifteen.pipeline import cmd_run
+
+        return cmd_run(city=args.city, offline=args.offline, fixture=args.fixture)
+    elif args.command == "analyse":
+        from fifteen.pipeline import cmd_analyse
+
+        return cmd_analyse()
+    elif args.command == "export-site":
+        from fifteen.export import cmd_export_site
+
+        return cmd_export_site()
+    else:
+        parser.print_help()
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
