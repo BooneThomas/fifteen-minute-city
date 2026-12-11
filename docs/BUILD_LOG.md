@@ -739,6 +739,14 @@ Computed Pearson correlation between destination density (features/km²) and sha
 - ARIA labels on controls, theme-color meta tag
 - All 10 site resources verified (HTTP 200)
 
+### Desert share and percentile metrics
+
+Added `share_desert` (hexagons with score ≤ 2), `median_score`, and percentile columns (`p10_score`–`p90_score`) to `city_summary()`. Leuven's desert is 8.8% vs Ghent's 19.7%, quantifying the periphery gap. All three cities share a median of 6 and P90 of 7, but P10 drops to 1.0 for Ghent/Eindhoven vs 3.0 for Leuven. Documented in ANALYSIS.md §4.5.
+
+### Gap analysis
+
+Added `gap_counts` to `city_summary()`: for hexagons below score 7, counts which categories are unreachable. Culture (687 hex), groceries (576), and education (548) are Ghent's biggest gaps. Healthcare tops Eindhoven (386). Directly policy-relevant — documented in ANALYSIS.md §4.6.
+
 ### Final test count
 
-274 tests (203 unit + 71 data), 99% coverage. Only 6 uncovered lines across the entire codebase (unreachable argparse branches and osmnx graph loading).
+280 tests (209 unit + 71 data), 99.4% coverage. pipeline.py and export.py at 100%. Only 8 uncovered lines across the entire codebase (argparse entry points and defensive guards).

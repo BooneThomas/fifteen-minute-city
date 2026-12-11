@@ -263,7 +263,7 @@ beleidsrelevante maat: het identificeert waar prioritair geïnvesteerd moet word
 | Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
 | Gini-coëfficiënt Gent / Eindhoven / Leuven | 0,262 / 0,214 / 0,168 | `results/summary.csv` |
 | Desert share Gent / Eindhoven / Leuven | 19,7% / 15,0% / 8,8% | `results/summary.csv` |
-| Tests | 278 (99% coverage) | `pytest -q` |
+| Tests | 280 (99% coverage) | `pytest -q` |
 
 ---
 
