@@ -255,7 +255,7 @@ rapportagegebied (ADR-004) net zo belangrijk is als de infrastructuur."
 | Mediaan OV Leuven | 4,0 min | `results/category_access.csv` |
 | Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
 | Gini-coëfficiënt Gent / Eindhoven / Leuven | 0,262 / 0,214 / 0,168 | `results/summary.csv` |
-| Tests | 273 (99% coverage) | `pytest -q` |
+| Tests | 274 (99% coverage) | `pytest -q` |
 
 ---
 
