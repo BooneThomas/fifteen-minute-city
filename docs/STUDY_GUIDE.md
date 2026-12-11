@@ -247,7 +247,7 @@ er slecht zijn."
 | Mediaan cultuur Gent | 10,8 min | `results/category_access.csv` |
 | Mediaan OV Leuven | 4,0 min | `results/category_access.csv` |
 | Correlatie dichtheid-bereikbaarheid | r = 0,86 | `docs/ANALYSIS.md` §4.3 |
-| Tests | 264 (99% coverage) | `pytest -q` |
+| Tests | 268 (99% coverage) | `pytest -q` |
 
 ---
 
