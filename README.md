@@ -78,6 +78,7 @@ src/fifteen/      Python pipeline
   export.py       Export results to map site
   pipeline.py     CLI pipeline orchestration
   whatif.py       What-if analysis (hypothetical destinations)
+  population.py   Population weighting from CBS/Statbel grids
   plots.py        Result visualizations
 results/          Generated result files (committed)
 site/             Static map site for GitHub Pages
@@ -90,7 +91,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (112 total)
+# All tests (137 total)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)
@@ -108,7 +109,7 @@ scripts/          Reproduce and retry scripts
 - **Single walking speed.** The analysis uses 4.8 km/h; not everyone walks the same speed. The sensitivity analysis explores 4.0 and 5.0 km/h.
 - **Nearest destination only.** Quality, capacity and opening hours are not measured.
 - **Snapshot.** Results reflect one moment in time; OSM changes daily.
-- **No population data.** The residential proxy (network node density) is a rough approximation.
+- **Limited population data.** CBS 100 m grid is available for Eindhoven; Belgian cities use the residential proxy (network node density) until Statbel data is provided.
 
 ## Documentation
 
@@ -117,7 +118,7 @@ scripts/          Reproduce and retry scripts
 - [BUILD_LOG.md](docs/BUILD_LOG.md) — Phase-by-phase build record
 - [STUDY_GUIDE.md](docs/STUDY_GUIDE.md) — Study guide in Dutch
 - [GLOSSARY.md](docs/GLOSSARY.md) — Technical terms explained
-- [OPEN_DECISIONS.md](docs/OPEN_DECISIONS.md) — Architectural decisions (ADR-001 to ADR-009)
+- [OPEN_DECISIONS.md](docs/OPEN_DECISIONS.md) — Architectural decisions (ADR-001 to ADR-010)
 
 ## Attribution
 
