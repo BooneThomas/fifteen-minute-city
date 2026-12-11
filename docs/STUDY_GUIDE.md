@@ -203,7 +203,14 @@ op een CDN die offline gaat of een versie verwijdert. Zie ADR-008."
 of openingstijden. Een hexagoon met score 7 kan een slechte buurt zijn als de voorzieningen
 er slecht zijn."
 
-**20. Wat zou je anders doen met meer tijd?**
+**20. Wat zegt de Gini-coëfficiënt over de steden?**
+"De Gini meet ongelijkheid van scores (0 = gelijk, 1 = maximaal ongelijk).
+Leuven is het meest gelijk (0,168), Eindhoven zit in het midden (0,214) en Gent
+is het minst gelijk (0,262). Dit volgt de grootte: hoe groter de gemeente, hoe
+meer perifere hexagonen met lage scores. Dit bewijst dat de keuze van het
+rapportagegebied (ADR-004) net zo belangrijk is als de infrastructuur."
+
+**21. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
