@@ -65,6 +65,9 @@ bash scripts/reproduce.sh --fixture
 python -m http.server -d site 8000
 # Open http://localhost:8000
 
+# Quick results summary
+.venv/bin/python -m fifteen stats
+
 # What-if: test impact of adding a hypothetical destination
 .venv/bin/python -m fifteen what-if --category education --lat 51.05 --lng 3.72 --fixture
 
@@ -102,7 +105,7 @@ scripts/          Reproduce and retry scripts
 ## Tests
 
 ```bash
-# All tests (264 total, 99% coverage)
+# All tests (267 total, 99% coverage)
 .venv/bin/python -m pytest -q
 
 # Only fast tests (no network required)
