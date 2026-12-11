@@ -525,7 +525,13 @@ Added test files:
 - `tests/unit/test_pipeline_extra.py` — _resolve_cities, cmd_run with fixture
 - `tests/unit/test_plots_extra.py` — all three plot functions with actual data
 
-**Result:** 112 tests, 80.8% coverage. Modules at 100%: analysis, destinations, export, hexes, logs, network, plots. Remaining gaps are in `osm.py` (55%) and `pipeline.py` (52%) — integration-heavy functions that require Overpass or full cached data.
+**Result (first pass):** 112 tests, 80.8% coverage. Modules at 100%: analysis, destinations, export, hexes, logs, network, plots. Remaining gaps were in `osm.py` (55%) and `pipeline.py` (52%) — integration-heavy functions that require Overpass or full cached data.
+
+### Second coverage pass
+
+Continued coverage work after all phases were complete. Added integration tests with mini graphs (MultiDiGraph with osmnx structure), mock-based orchestration tests for `cmd_download` and `cmd_run`, and boundary/network file loading tests.
+
+**Result (final):** 183 tests, 99% coverage. All modules at 100% except `__main__.py` (96% — 3 unreachable lines: argparse else branch and `__name__ == "__main__"` guard). Coverage threshold raised from 90% to 95% in `pyproject.toml`.
 
 ### Documentation Consistency
 
