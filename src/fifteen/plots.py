@@ -438,6 +438,53 @@ def plot_density_correlation(out: Path) -> None:
     logger.info(kv(action="plot_saved", path=str(out)))
 
 
+def plot_access_profile(out: Path) -> None:
+    """Line chart: share of hexagons with full access at each threshold (5–30 min)."""
+    from fifteen.analysis import access_profile, load_hex_df
+    from fifteen.config import load_config
+
+    config = load_config()
+    cities = sorted(config.cities.keys())
+    names = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
+    colours = {"gent": "#0d6efd", "eindhoven": "#fd7e14", "leuven": "#198754"}
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    has_data = False
+
+    for city_key in cities:
+        try:
+            df = load_hex_df(city_key)
+        except FileNotFoundError:
+            continue
+        profile = access_profile(df, config.category_order)
+        if not profile:
+            continue
+        has_data = True
+        thresholds = [r["threshold_min"] for r in profile]
+        shares = [r["share_full"] * 100 for r in profile]
+        ax.plot(
+            thresholds,
+            shares,
+            marker="o",
+            color=colours.get(city_key, "#333"),
+            label=names.get(city_key, city_key),
+            linewidth=2,
+        )
+
+    ax.set_xlabel("Threshold (minutes)")
+    ax.set_ylabel("Hexagons with full access (%)")
+    ax.set_title("Access profile: full-score share by threshold")
+    if has_data:
+        ax.legend()
+    ax.set_xlim(5, 30)
+    ax.set_ylim(0, 100)
+    ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info(kv(action="plot_saved", path=str(out)))
+
+
 def generate_all_plots() -> int:
     """Generate all plots."""
     setup()
@@ -463,5 +510,6 @@ def generate_all_plots() -> int:
         RESULTS_DIR / "category_access.csv",
         PLOTS_DIR / "category_radar.png",
     )
+    plot_access_profile(PLOTS_DIR / "access_profile.png")
     logger.info("All plots generated")
     return 0

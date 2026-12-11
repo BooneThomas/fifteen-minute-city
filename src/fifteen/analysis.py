@@ -479,3 +479,44 @@ def priority_areas(
 
     results.sort(key=lambda r: (r["score"], -r["missing_count"]))
     return results[:top_n]
+
+
+def access_profile(
+    df: pd.DataFrame,
+    category_order: list[str],
+    thresholds: list[int] | None = None,
+) -> list[dict[str, Any]]:
+    """Compute share of hexagons reaching all categories at each threshold.
+
+    Returns one row per threshold with share_full (all categories reachable)
+    and mean_score. Useful for plotting the "access curve" — how quickly
+    full access grows with increasing time budget.
+    """
+    if thresholds is None:
+        thresholds = list(range(5, 31, 5))
+    n_hex = len(df)
+    if n_hex == 0:
+        return []
+
+    rows: list[dict[str, Any]] = []
+    for t in thresholds:
+        scores = []
+        for _, row in df.iterrows():
+            s = 0
+            for cat in category_order:
+                val = row.get(f"min_{cat}")
+                is_nan = isinstance(val, float) and math.isnan(val)
+                if val is not None and not is_nan and val <= t:
+                    s += 1
+            scores.append(s)
+        series = pd.Series(scores)
+        n_cats = len(category_order)
+        rows.append(
+            {
+                "threshold_min": t,
+                "mean_score": round(float(series.mean()), 2),
+                "share_full": round(float((series == n_cats).mean()), 4),
+                "share_desert": round(float((series <= 2).mean()), 4),
+            }
+        )
+    return rows

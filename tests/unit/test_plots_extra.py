@@ -232,6 +232,93 @@ def test_density_correlation(tmp_path: Path, monkeypatch: object) -> None:
     assert out.stat().st_size > 500
 
 
+def test_access_profile(tmp_path: Path, monkeypatch: object) -> None:
+    """access_profile returns share_full at each threshold."""
+    import fifteen.analysis as mod
+    from fifteen.analysis import access_profile
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "score": 2,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 12.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [0, 0]},
+            },
+            {
+                "type": "Feature",
+                "properties": {
+                    "score": 1,
+                    "min_groceries": 8.0,
+                    "min_healthcare": 25.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [0.01, 0]},
+            },
+        ],
+    }
+    (results / "test_hex.geojson").write_text(json.dumps(geojson))
+
+    df = pd.DataFrame(
+        [
+            {"score": 2, "min_groceries": 5.0, "min_healthcare": 12.0},
+            {"score": 1, "min_groceries": 8.0, "min_healthcare": 25.0},
+        ]
+    )
+    profile = access_profile(df, ["groceries", "healthcare"], thresholds=[10, 15, 20])
+    assert len(profile) == 3
+    assert profile[0]["threshold_min"] == 10
+    assert profile[1]["share_full"] == 0.5
+    assert profile[2]["share_full"] == 0.5
+
+
+def test_access_profile_plot(tmp_path: Path, monkeypatch: object) -> None:
+    import fifteen.analysis as analysis_mod
+    import fifteen.plots as plots_mod
+
+    results = tmp_path / "results"
+    results.mkdir()
+    monkeypatch.setattr(plots_mod, "RESULTS_DIR", results)
+    monkeypatch.setattr(analysis_mod, "RESULTS_DIR", results)
+
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "score": 2,
+                    "min_groceries": 5.0,
+                    "min_healthcare": 12.0,
+                    "min_education": 8.0,
+                    "min_green_space": 2.0,
+                    "min_public_transport": 4.0,
+                    "min_culture": 15.0,
+                    "min_sport": 6.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [0, 0]},
+            }
+        ],
+    }
+    for city in ["gent", "eindhoven", "leuven"]:
+        (results / f"{city}_hex.geojson").write_text(json.dumps(geojson))
+
+    out = tmp_path / "access.png"
+
+    from fifteen.plots import plot_access_profile
+
+    plot_access_profile(out)
+    assert out.exists()
+    assert out.stat().st_size > 500
+
+
 def test_generate_all_plots_smoke(tmp_path: Path, monkeypatch: object) -> None:
     import fifteen.plots as plots_mod
 
