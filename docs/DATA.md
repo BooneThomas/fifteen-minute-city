@@ -114,7 +114,7 @@ Attribution: **© OpenStreetMap contributors**.
 |---|---|---|
 | No real OSM data downloaded | All three Overpass endpoints unreachable during the build (overpass-api.de: connection refused; kumi.systems and private.coffee: HTTP 500) | Full pipeline tested on fixture only; real data numbers are absent |
 | No `results/snapshot.json` with real metadata | No download occurred | Owner must run the download and re-run the pipeline |
-| Boundary not buffered | No boundary downloaded | Buffer logic is implemented but untested on real geometry |
+| Boundary not buffered | Destinations not downloaded, so buffer comparison was not run | Buffer logic is implemented but untested on real geometry; Gent boundary is on disk (157.64 km²) |
 
 ## Steps to generate real data
 
