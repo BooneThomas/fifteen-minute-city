@@ -352,6 +352,37 @@
     }
   });
 
+  // --- CSV export ---
+
+  document.getElementById('export-csv').addEventListener('click', function () {
+    var geojson = state.data[state.city];
+    if (!geojson) return;
+
+    var cats = ['groceries', 'healthcare', 'education', 'green_space', 'public_transport', 'culture', 'sport'];
+    var header = ['h3', 'score'].concat(cats.map(function (c) { return 'min_' + c; }));
+    var rows = [header.join(',')];
+
+    for (var i = 0; i < geojson.features.length; i++) {
+      var p = geojson.features[i].properties;
+      var s = recomputeScore(p, state.threshold);
+      if (s < state.filterMin || s > state.filterMax) continue;
+      var row = [p.h3, s];
+      for (var j = 0; j < cats.length; j++) {
+        var v = p['min_' + cats[j]];
+        row.push(v === null || v === undefined ? '' : v);
+      }
+      rows.push(row.join(','));
+    }
+
+    var blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = state.city + '_export.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
   // --- Init ---
 
   loadSummary();
