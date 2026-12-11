@@ -66,4 +66,6 @@ Terms used in this project, with examples from the codebase.
 
 **Statbel** — The Belgian federal statistical office. Publishes population grids, but the web portal requires manual download (not machine-accessible). Belgian cities use the residential proxy until Statbel data is provided.
 
+**Area weighting** — Giving each hexagon equal weight, regardless of population or network density. The simplest aggregation method: mean score = sum of all hexagon scores / number of hexagons. Reported alongside population-weighted and proxy-weighted results for comparison.
+
 **Population weighting** — Weighting hexagon scores by the number of inhabitants rather than by area or network node count. Gives a fairer picture of how many people benefit from walkability. Implemented in `population.py`.
