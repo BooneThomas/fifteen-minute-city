@@ -146,7 +146,12 @@
       var reachable = val !== null && val !== undefined && val <= state.threshold;
       var icon = reachable ? '✓' : '✗';
       var colour = reachable ? '#198754' : '#dc3545';
-      html += '<span style="color:' + colour + '">' + icon + '</span> ' + name + ': ' + formatMinutes(val) + '<br>';
+      var extra = '';
+      if (!reachable && val !== null && val !== undefined) {
+        var overshoot = (val - state.threshold).toFixed(1);
+        extra = ' <span style="color:#6c757d;font-size:0.85em">(+' + overshoot + ' min)</span>';
+      }
+      html += '<span style="color:' + colour + '">' + icon + '</span> ' + name + ': ' + formatMinutes(val) + extra + '<br>';
     }
     layer.bindPopup(html, { maxWidth: 250 }).openPopup();
   }
