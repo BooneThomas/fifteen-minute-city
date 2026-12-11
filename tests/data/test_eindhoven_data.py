@@ -21,9 +21,7 @@ CATEGORIES = [
     "sport",
 ]
 
-_all_dests_exist = all(
-    (DATA_DIR / f"eindhoven_dest_{c}.gpkg").exists() for c in CATEGORIES
-)
+_all_dests_exist = all((DATA_DIR / f"eindhoven_dest_{c}.gpkg").exists() for c in CATEGORIES)
 
 
 @pytest.mark.skipif(

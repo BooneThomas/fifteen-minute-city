@@ -60,9 +60,7 @@ CATEGORIES = [
     "sport",
 ]
 
-_all_dests_exist = all(
-    (DATA_DIR / f"gent_dest_{c}.gpkg").exists() for c in CATEGORIES
-)
+_all_dests_exist = all((DATA_DIR / f"gent_dest_{c}.gpkg").exists() for c in CATEGORIES)
 
 
 @pytest.mark.skipif(not _all_dests_exist, reason="Gent destination data not downloaded")
