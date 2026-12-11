@@ -75,3 +75,7 @@ Terms used in this project, with examples from the codebase.
 **Area weighting** — Giving each hexagon equal weight, regardless of population or network density. The simplest aggregation method: mean score = sum of all hexagon scores / number of hexagons. Reported alongside population-weighted and proxy-weighted results for comparison.
 
 **Population weighting** — Weighting hexagon scores by the number of inhabitants rather than by area or network node count. Gives a fairer picture of how many people benefit from walkability. Implemented in `population.py`.
+
+**Centre–periphery gradient** — The difference in mean score between inner hexagons (above-median node density) and outer hexagons (below-median). Measures how sharply access declines at the edge of the city. Ghent has the steepest gradient (2.48 points).
+
+**Validate** — The `python -m fifteen validate` command that checks result integrity: score ranges, non-negative walking times, attribution presence, and CSV–GeoJSON consistency.
