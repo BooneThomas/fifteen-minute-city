@@ -8,7 +8,7 @@
 
 ## Phase 0: Setup and environment (≈30 min) ✓
 - [x] Install Python 3.12 and create `.venv`; `pyproject.toml` with src layout, exact pins, extra `dev`; `pip install -e ".[dev]"`
-- [x] `.gitignore`; ruff, mypy (strict on `src/`), pytest with markers `data` and `slow`, coverage threshold 80%
+- [x] `.gitignore`; ruff, mypy (strict on `src/`), pytest with markers `data` and `slow`, coverage threshold 90%
 - [x] `src/fifteen/__init__.py` (`__version__ = "0.1.0"`), `__main__.py` with `--help`; one test
 - [x] `config/*.yaml` with the values of §4; `config.py` with validation and tests
 - [x] `.github/workflows/ci.yml`: install, ruff check, ruff format --check, mypy src, pytest -m "not data" with coverage
