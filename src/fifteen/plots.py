@@ -156,6 +156,8 @@ def plot_city_comparison(summary_csv: Path, out: Path) -> None:
     ]
     if "gini_score" in df.columns:
         metrics.append(("gini_score", "Gini (lower = more equal)", 0.5))
+    if "walkability_index" in df.columns:
+        metrics.append(("walkability_index", "Walkability index", 100.0))
 
     fig, axes = plt.subplots(1, len(metrics), figsize=(4 * len(metrics), 3.5))
     if len(metrics) == 1:
@@ -171,6 +173,8 @@ def plot_city_comparison(summary_csv: Path, out: Path) -> None:
                 fmt = f"{val:.2f}"
             elif col == "share_max_score":
                 fmt = f"{val:.1%}"
+            elif col == "walkability_index":
+                fmt = f"{val:.1f}"
             else:
                 fmt = f"{val:.3f}"
             ax.text(
