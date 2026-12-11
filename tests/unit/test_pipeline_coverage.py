@@ -225,6 +225,48 @@ class TestLoadCityDataMissing:
             _load_city_data(city, config)
 
 
+class TestLoadCityDataSuccess:
+    def test_loads_boundary_network_and_dests(self, tmp_path: Path) -> None:
+        import geopandas as gpd
+        import osmnx as ox
+        from shapely.geometry import Point
+
+        config = load_config()
+        city = CityConfig(
+            key="test",
+            name="Test",
+            osm_query="Test",
+            country="BE",
+            crs="EPSG:32631",
+            buffer_m=1500,
+        )
+        boundary = gpd.GeoDataFrame(
+            geometry=[Point(3.72, 51.05).buffer(0.01)],
+            crs="EPSG:4326",
+        )
+        boundary.to_file(tmp_path / "test_boundary.gpkg", driver="GPKG")
+
+        g = nx.MultiDiGraph(crs="EPSG:4326")
+        g.add_node(1, x=3.72, y=51.05)
+        g.add_node(2, x=3.73, y=51.06)
+        g.add_edge(1, 2, length=500.0)
+        ox.save_graphml(g, tmp_path / "test_network.graphml")
+
+        dest = gpd.GeoDataFrame(
+            geometry=[Point(3.72, 51.05)],
+            crs="EPSG:4326",
+        )
+        dest.to_file(tmp_path / "test_dest_groceries.gpkg", driver="GPKG")
+
+        with patch("fifteen.pipeline.DATA_DIR", tmp_path):
+            graph, bnd, dests = _load_city_data(city, config)
+
+        assert graph.number_of_nodes() == 2
+        assert len(bnd) == 1
+        assert len(dests["groceries"]) == 1
+        assert len(dests["healthcare"]) == 0
+
+
 class TestCmdAnalyse:
     def test_cmd_analyse_runs(self) -> None:
         from fifteen.pipeline import cmd_analyse
