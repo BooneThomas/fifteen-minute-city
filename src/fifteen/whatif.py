@@ -113,9 +113,7 @@ def what_if(
         old_min = props.get(min_col)
         old_reachable = old_min is not None and old_min <= threshold_min
         new_min = cell_new_min.get(h3_id)
-        gained = (not old_reachable) and (
-            new_min is not None and new_min <= threshold_min
-        )
+        gained = (not old_reachable) and (new_min is not None and new_min <= threshold_min)
         new_scores.append(props.get("score", 0) + (1 if gained else 0))
     new_mean = sum(new_scores) / len(new_scores) if new_scores else 0.0
 
