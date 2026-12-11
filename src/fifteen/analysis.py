@@ -257,8 +257,8 @@ def run_analysis(config: AppConfig) -> int:
     # Write CSVs
     if summaries:
         summary_df = pd.DataFrame(summaries)
-        # Drop the nested category_access dict for CSV
-        cols = [c for c in summary_df.columns if c != "category_access"]
+        # Drop nested dict columns for CSV
+        cols = [c for c in summary_df.columns if c not in ("category_access", "gap_counts")]
         summary_df[cols].to_csv(RESULTS_DIR / "summary.csv", index=False)
         logger.info(kv(action="summary_written", cities=len(summaries)))
 

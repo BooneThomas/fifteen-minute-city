@@ -72,6 +72,8 @@ def cmd_export_site() -> int:
                 "p25_score",
                 "p75_score",
                 "p90_score",
+                "inner_mean_score",
+                "outer_mean_score",
             )
             for col in extra_float_cols:
                 val = row.get(col)

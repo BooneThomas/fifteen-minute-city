@@ -209,6 +209,7 @@
       ['Gini (equity)', giniStr(gent), giniStr(eindhoven), giniStr(leuven)],
       ['Desert (score ≤ 2)', pct(gent.share_desert), pct(eindhoven.share_desert), pct(leuven.share_desert)],
       ['P10 / P90', p10p90(gent), p10p90(eindhoven), p10p90(leuven)],
+      ['Inner / Outer', innerOuter(gent), innerOuter(eindhoven), innerOuter(leuven)],
       ['Bottleneck', bottleneck(gent), bottleneck(eindhoven), bottleneck(leuven)],
     ];
 
@@ -232,6 +233,13 @@
     var val = city.pop_weighted_mean_score;
     if (val === undefined || val === null) return '—';
     return val.toFixed(2);
+  }
+
+  function innerOuter(city) {
+    var inner = city.inner_mean_score;
+    var outer = city.outer_mean_score;
+    if (inner === undefined || outer === undefined) return '—';
+    return inner.toFixed(1) + ' / ' + outer.toFixed(1);
   }
 
   function p10p90(city) {
