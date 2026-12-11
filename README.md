@@ -28,13 +28,14 @@ flowchart LR
 
 ### Main results
 
-| Metric | Ghent (real) | Eindhoven (fixture) | Leuven (fixture) |
+| Metric | Ghent | Eindhoven | Leuven (fixture) |
 |---|---|---|---|
-| Hexagons | 1,400 | 5 | 5 |
-| Mean score | 4.85 | 7.00 | 7.00 |
-| Share full score | 42.9% | 100.0% | 100.0% |
+| Hexagons | 1,400 | 907 | 5 |
+| Mean score | 4.85 | 5.28 | 7.00 |
+| Share full score | 42.9% | 47.7% | 100.0% |
+| Pop-weighted mean | — | 6.74 | — |
 
-*Source: `results/summary.csv`. Ghent uses real OSM data (38,691 network nodes, 4,968 destinations). Eindhoven and Leuven downloads in progress.*
+*Source: `results/summary.csv`. Ghent and Eindhoven use real OSM data. Leuven download in progress.*
 
 ## How to run
 

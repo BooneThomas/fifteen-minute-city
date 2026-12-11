@@ -1,4 +1,4 @@
 n_hex,speed_kmh,threshold_min,share_max_score,share_score_gte_6,mean_score,weighted_mean_score,weighted_share_max_score,pop_weighted_mean_score,pop_weighted_share_max_score,total_population,city,city_key
-5,4.8,15.0,1.0,1.0,7.0,7.0,1.0,7.0,1.0,0.0,Eindhoven,eindhoven
+907,4.8,15.0,0.4774,0.6064,5.28,5.28,0.4774,6.74,0.8398,235950.0,Eindhoven,eindhoven
 1400,4.8,15.0,0.4286,0.5114,4.85,4.85,0.4286,,,,Ghent,gent
 5,4.8,15.0,1.0,1.0,7.0,7.0,1.0,,,,Leuven,leuven

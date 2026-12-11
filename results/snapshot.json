@@ -1,57 +1,57 @@
 {
   "snapshots": [
     {
-      "city": "gent",
+      "city": "eindhoven",
       "dest_counts": {
-        "culture": 180,
-        "education": 232,
-        "green_space": 656,
-        "groceries": 473,
-        "healthcare": 323,
-        "public_transport": 1731,
-        "sport": 1373
+        "culture": 128,
+        "education": 168,
+        "green_space": 639,
+        "groceries": 194,
+        "healthcare": 90,
+        "public_transport": 757,
+        "sport": 735
       },
-      "download_time_utc": "2026-12-11T06:05:55.575831+00:00",
-      "edge_count": 99346,
+      "download_time_utc": "2026-12-11T06:18:55.760678+00:00",
+      "edge_count": 110850,
       "files": {
         "boundary": {
-          "path": "data/gent_boundary.gpkg",
-          "sha256": "d29502284fd37af8628f12c32d42e2bc6cfea9499d3f2d22820f75ede03a5f49"
+          "path": "data/eindhoven_boundary.gpkg",
+          "sha256": "5266d5cb14d3ad495191e67b9710b5d14a8b9e9c1a499f6317aa29b255e13c6d"
         },
         "destinations_culture": {
-          "path": "data/gent_dest_culture.gpkg",
-          "sha256": "dca753a6b9ff05f75c8f287f31a4fa1f20e4890940e6fa8a00aa38e9a06457a7"
+          "path": "data/eindhoven_dest_culture.gpkg",
+          "sha256": "0b3fceac04cecf811f2d29601cefd29bb5b6a5b5093c8e42fbe316a19a90756b"
         },
         "destinations_education": {
-          "path": "data/gent_dest_education.gpkg",
-          "sha256": "9e43b5c46c7827d17d97e4a941d3995893793b1225c6e6daf9313c84c868c2fd"
+          "path": "data/eindhoven_dest_education.gpkg",
+          "sha256": "bf11ad00e46cc2a10b43a0b6b52f0e804c3acf76953e12e03d6b39cc618cce27"
         },
         "destinations_green_space": {
-          "path": "data/gent_dest_green_space.gpkg",
-          "sha256": "7e49f1ab0271add8d5d44d593733db9434e2011b1cd23cb6202c49a27b925aa1"
+          "path": "data/eindhoven_dest_green_space.gpkg",
+          "sha256": "43ea121e644acb5114ce6a21f6a8c56cb3c68faa1ff5aca66cf618be83850292"
         },
         "destinations_groceries": {
-          "path": "data/gent_dest_groceries.gpkg",
-          "sha256": "83d8d520aa4fc345e15b9da9edd8f636a608254255eebc2bcf187b544a101725"
+          "path": "data/eindhoven_dest_groceries.gpkg",
+          "sha256": "49afa791f7749cfb05412ff39d74215aa144977c3d73905bbcc8ca9ab6bdf587"
         },
         "destinations_healthcare": {
-          "path": "data/gent_dest_healthcare.gpkg",
-          "sha256": "7469d0f948911de7cee866b3cfd939cb30b94e719600d12e9fe29604a9a73711"
+          "path": "data/eindhoven_dest_healthcare.gpkg",
+          "sha256": "5b204fdeb4a077df974fe5d36d93114598c48bbdea397083fea6ce526b2abb28"
         },
         "destinations_public_transport": {
-          "path": "data/gent_dest_public_transport.gpkg",
-          "sha256": "8c424d5f2eff69ce729461f9b63959cc5db0632e896b6db516b2417afc2fb093"
+          "path": "data/eindhoven_dest_public_transport.gpkg",
+          "sha256": "dfddfc17ea3dea74feaa8d480d6f37245a9022ad3bceef2e240138bb95fd7bc8"
         },
         "destinations_sport": {
-          "path": "data/gent_dest_sport.gpkg",
-          "sha256": "dcc631f4d8905fca91c50d054d21e1ac8a72bbd0c94fd8d4e9127d79514a99b3"
+          "path": "data/eindhoven_dest_sport.gpkg",
+          "sha256": "900957666e9b7301ddccbba3dd66640c0df64d54e9c3c2ae32b8ef3f434e0fd2"
         },
         "network": {
-          "path": "data/gent_network.graphml",
-          "sha256": "3105e864ab71bb694759238b966a6ea93673bbde130d6ad13957bedb96beba68"
+          "path": "data/eindhoven_network.graphml",
+          "sha256": "e2c535878cb9b2e2166cfd110aae1feecbb79dbc6c5cd4b4e2a3592e2b96314d"
         }
       },
-      "node_count": 38691,
+      "node_count": 39769,
       "osmnx_version": "2.2.0",
       "overpass_endpoint": "https://maps.mail.ru/osm/tools/overpass/api"
     }
