@@ -255,7 +255,13 @@ Eindhoven heeft het grootste cluster (78 hex), een geconcentreerde zone in de bu
 één nieuw zorgpunt de meeste impact. Gent heeft 50 kleinere clusters — daar moet je op meerdere plekken
 investeren. Leuven heeft maar 10 kleine clusters."
 
-**28. Wat zou je anders doen met meer tijd?**
+**28. Hoe robuust zijn de resultaten?**
+"Drie kwart van de hexagonen houdt dezelfde score als de drempel ±1 minuut verandert (14–16 min).
+De gevoeligheidsanalyse laat zien dat de tijdsdrempel ~3× meer effect heeft dan loopsnelheid.
+Dat bevestigt dat de keuze van 15 minuten redelijk is, maar niet arbitrair — bij 10 of 20 min
+verschuiven de woestijngebieden aanzienlijk."
+
+**29. Wat zou je anders doen met meer tijd?**
 "De CBS-bevolkingsdata is er voor Eindhoven, maar voor de Belgische steden ontbreekt het nog (Statbel vereist handmatige download). Een fietsnetwerk toevoegen
 (optionele fase X2). En de buffer-analyse uitvoeren met echte stadsgrenzen."
 
