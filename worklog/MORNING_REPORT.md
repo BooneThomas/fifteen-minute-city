@@ -124,9 +124,9 @@ bash scripts/reproduce.sh --fixture
 
 ## 7. Laatste commit en push-status
 
-- **Laatste commit:** wordt bijgewerkt na eindcommit
+- **Laatste commit:** zie worklog/DONE voor eindcommit
 - **Alles gepusht:** ja
-- **Totaal commits:** ~280
+- **Totaal commits:** 282+
 - **Branch:** main
 - **Werkende boom:** schoon
 - **Tests:** 313 (225 unit + 75 data + 13 JS), 99% coverage

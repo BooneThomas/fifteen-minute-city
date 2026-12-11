@@ -1,0 +1,10 @@
+Build complete.
+
+Final state:
+- All phases 0-8 done
+- Optional X1, X2, X3, X5 done (X4 deferred: missing system libs)
+- 313 tests (225 unit + 75 data + 13 JS), 99% coverage
+- 11 plots, 45 glossary terms, 29 study guide questions, 14 open decisions
+- All 3 cities on real OSM data
+- reproduce.sh --fixture passes
+- ruff, mypy, all tests green
