@@ -187,3 +187,45 @@ class TestCSVConsistency:
             path = plots_dir / name
             assert path.exists(), f"Missing plot: {name}"
             assert path.stat().st_size > 1000, f"Plot too small: {name}"
+
+    def test_site_summary_consistent_with_csv(self) -> None:
+        """site/data/summary.json should match results/summary.csv."""
+        import json
+
+        import pandas as pd
+
+        site_dir = RESULTS_DIR.parent / "site" / "data"
+        summary_json_path = site_dir / "summary.json"
+        if not summary_json_path.exists():
+            pytest.skip("Site summary.json not present")
+
+        df = pd.read_csv(RESULTS_DIR / "summary.csv")
+        summary = json.loads(summary_json_path.read_text())
+
+        for _, row in df.iterrows():
+            city_key = row["city_key"]
+            assert city_key in summary["cities"]
+            site_city = summary["cities"][city_key]
+            assert abs(site_city["mean_score"] - row["mean_score"]) < 0.01
+            assert abs(site_city["n_hex"] - row["n_hex"]) < 1
+
+    def test_geojson_structure(self) -> None:
+        """GeoJSON files have valid FeatureCollection structure."""
+        import json
+
+        for city in CITIES:
+            path = RESULTS_DIR / f"{city}_hex.geojson"
+            data = json.loads(path.read_text())
+            assert data["type"] == "FeatureCollection"
+            assert "features" in data
+            assert len(data["features"]) > 0
+            assert "attribution" in data
+            feat = data["features"][0]
+            assert feat["type"] == "Feature"
+            assert "geometry" in feat
+            assert feat["geometry"]["type"] == "Polygon"
+            assert "properties" in feat
+            props = feat["properties"]
+            assert "h3" in props
+            assert "score" in props
+            assert "weight_area" in props
