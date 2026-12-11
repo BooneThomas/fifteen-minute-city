@@ -28,9 +28,9 @@ PLOTS_DIR = RESULTS_DIR / "plots"
 
 def plot_score_histogram(out: Path) -> None:
     """Score distribution histogram per city."""
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
-    cities = ["gent", "eindhoven"]
-    names = ["Ghent", "Eindhoven"]
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4), sharey=True)
+    cities = ["gent", "eindhoven", "leuven"]
+    names = ["Ghent", "Eindhoven", "Leuven"]
 
     for ax, city_key, name in zip(axes, cities, names, strict=False):
         geojson_path = RESULTS_DIR / f"{city_key}_hex.geojson"
@@ -105,9 +105,9 @@ def plot_sensitivity_table(sensitivity_csv: Path, out: Path) -> None:
 
     df = pd.read_csv(sensitivity_csv)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4))
     cities = list(df["city_key"].unique())
-    names: dict[str, str] = {"gent": "Ghent", "eindhoven": "Eindhoven"}
+    names: dict[str, str] = {"gent": "Ghent", "eindhoven": "Eindhoven", "leuven": "Leuven"}
 
     im: Any = None
     for ax, city_key in zip(axes, cities, strict=False):
