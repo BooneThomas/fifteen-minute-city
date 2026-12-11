@@ -152,4 +152,5 @@ The pipeline is validated on fixture data. All hypothesis verdicts are "not test
 
 - Buffer run (0 vs 1,500 m): requires real city boundaries.
 - Population weighting comparison: X1 implemented (CBS data for Eindhoven), but results are trivial on fixture data.
+- Full pipeline on real data: Gent boundary (157.64 km²) and walking network (27,174 nodes, 71,300 edges, 3,782.6 km) were downloaded before the Overpass outage, but destination files are missing. Eindhoven and Leuven have no downloaded data.
 - Cross-city fairness of OSM completeness: requires real data inspection.
