@@ -436,6 +436,14 @@ The gap analysis (§4.6) translates these findings into concrete action:
    this compact city is closest to the 15-minute ideal. Groceries (159 hex) is the main
    gap, but even the worst-off 10th percentile (P10 = 3.0) can reach 3 categories.
 
+### Spatial clustering supports targeted intervention
+
+Moran's I values above 0.7 for all three cities (§4.10) confirm that low-scoring
+hexagons form contiguous zones. Combined with the near-miss analysis (§4.11), which
+shows that over 20% of hexagons in each city are within 2 minutes of gaining a new
+category, targeted neighbourhood-level interventions are both feasible and
+high-impact.
+
 ---
 
 ## Not Verified Here
