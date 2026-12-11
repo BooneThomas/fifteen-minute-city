@@ -331,6 +331,7 @@
     // Pan map
     var c = CITIES[state.city];
     map.setView([c.lat, c.lng], c.zoom);
+    document.title = '15-Minute City: ' + c.name;
     // Load and render
     loadData(state.city, function () { updateHexLayer(); });
   });

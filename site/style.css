@@ -176,6 +176,9 @@ details summary {
   #sidebar.collapsed { display: none; }
 }
 
+/* Skip link (accessibility) */
+.skip-link:focus { left: 8px; }
+
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
   #sidebar { background: #1e1e1e; border-color: #444; color: #e0e0e0; }
